@@ -24,7 +24,7 @@ export function SalesRepsPage() {
       <SubpageHero
         eyebrow="Role · Sales Rep"
         title={<>Work your pipeline. Not your&nbsp;<em style="font-style: italic; color: var(--gw-forest-700);">inbox.</em></>}
-        lede="Sales reps get a daily sales start-up, their leads sorted by stage, a follow-up rhythm they can't miss, and every script or checklist they need mid-call."
+        lede="Sales reps get their own home screen, leads sorted by stage, follow-up tasks that show what is due today, and estimates built from your price list."
         primaryLabel="Book a sales-rep demo"
         secondaryHref="/roles"
         secondaryLabel="See all roles"
@@ -36,23 +36,23 @@ export function SalesRepsPage() {
             <span class="eyebrow">A rep's day, structured</span>
             <h2 style="margin-top: 20px;">The ritual reps actually follow.</h2>
             <p class="lede">
-              Every morning: open My Day, tick through the Daily Sales Start-Up, work overdue, work today, log
-              activity. Every deal you touch nudges the pipeline forward.
+              Every morning: open your home screen, work what is overdue, work what is due today, log
+              activity. Every deal you touch moves the pipeline forward.
             </p>
             <SplitList
               items={[
-                { num: '→', title: 'My Day, ranked', body: 'Overdue, today, upcoming — a queue built for the phone.' },
-                { num: '→', title: 'Discovery + budget scripts', body: "Sales resources attached to the stage you're in." },
-                { num: '→', title: 'Objection handling & pricing tools', body: 'Answers in hand before the call gets awkward.' },
-                { num: '→', title: 'Estimates & proposals', body: 'Send from the lead. Track opens. Close the loop.' },
-                { num: '→', title: 'AI Assistant', body: 'Draft a follow-up. Summarize a history. Suggest a next step.' },
+                { num: '→', title: 'Due and overdue, first', body: 'Tasks and follow-up reminders so you see what is due and overdue today.' },
+                { num: '→', title: 'One record per client', body: 'Client, property and every conversation on one record before the call.' },
+                { num: '→', title: 'Your own pipeline stages', body: 'Move opportunities through the stages your company uses.' },
+                { num: '→', title: 'Estimates & proposals', body: 'Build from your price list, email from the lead, and let the client approve online.' },
+                { num: '→', title: 'Groundwork AI', body: 'Rule-based suggestions and a coach view that flags deals going quiet. AI drafting of follow-ups is in development.' },
               ]}
             />
           </div>
           <WithTryItLink panel="command" label="Try Command Center yourself">
           <PM minHeight={460} shadow="var(--shadow-lg)">
             <PMMain>
-              <PMTitleRow title="My Day" sub="SALES REP · MARCUS" />
+              <PMTitleRow title="My Day" sub="SALES REP · SAMPLE DATA" />
               <PMStats
                 stats={[
                   { label: 'Open', value: '21' },
@@ -61,7 +61,7 @@ export function SalesRepsPage() {
                   { label: 'Sold WTD', value: '$42k', variant: 'sold' },
                 ]}
               />
-              <PMCard heading="Daily Sales Start-Up" chip="0/8 · 0% done">
+              <PMCard heading="Today's Tasks" chip="0/8 · 0% done">
                 {checklist.map((title) => (
                   <PMTask title={title} />
                 ))}
@@ -74,7 +74,7 @@ export function SalesRepsPage() {
 
       <RelatedCards
         items={[
-          { href: '/product/my-day', title: 'My Day', desc: 'The daily rep dashboard.' },
+          { href: '/product/my-day', title: 'My Day', desc: 'The daily starting view.' },
           { href: '/product/sales', title: 'Sales module', desc: 'Pipeline, leads, follow-ups.' },
           { href: '/features', title: 'All features', desc: 'The full capability list.' },
           { href: '/roles', title: 'All roles', desc: 'See how the team fits together.' },
@@ -83,7 +83,7 @@ export function SalesRepsPage() {
 
       <CTABand
         title={<>Give your reps a queue they can actually&nbsp;work.</>}
-        description="Book a demo — we'll load your open deals and walk through a rep's day."
+        description="Book a walkthrough — we'll go through a rep's day using sample data."
         secondaryHref="/start"
         secondaryLabel="Start here"
       />

@@ -1,3 +1,4 @@
+import { FormSafety } from '../components/Blocks'
 import { Layout } from '../components/Layout'
 
 export function ContactPage() {
@@ -12,14 +13,14 @@ export function ContactPage() {
     {
       title: 'Customer support',
       email: 'support@groundwork-crm.com',
-      desc: 'For existing customers. Also available in-app 8am–6pm ET.',
+      desc: 'For existing customers. Support is by email, or use the form on this page.',
       linkHref: '/login',
       linkLabel: 'Log in to workspace →',
     },
     {
       title: 'Partnerships',
       email: 'partners@groundwork-crm.com',
-      desc: 'Integrations, referrals, and reseller inquiries.',
+      desc: 'Referral and partnership inquiries.',
     },
     {
       title: 'Press & media',
@@ -36,7 +37,7 @@ export function ContactPage() {
           <h1 style="margin-top: 20px;">
             How to reach&nbsp;<em style="font-style: italic; color: var(--gw-forest-700);">us.</em>
           </h1>
-          <p class="lede">For sales, support, partnerships, or press. We answer email in one business day.</p>
+          <p class="lede">For sales, support, partnerships, or press. Email us or send a message below and we'll reply by email.</p>
         </div>
       </section>
 
@@ -115,6 +116,7 @@ export function ContactPage() {
                       style="width: 100%; padding: 10px 12px; border: 1px solid var(--gw-line); border-radius: 8px; font-size: 14px; background: white; font-family: inherit; resize: vertical;"
                     ></textarea>
                   </label>
+                  <FormSafety />
                   <button type="submit" class="btn btn-primary" style="justify-content: center; margin-top: 6px;">
                     Send message <span class="arrow">→</span>
                   </button>

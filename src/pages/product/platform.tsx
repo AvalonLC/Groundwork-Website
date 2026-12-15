@@ -1,23 +1,19 @@
 import { Layout } from '../../components/Layout'
 import { CTABand, SectionHead, RelatedCards } from '../../components/Blocks'
 import { Button } from '../../components/Button'
+import { displayable, STATE_LABEL } from '../../data/claims'
 
 export function PlatformPage() {
-  const integrations = [
-    { name: 'QuickBooks', desc: 'Two-way sync of clients, invoices, payments' },
-    { name: 'Google Workspace', desc: 'Calendar, Gmail, contacts, Drive' },
-    { name: 'Stripe', desc: 'Payment processing, deposits, ACH' },
-    { name: 'Twilio', desc: 'SMS follow-ups, dispatch alerts' },
-    { name: 'Zapier', desc: '5,000+ connections via Zapier' },
-    { name: 'Slack', desc: 'Real-time alerts into team channels' },
-    { name: 'DocuSign', desc: 'Signed proposals and change orders' },
-    { name: 'Open API', desc: 'REST + webhooks · build anything' },
-  ]
+  // MKT-01: rendered from the claim registry. Only verified capabilities
+  // appear; 'limited' shows its setup requirement and 'in_development' is
+  // labelled. Planned integrations (Zapier, Slack, DocuSign, public API) are
+  // not shown at all.
+  const integrations = displayable('integrations')
 
   return (
     <Layout
       title="Platform architecture — Groundwork CRM"
-      description="How Groundwork's modules connect: data model, integrations, security."
+      description="How Groundwork's modules connect: one data model, and the integrations that work today."
       path="/product/platform"
     >
       <section class="section subpage-hero">
@@ -96,13 +92,19 @@ export function PlatformPage() {
         <div class="wrap">
           <div class="section-head" style="max-width: 720px;">
             <span class="eyebrow">Integrations</span>
-            <h2>Talks to the tools you already use.</h2>
+            <h2>Keep the tools your business already relies on.</h2>
+            <p class="lede" style="margin-top: 16px;">
+              Groundwork works alongside your accounting and payroll tools rather than replacing them. Here is what
+              connects today, and what is still being built.
+            </p>
           </div>
-          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px;">
             {integrations.map((i) => (
-              <div style="background: var(--gw-cream-100); border: 1px solid var(--gw-line); border-radius: 10px; padding: 20px;">
-                <div style="font-family: var(--font-serif); font-size: 18px; font-weight: 500; color: var(--gw-ink-900); margin-bottom: 6px;">{i.name}</div>
-                <div style="font-size: 12.5px; color: var(--gw-ink-500);">{i.desc}</div>
+              <div class="integration-card" data-claim={i.key} data-state={i.state} style="background: var(--gw-cream-100); border: 1px solid var(--gw-line); border-radius: 10px; padding: 20px;">
+                <div class={`claim-badge claim-${i.state}`}>{STATE_LABEL[i.state]}</div>
+                <div style="font-family: var(--font-serif); font-size: 18px; font-weight: 500; color: var(--gw-ink-900); margin: 8px 0 6px;">{i.name}</div>
+                <div style="font-size: 13px; color: var(--gw-ink-500);">{i.copy}</div>
+                {i.prerequisites ? <div style="font-size: 12px; color: var(--gw-ink-500); margin-top: 8px; font-style: italic;">{i.prerequisites}</div> : null}
               </div>
             ))}
           </div>

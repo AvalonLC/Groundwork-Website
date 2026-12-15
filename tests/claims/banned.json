@@ -1,0 +1,92 @@
+[
+  {
+    "id": "soc2",
+    "pattern": "SOC ?2 Type",
+    "why": "No SOC 2 report exists (claim sec_certifications)"
+  },
+  {
+    "id": "sso",
+    "pattern": "SAML|Single Sign-On|SSO (&|and) MFA|Enforced MFA",
+    "why": "No SSO (claim sec_mfa_sso)"
+  },
+  {
+    "id": "uptime",
+    "pattern": "99\\.9|guaranteed uptime|uptime guarantee",
+    "why": "No SLA (claim sec_certifications)"
+  },
+  {
+    "id": "immutable_log",
+    "pattern": "immutable (audit|log)|append-only audit",
+    "why": "CRM activity log is not immutable"
+  },
+  {
+    "id": "two_way_qbo",
+    "pattern": "two-way (sync|QuickBooks)|sync(s)? (with|to) QuickBooks",
+    "why": "No write path to QuickBooks"
+  },
+  {
+    "id": "zapier",
+    "pattern": "Zapier",
+    "why": "Planned only (#1036)"
+  },
+  {
+    "id": "slack",
+    "pattern": "Slack (alert|integration|channel)|into team channels",
+    "why": "Planned only"
+  },
+  {
+    "id": "docusign",
+    "pattern": "DocuSign|signed proposals",
+    "why": "No e-signature"
+  },
+  {
+    "id": "public_api",
+    "pattern": "REST API|open API|\\+ webhooks|API docs|API access",
+    "why": "No public API (claim public_api)"
+  },
+  {
+    "id": "app_stores",
+    "pattern": "Download on the App Store|Google Play|iOS and Android apps|on the App Store",
+    "why": "No store apps (claim store_apps)"
+  },
+  {
+    "id": "rollout_weeks",
+    "pattern": "live in (2|two)[–-](3|three) weeks|first 30 days|dedicated implementation lead",
+    "why": "No tested rollout timeline"
+  },
+  {
+    "id": "price_book_3000",
+    "pattern": "3,000-item|3000-item",
+    "why": "No seeded master price book"
+  },
+  {
+    "id": "fake_people",
+    "pattern": "Marcus Kolar|Jennifer Nakamura|Lisa Tremaine|Derek Thompson|Ricardo Muñoz|Illustrative customer voice",
+    "why": "Fabricated testimonials/team"
+  },
+  {
+    "id": "fake_case_studies",
+    "pattern": "Meridian Landscape|Northline HVAC|Ridgeline Exteriors|100\\+ service teams",
+    "why": "Fictional case studies / unverified scale"
+  },
+  {
+    "id": "real_looking_records",
+    "pattern": "Knesley|Karamsetty|Dhulipala|Grumley|Lampard|Lorton|Chapman Rd",
+    "why": "Possibly real client records"
+  },
+  {
+    "id": "stale_dates",
+    "pattern": "JULY 7|Jul 6, 2026",
+    "why": "Stale dated dashboard examples"
+  },
+  {
+    "id": "real_app_label",
+    "pattern": "This is the real app|Click around the real app|Try the live demo|Try it live",
+    "why": "/explore is a sample workspace, not the live product"
+  },
+  {
+    "id": "online_payments_live",
+    "pattern": "Payment processing, deposits, ACH|card on file|autopay",
+    "why": "Online payments not live (claim online_payments)"
+  }
+]

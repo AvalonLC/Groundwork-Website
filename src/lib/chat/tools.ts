@@ -12,7 +12,6 @@ import { LEAD_FIELD_MAX_LENGTHS, MAX_CHAT_EMAILS_PER_DAY } from './config'
 import { calculatePricing, comparePlans, calculateRoi, CALC_PLANS, AI_PACKAGES } from '../pricing'
 import { TRADES, getTradeBySlug } from '../../data/trades'
 import { DEMO_PANELS, isAllowedUrl, findFeatureByQuery } from '../../data/ai-knowledge'
-import { CASE_STUDIES, findCaseStudyForTrade } from '../../data/case-studies'
 import { sendMail, esc } from '../sendgrid'
 import {
   insertLeadIfNew,
@@ -159,7 +158,7 @@ export const TOOL_DEFINITIONS: ToolDefinition[] = [
     function: {
       name: 'get_customer_story',
       description:
-        'Get a relevant customer story/case study, optionally matched to a trade. Use when a visitor asks for proof, examples, "has anyone like me used this", or similar social-proof questions. IMPORTANT: these are illustrative, fictional example stories, not yet real published case studies — always say so, exactly as returned.',
+        'Check for published customer stories. Use when a visitor asks for proof, case studies, reviews or "has anyone like me used this". There are currently none published: relay that honestly and offer the sample workspace or a walkthrough. Never invent a customer, quote or result.',
       parameters: {
         type: 'object',
         properties: {
@@ -332,20 +331,18 @@ function execJumpToDemoPanel(args: Record<string, unknown>): ToolResult {
   }
 }
 
-function execGetCustomerStory(args: Record<string, unknown>): ToolResult {
-  const trade = typeof args.trade === 'string' ? args.trade : null
-  const story = findCaseStudyForTrade(trade)
-  const url = '/case-studies'
+function execGetCustomerStory(_args: Record<string, unknown>): ToolResult {
+  // MKT-01: there are no published customer stories. The fictional case
+  // studies this used to return were removed from the site. Never invent one.
+  const url = '/customers'
   if (!isAllowedUrl(url)) return { ok: false, error: 'Resolved URL failed the route allowlist check (unexpected).' }
   return {
     ok: true,
     data: {
       url,
-      tag: story.tag,
-      title: story.title,
-      desc: story.desc,
-      metrics: story.metrics,
-      disclosure: 'This is an illustrative, fictional example story — not yet a real published customer case study.',
+      published: false,
+      message:
+        'Groundwork has no published customer stories or case studies yet. Say so plainly, never invent one, and offer the sample workspace (/explore) or a walkthrough (/demo) instead. /customers has workflow examples by trade and role.',
     },
   }
 }

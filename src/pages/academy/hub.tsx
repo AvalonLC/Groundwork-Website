@@ -6,19 +6,20 @@ export function AcademyHubPage() {
   return (
     <Layout
       title="Groundwork Academy — Groundwork CRM"
-      description="Four structured training tracks built into Groundwork — Sales Academy, Estimating 101, Financial Literacy, and the CRM Guide."
+      description="Four free training tracks on the Groundwork website — Sales Academy, Estimating 101, Financial Literacy, and the CRM Guide."
       path="/academy"
     >
       <section class="section subpage-hero">
         <div class="wrap">
           <span class="eyebrow">Groundwork Academy</span>
           <h1 style="margin-top: 20px;">
-            Training that lives inside&nbsp;<em style="font-style: italic; color: var(--gw-forest-700);">the tool people already use.</em>
+            Training for the people who&nbsp;<em style="font-style: italic; color: var(--gw-forest-700);">run the work.</em>
           </h1>
           <p class="lede">
-            Groundwork Academy isn't a PDF nobody reads or a one-time onboarding call. It's four structured tracks —
-            Sales Academy, Estimating 101, Financial Literacy, and the CRM Guide — built directly into the sidebar,
-            with lesson-by-lesson progress, phase checklists, and a manager-visible completion view.
+            Groundwork Academy on this website isn't a PDF nobody reads or a one-time onboarding call. It's four
+            free tracks — Sales Academy, Estimating 101, Financial Literacy, and the CRM Guide — with lesson notes
+            and phase checklists. It is separate from the short training modules inside the product, where
+            progress is saved in the browser for now.
           </p>
         </div>
       </section>
@@ -31,8 +32,8 @@ export function AcademyHubPage() {
               icon="graduation-cap"
               label="For sales & estimating reps"
               title="Sales Academy"
-              desc="Master consultative selling, close more deals, and earn certifications — from New Hire to Apprentice and beyond."
-              meta="9 modules · 3 training phases · badges & quizzes"
+              desc="Learn consultative selling and close more of the right deals, in three phases from foundations to mastery."
+              meta="9 modules · 3 training phases"
             />
             <TrackCard
               href="/academy/estimating-101"
@@ -55,7 +56,7 @@ export function AcademyHubPage() {
               icon="clipboard"
               label="For every new hire"
               title="CRM Guide"
-              desc="Walkthroughs of every major section of Groundwork — the fastest way to get a new hire from zero to productive."
+              desc="Walkthroughs of every major section of Groundwork, to help a new hire find their way around."
               meta="7 modules · navigation, workflows, best practices"
             />
           </div>
@@ -65,14 +66,14 @@ export function AcademyHubPage() {
       <section class="section" style="background: var(--gw-cream-100); border-top: 1px solid var(--gw-line); border-bottom: 1px solid var(--gw-line);">
         <div class="wrap">
           <div style="max-width: 720px; margin-bottom: 40px;">
-            <span class="eyebrow">Why it's built in, not bolted on</span>
-            <h2 style="margin-top: 20px;">Training that shows up where the work happens.</h2>
+            <span class="eyebrow">How to use it</span>
+            <h2 style="margin-top: 20px;">Training that matches how the work happens.</h2>
           </div>
           <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
             {[
-              { title: 'Progress tracking, not honor system', body: 'Each track tracks lessons completed, phase progress, and — for Sales Academy — points, badges, and quizzes. Managers see who has actually finished what.' },
-              { title: 'Company-specific, not generic', body: 'Sales Academy renders your own pipeline stages as its "Company Playbook," so reps train on the process they actually run, not a stock sales course.' },
-              { title: 'Assigned per role', body: "New sales hires start on Sales Academy. New estimators get Estimating 101. Everyone gets the CRM Guide. Admins choose what's required." },
+              { title: 'Phases, not a pile of videos', body: 'Each track is broken into short lessons and phases, so a new hire knows what to learn first and what comes next.' },
+              { title: 'Practical, not generic', body: 'Sales Academy uses an example service-business playbook. Swap in your own pipeline stages when you train your team.' },
+              { title: 'Pick by role', body: 'New sales hires start with Sales Academy. New estimators take Estimating 101. Everyone can use the CRM Guide.' },
             ].map((c) => (
               <div style="background: var(--gw-cream-100); border: 1px solid var(--gw-line); border-radius: 12px; padding: 26px 28px;">
                 <div style="font-family: var(--font-serif); font-size: 18px; font-weight: 500; color: var(--gw-ink-900); margin-bottom: 8px;">{c.title}</div>
@@ -84,8 +85,8 @@ export function AcademyHubPage() {
       </section>
 
       <CTABand
-        title={<>See Groundwork Academy loaded with <em>your</em> pipeline.</>}
-        description="In the demo, we'll show Sales Academy's Company Playbook rendering your actual stages, not a stock example."
+        title={<>See how Groundwork fits <em>your</em> pipeline.</>}
+        description="Book a walkthrough call and we'll go through setting up your own pipeline stages."
         secondaryHref="/resources"
         secondaryLabel="Back to resources"
       />

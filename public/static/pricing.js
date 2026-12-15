@@ -64,30 +64,27 @@ var GroundworkPricing = (() => {
     core: [
       "Pipeline, Leads, Clients & Properties",
       "Estimates & proposals",
-      "Communications & templates",
+      "Email & templates",
       "Schedule Board & Dispatch",
       "Work Orders & Time Tracker",
-      "Invoices & Payments",
+      "Invoices & payment recording",
       "Field Mode (mobile) & After Action Reports"
     ],
     growth: [
-      "Business Pulse, Money Loop & Operations Snapshot",
-      "Budget & Rates \u2014 burdened labor & equipment costing",
+      "Command Center & Money dashboard",
+      "Rates & Overhead \u2014 burdened labor & equipment costing",
       "Recurring services & asset/maintenance tracking",
-      "Deposits & statements",
+      "Statement & QuickBooks file uploads",
       "Approval queue",
-      "Academy \u2014 role-based training"
+      "In-product Academy training"
     ],
     pro: [
-      "Automation Center & workflow builder",
-      "Audit log",
+      "Internal automations (tasks, reminders, notifications)",
+      "Activity history",
       "Client Portal \u2014 invite, activity log, preview as client",
-      "Groundwork AI Coach \u2014 owner-level at-risk deal alerts",
+      "Groundwork AI coach \u2014 flags deals going quiet",
       "System config, custom templates & AAR question builder",
-      "SSO / SAML",
-      "API access",
-      "Dedicated success manager",
-      "Bring your own OpenAI API key available"
+      "Option to use your own AI provider key"
     ]
   };
   var PLAN_AI_ALLOWANCE = {
@@ -149,7 +146,7 @@ var GroundworkPricing = (() => {
     const hoursSavedPerMonth = hoursSavedPerWeek * WEEKS_PER_MONTH;
     const dollarsSavedPerMonth = hoursSavedPerMonth * hourlyCostUsd;
     const assumptions = [
-      `Estimate assumes ~${Math.round(ROI_TIME_SAVINGS_FRACTION * 100)}% of current admin/scheduling/invoicing time is reclaimed by consolidating into one system \u2014 a planning estimate, not a guarantee, and it will vary by business.`,
+      `Estimate assumes ~${Math.round(ROI_TIME_SAVINGS_FRACTION * 100)}% of current admin/scheduling/invoicing time is reclaimed by consolidating into one system. This is a planning assumption you can change, not a figure measured from Groundwork customers, and results will vary.`,
       `Based on ${adminHoursPerWeek} admin hour${adminHoursPerWeek === 1 ? "" : "s"}/week today at an assumed $${hourlyCostUsd}/hr loaded cost${Number.isFinite(hourlyCostUsdInput) && hourlyCostUsdInput > 0 ? "" : " (default \u2014 tell me your real number for a more accurate estimate)"}.`
     ];
     let subscriptionCostUsd = null;

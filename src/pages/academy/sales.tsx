@@ -17,25 +17,25 @@ export function AcademySalesPage() {
   return (
     <Layout
       title="Sales Academy — Groundwork Academy"
-      description="Master consultative selling, close more deals, and earn certifications — a training track built directly into Groundwork."
+      description="Learn consultative selling and close more of the right deals — a free training track from Groundwork."
       path="/academy/sales"
     >
       <AcademyHero
         eyebrow="Groundwork Academy · Sales Academy"
-        title={<>Master consultative selling, close more deals, and&nbsp;<em style="font-style: italic; color: var(--gw-forest-700);">earn your certifications.</em></>}
-        lede="Sales Academy renders your own pipeline as its Company Playbook, then walks every rep through three training phases — Foundations, Execution, and Mastery — with points, badges, and quizzes along the way."
-        meta="9 modules · 3 phases · 0–100 points · 15 badges"
+        title={<>Master consultative selling and close more of the&nbsp;<em style="font-style: italic; color: var(--gw-forest-700);">right deals.</em></>}
+        lede="Sales Academy starts with an example Company Playbook of pipeline stages, then walks every rep through three training phases: Foundations, Execution and Mastery."
+        meta="9 modules · 3 phases"
       />
 
       <section class="section" style="padding-top: 0;">
         <div class="wrap">
           <div style="max-width: 720px; margin-bottom: 32px;">
             <span class="eyebrow">Company Playbook</span>
-            <h2 style="margin-top: 20px;">The stages a rep is actually trained on — because they're the stages you run.</h2>
+            <h2 style="margin-top: 20px;">Train on stages, each with a plain definition of done.</h2>
             <p class="lede">
-              Before a single lesson opens, Sales Academy shows the rep your real pipeline stages, each with a plain
-              definition of what "done" looks like at that stage. This is generated from your own configured
-              pipeline — not a generic sales-course example.
+              Before a single lesson opens, a rep should know the pipeline stages, each with a plain definition of
+              what "done" looks like. Below is an example playbook for a service business. In Groundwork you set
+              your own pipeline stages, so adapt it to the stages you actually run.
             </p>
           </div>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; background: var(--gw-cream-100); border: 1px solid var(--gw-line); border-radius: var(--r-lg); padding: 8px 28px;">
@@ -50,7 +50,7 @@ export function AcademySalesPage() {
         <div class="wrap">
           <div style="max-width: 720px; margin-bottom: 40px;">
             <span class="eyebrow">Training Phases</span>
-            <h2 style="margin-top: 20px;">Three phases. Nine modules. One certification path.</h2>
+            <h2 style="margin-top: 20px;">Three phases. Nine modules. One path.</h2>
           </div>
 
           <PhaseBlock
@@ -60,7 +60,7 @@ export function AcademySalesPage() {
           >
             <div style="display: grid; gap: 4px;">
               {[
-                { title: 'The Company Way of Selling', meta: 'Module 1 · ~35 min · Beginner', body: 'The consultative mindset behind every stage of the pipeline — why "understand the problem" comes before "pitch the solution." This module is generated from your own playbook, so the framing matches how your company actually sells.' },
+                { title: 'The Company Way of Selling', meta: 'Module 1 · ~35 min · Beginner', body: 'The consultative mindset behind every stage of the pipeline — why "understand the problem" comes before "pitch the solution." Pair it with your own playbook so the framing matches how your company actually sells.' },
                 { title: 'Core Buying Reasons', meta: 'Module 2 · ~20 min · Beginner', body: 'The handful of real reasons a homeowner or property manager actually says yes — and how to surface the true one on the intro call.' },
                 { title: 'Discovery Discipline', meta: 'Module 3 · ~25 min · Beginner', body: 'A repeatable framework for the on-site consultation: property, desired result, stakeholders, and constraints — captured every time, not just when it\'s convenient.' },
               ].map((m) => (
@@ -84,7 +84,7 @@ export function AcademySalesPage() {
               {[
                 { title: 'Running the Site Walk', meta: 'Module 4 · ~30 min · Intermediate', body: 'What to measure, photograph, and ask on-site so the estimate that follows doesn\'t need a second visit.' },
                 { title: 'Scoping Without Scope Creep', meta: 'Module 5 · ~20 min · Intermediate', body: 'Where to draw the line on what\'s included — and how to price the "maybe" items as clear add-ons instead of silent assumptions.' },
-                { title: 'Estimating at the Right Margin', meta: 'Module 6 · ~25 min · Intermediate', body: 'Applies Budget & Rates\' burdened-cost math to real proposals — why "competitive" and "profitable" are not the same number.' },
+                { title: 'Estimating at the Right Margin', meta: 'Module 6 · ~25 min · Intermediate', body: 'Applies burdened-cost math to real proposals — why "competitive" and "profitable" are not the same number.' },
                 { title: 'Delivering the Proposal', meta: 'Module 7 · ~20 min · Intermediate', body: 'How to present options (not just one number), frame the investment, and set up the decision conversation before you leave the room.' },
               ].map((m) => (
                 <div style="background: var(--gw-cream-100); border: 1px solid var(--gw-line); border-radius: 10px; padding: 16px 18px; display: flex; justify-content: space-between; gap: 16px; align-items: baseline;">
@@ -124,11 +124,11 @@ export function AcademySalesPage() {
       <section class="section">
         <div class="wrap">
           <div style="max-width: 720px; margin-bottom: 24px;">
-            <span class="eyebrow">Certification path</span>
-            <h2 style="margin-top: 20px;">New Hire → Apprentice → Journeyman → Certified.</h2>
+            <span class="eyebrow">Suggested progression</span>
+            <h2 style="margin-top: 20px;">Foundations → Execution → Mastery.</h2>
             <p class="lede">
-              Every completed module earns points. Every phase completion unlocks a badge. Reps can see exactly how
-              many points stand between them and the next rank — a small mechanic that turns "required training"
+              Work through the phases in order. A new rep finishes Foundations before running site walks alone,
+              and Execution before handling the decision conversation. A clear order turns "required training"
               into something people actually finish.
             </p>
           </div>
@@ -141,13 +141,13 @@ export function AcademySalesPage() {
           { href: '/academy/estimating-101', title: 'Estimating 101', desc: 'The pricing math behind Phase 2, in depth.' },
           { href: '/academy/financial-literacy', title: 'Financial Literacy', desc: 'For reps who move into a management track.' },
           { href: '/academy/crm-guide', title: 'CRM Guide', desc: "Where a new rep starts on day one." },
-          { href: '/product/sales', title: 'Sales module', desc: 'The pipeline this playbook is generated from.' },
+          { href: '/product/sales', title: 'Sales module', desc: 'Pipeline stages you set up yourself.' },
         ]}
       />
 
       <CTABand
-        title={<>Load your real pipeline into Sales Academy.</>}
-        description="A specialist will show the Company Playbook rendering your actual stages, not a stock example."
+        title={<>Run your own pipeline in Groundwork.</>}
+        description="Book a walkthrough call and we'll go through setting up your own pipeline stages."
         secondaryHref="/start"
         secondaryLabel="Start here"
       />

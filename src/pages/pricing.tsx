@@ -18,17 +18,17 @@ export function PricingPage() {
       features: [
         'Pipeline, Leads, Clients & Properties',
         'Estimates & proposals',
-        'Communications & templates',
+        'Email & templates',
         'Schedule Board & Dispatch',
         'Work Orders & Time Tracker',
-        'Invoices & Payments',
+        'Invoices & payment recording',
         'Field Mode (mobile) & After Action Reports',
-        'AI drafting tools — 100 included monthly actions',
+        'Groundwork AI — 100 actions/mo allowance',
       ],
     },
     {
       name: 'Growth',
-      tagline: 'Multi-crew operations that need real reporting, not gut feel.',
+      tagline: 'Multi-crew operations that want dashboards and job costing.',
       basePrice: '$359',
       includedUsers: 5,
       perUserPrice: '$25',
@@ -38,18 +38,18 @@ export function PricingPage() {
       cta: 'Request pricing',
       features: [
         'Everything in Core',
-        'Business Pulse, Money Loop & Operations Snapshot',
-        'Budget & Rates — burdened labor & equipment costing',
+        'Command Center & Money dashboard',
+        'Rates & Overhead — burdened labor & equipment costing',
         'Recurring services & asset / maintenance tracking',
-        'Deposits & statements',
+        'Statement & QuickBooks file uploads',
         'Approval queue',
-        'Academy — role-based training',
-        'Advanced AI drafting tools — 250 included monthly actions',
+        'In-product Academy training',
+        'Groundwork AI — 250 actions/mo allowance',
       ],
     },
     {
       name: 'Pro',
-      tagline: 'Established operators who need automation, audit trails, and a client-facing portal.',
+      tagline: 'Established operators who want automations, activity history and a client-facing portal.',
       basePrice: '$459',
       includedUsers: 10,
       perUserPrice: '$25',
@@ -59,21 +59,18 @@ export function PricingPage() {
       cta: 'Request pricing',
       features: [
         'Everything in Growth',
-        'Automation Center & workflow builder',
-        'Audit log',
+        'Internal automations (tasks, reminders, notifications)',
+        'Activity history',
         'Client Portal — invite, activity log, preview as client',
-        'Groundwork AI Coach — owner-level at-risk deal alerts',
+        'Groundwork AI coach — flags deals going quiet',
         'System config, custom templates & AAR question builder',
-        'SSO / SAML',
-        'API access',
-        'Dedicated success manager',
-        'Advanced AI drafting tools — 500 included monthly actions',
-        'Bring your own OpenAI API key available',
+        'Groundwork AI — 500 actions/mo allowance',
+        'Option to use your own AI provider key',
       ],
     },
     {
       name: 'Enterprise',
-      tagline: 'Multi-location groups and franchises that need roll-up reporting and a real contract.',
+      tagline: 'Larger and multi-location companies that need custom pricing and a contract.',
       basePrice: 'Custom',
       includedUsers: undefined as number | undefined,
       perUserPrice: undefined as string | undefined,
@@ -83,12 +80,9 @@ export function PricingPage() {
       cta: 'Talk to sales',
       features: [
         'Everything in Pro',
-        'Multi-location roll-up reporting',
         'Custom pricing across locations',
-        'Custom contract & SLA',
-        'Dedicated implementation architect',
-        'Custom integrations',
-        'Custom AI allowances, billing controls & model configuration',
+        'Custom contract',
+        'Custom AI allowance',
       ],
     },
   ]
@@ -403,138 +397,9 @@ export function PricingPage() {
             </div>
           </div>
 
-          <div class="pricing-compare">
-            <div class="pricing-compare-head">
-              <span class="eyebrow">How this stacks up</span>
-              <h3>Same team size, side by side with Jobber.</h3>
-              <p>
-                Jobber's plans are priced by user count, capped at a ceiling (5 users, 10 users, 15 users), with
-                extra users at a flat $29/mo add-on — and no published price at all once you pass 15. Groundwork
-                bakes a starting allotment of users straight into each plan's base fee (Core 1, Growth 5, Pro 10) at
-                a lower flat $25/mo for anyone beyond that, so this comparison comes down to the base platform
-                itself: what each plan actually includes, and how far each company lets you scale before you have
-                to pick up the phone.
-              </p>
-            </div>
-            <div class="compare-table compare-table-jobber">
-              <div class="compare-row compare-head-row">
-                <span>Team</span>
-                <span>Jobber</span>
-                <span>Groundwork</span>
-              </div>
-              <div class="compare-row">
-                <span>5 users</span>
-                <span>Connect — $119–169/mo</span>
-                <span class="compare-gw">Core — $359/mo</span>
-              </div>
-              <div class="compare-row">
-                <span>10 users</span>
-                <span>Grow — $199–349/mo</span>
-                <span class="compare-gw">Growth — $484/mo</span>
-              </div>
-              <div class="compare-row">
-                <span>15 users</span>
-                <span>Plus — $449–599/mo</span>
-                <span class="compare-gw">Pro — $584/mo</span>
-              </div>
-              <div class="compare-row">
-                <span>25 users</span>
-                <span>Past 15 users — contact sales, no published rate</span>
-                <span class="compare-gw">Enterprise — contact us for custom pricing</span>
-              </div>
-            </div>
-            <p class="compare-footnote">
-              Jobber's monthly-billed rate shown above; their annual-prepay rate runs lower. Groundwork's totals are
-              exactly what the calculator above computes for that headcount — a starting allotment of users baked
-              into each plan's base fee, plus $25/mo per user beyond that, no negotiating, no hidden brackets. Past
-              15 users Jobber requires a sales call with no published price at all; at 25+ users or for
-              multi-location access, Groundwork moves to a custom Enterprise quote too. The difference isn't who
-              charges less per login — it's that Groundwork's number is instant and self-serve at any headcount up
-              to that point, and what you get for the base fee (reporting, automation, a client portal, built-in AI)
-              is the actual value being compared.
-            </p>
-            <p class="compare-footnote compare-footnote-ai">
-              <strong>Note on AI:</strong> the totals above reflect CRM plans and users only — Groundwork AI is
-              priced separately, at the company level, and isn't folded into this comparison. Every plan already
-              includes a monthly AI allowance at no extra charge; optional higher-volume AI packages are a separate
-              line item, never a hidden cost baked into the number above.
-            </p>
-          </div>
-
-          <div class="pricing-compare">
-            <div class="pricing-compare-head">
-              <span class="eyebrow">How this stacks up</span>
-              <h3>Same team size, side by side with Housecall Pro.</h3>
-              <p>
-                Housecall Pro doesn't publish a plain pricing page either — its site routes you through a quote quiz.
-                The figures below are our best-effort reading of its publicly reported tiers (Basic, Essentials, MAX),
-                cross-checked against third-party review sites, not a number we pulled from a live rate card — treat
-                it as directionally accurate rather than exact.
-              </p>
-            </div>
-            <div class="compare-table compare-table-hcp">
-              <div class="compare-row compare-head-row">
-                <span>Team</span>
-                <span>Housecall Pro</span>
-                <span>Groundwork</span>
-              </div>
-              <div class="compare-row">
-                <span>1 user (owner-operator)</span>
-                <span>Basic — ~$59/mo</span>
-                <span class="compare-gw">Core — $259/mo</span>
-              </div>
-              <div class="compare-row">
-                <span>5 users</span>
-                <span>Essentials — ~$149/mo</span>
-                <span class="compare-gw">Core — $359/mo</span>
-              </div>
-              <div class="compare-row">
-                <span>8 users</span>
-                <span>MAX — ~$299–329/mo</span>
-                <span class="compare-gw">Growth — $434/mo</span>
-              </div>
-            </div>
-            <p class="compare-footnote">
-              Housecall Pro's own pricing page is gated behind a sales quiz, so the numbers above come from published
-              third-party reporting (review sites, pricing aggregators) rather than a direct rate card — we're
-              flagging that lower confidence rather than presenting it as exact. Either way, the pattern holds:
-              Groundwork's rate is computed instantly on this page and doesn't require talking to anyone to find out
-              what your team would pay — and what you're paying for is a full operations platform (scheduling,
-              estimating, invoicing, reporting, built-in AI), not just a per-user login.
-            </p>
-          </div>
-
-          <div class="pricing-compare pricing-compare-opaque">
-            <div class="pricing-compare-head">
-              <span class="eyebrow">The rest of the field</span>
-              <h3>JobNimbus, ServiceTitan, and Buildertrend don't publish pricing at all.</h3>
-              <p>
-                We checked directly — all three explicitly keep pricing off their websites and route every visitor to
-                a sales call or a "request a quote" form. Third-party estimates for these exist, but they vary
-                wildly enough between sources (roughly 2–3x apart on the same product) that publishing a specific
-                number here would be guessing, not reporting. That gap is itself the point:
-              </p>
-            </div>
-            <ul class="compare-opaque-list">
-              <li>
-                <strong>JobNimbus</strong> — publishes named tiers (Essentials, Pro, Premium, Enterprise) but no
-                dollar figures; pricing is by request only.
-              </li>
-              <li>
-                <strong>ServiceTitan</strong> — no published pricing anywhere on its site; every plan requires a
-                sales conversation, typically quoted per-technician.
-              </li>
-              <li>
-                <strong>Buildertrend</strong> — no self-serve pricing; the entire site funnels to "get your custom
-                quote," no ranges given.
-              </li>
-            </ul>
-            <p class="compare-footnote">
-              Groundwork is the outlier here: simple, predictable pricing published in full on this page, with a
-              calculator below that gives you an exact number for your team in seconds — no call required to find
-              out what you'd pay.
-            </p>
-          </div>
+          {/* MKT-01 (2026-12-15): competitor price comparisons (Jobber, Housecall Pro,
+              JobNimbus, ServiceTitan, Buildertrend) removed — undated, partly from
+              third-party estimates, and not approved by Finance/Commerce. */}
 
           <div class="pricing-faq">
             <div class="pricing-faq-head">Pricing questions</div>
@@ -546,26 +411,15 @@ export function PricingPage() {
                 rep, a field crew member, or office staff; it's one number to remember.
               </FAQItem>
               <FAQItem question="Do customer-portal or other external users cost anything?">
-                No. Customer-portal access and other external logins (a client checking their job status, for
-                example) are free and unlimited — they never count toward your paid internal-user total. The
+                No. Client-portal logins (a client checking their work or approving an estimate, for example) don't
+                count toward your paid internal-user total. The
                 $25/mo additional-user rate only applies to people on your team who log in to run the business,
                 once you're past your plan's included allotment.
-              </FAQItem>
-              <FAQItem question="What happens if my team size changes mid-month?">
-                Add or remove users anytime — you're billed for what you actually have active, prorated to the day.
-                There's no re-signing a contract to add someone for a busy season.
-              </FAQItem>
-              <FAQItem question="Is there a contract or lock-in?">
-                No lock-in contract and no cancellation fee. Plans are billed monthly and you can cancel anytime.
-                Annual billing is available at a discount if you'd prefer to lock in a rate.
               </FAQItem>
               <FAQItem question="If every plan charges the same $25/mo per additional user, why does Core cost less than Pro?">
                 The per-user rate above your plan's included allotment is identical across Core, Growth, and Pro —
                 what changes is how many users are included before that rate kicks in (1 on Core, 5 on Growth, 10
-                on Pro) and what the base fee unlocks. Growth adds real reporting, recurring services, and a bigger
-                AI allowance; Pro adds automation, audit trails, the client portal, SSO, and API access. You're
-                paying more for what your whole company can do and how many people it covers out of the gate, not
-                for a more expensive login.
+                on Pro), the AI allowance, and the plan contents listed above.
               </FAQItem>
               <FAQItem question="I'm a solo operator with no employees yet — what do I sign up for?">
                 Core. It includes your first user — you — in the $259/mo base fee, with no minimums to hit. You pay
@@ -575,8 +429,7 @@ export function PricingPage() {
               <FAQItem question="Is Groundwork AI included?" id="faq-ai-included">
                 Yes — every plan includes a monthly AI allowance at no extra charge: 100 actions/mo on Core, 250 on
                 Growth, 500 on Pro, and a custom allowance on Enterprise. If you need more than your plan includes,
-                add an AI package or connect your own OpenAI API key — you're never required to pay more just to
-                keep using AI.
+                add an AI package or connect your own AI provider key.
               </FAQItem>
               <FAQItem question="Is AI charged per employee? Are AI packages priced per user?">
                 No. Groundwork AI is priced per company, not per user. Your AI allowance and any package you add are
@@ -594,23 +447,15 @@ export function PricingPage() {
                 overage charge — you decide how to proceed.
               </FAQItem>
               <FAQItem question="Do unused AI actions roll over?">
-                No. Your AI allowance resets each month and unused actions don't carry over. Packages are sized so
-                most teams have comfortable headroom without needing to bank a surplus.
-              </FAQItem>
-              <FAQItem question="Can I change AI packages?">
-                Yes, anytime. Upgrades take effect immediately, so you get the new allowance right away. Downgrades
-                take effect at your next renewal, so you never lose access to actions you've already paid for that
-                month.
+                No. Your AI allowance resets each month and unused actions don't carry over.
               </FAQItem>
               <FAQItem question="Can we use our own OpenAI API key?">
-                Yes — on every paid plan. Connecting your own key (BYOK) removes Groundwork's AI allowance cap
-                entirely; your AI usage bills directly to your OpenAI account instead. Your CRM subscription fee
+                Yes. Connecting your own key (BYOK) removes Groundwork's AI allowance cap; your AI usage is billed
+                by your AI provider instead. Your CRM subscription fee
                 still applies — BYOK replaces the metered AI allowance, not the plan itself.
               </FAQItem>
               <FAQItem question="What if we need 25+ users or multiple locations?">
-                Talk to us about Enterprise. Need 25+ users or multi-location access? Contact us for custom pricing
-                — we'll scope a roll-up structure, contract, and AI allowance around how your locations actually
-                operate, rather than stacking per-user fees on top of a standard plan.
+                Talk to us about Enterprise for custom pricing, a contract and an AI allowance sized to your team.
               </FAQItem>
             </div>
           </div>
@@ -618,12 +463,11 @@ export function PricingPage() {
           <div style="margin-top: 20px; padding: 40px; background: var(--gw-cream-100); border: 1px solid var(--gw-line); border-radius: var(--r-lg); display: grid; grid-template-columns: 2fr 1fr; gap: 40px; align-items: center;">
             <div>
               <div style="font-family: var(--font-serif); font-size: 30px; font-weight: 500; margin-bottom: 12px;">
-                Implementation is included. On every plan.
+                Start with one workflow.
               </div>
               <p style="color: var(--gw-ink-500); font-size: 15px; margin: 0;">
-                Every workspace — Core through Enterprise — gets a dedicated implementation lead for the first 30
-                days: data migration, configuration, role-based training, and go-live support. No onboarding fee,
-                ever. No 90-day rollout.
+                You don't have to move everything at once. On a walkthrough call we'll agree on the first workflow,
+                what data comes over and how we help with the import. Keep your accounting and payroll tools.
               </p>
             </div>
             <a href="/demo" class="btn btn-primary" style="justify-content: center;">
@@ -635,7 +479,7 @@ export function PricingPage() {
 
       <CTABand
         title={<>Get pricing tailored to your team&nbsp;size.</>}
-        description="Send us your team makeup — we'll build a real quote in the demo call."
+        description="Send us your team makeup and we'll confirm a quote in writing on the walkthrough call."
         secondaryHref="/start"
         secondaryLabel="Start here"
       />

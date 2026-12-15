@@ -1,10 +1,11 @@
+import { FormSafety } from '../components/Blocks'
 import { Layout } from '../components/Layout'
 
 export function SignupPage() {
   return (
     <Layout
       title="Request access — Groundwork CRM"
-      description="Request access to a Groundwork pilot workspace."
+      description="Request access to Groundwork."
       path="/signup"
     >
       <section class="section" style="padding: 80px 0;">
@@ -22,9 +23,12 @@ export function SignupPage() {
           </div>
           <div style="background: var(--gw-cream-100); border: 1px solid var(--gw-line); border-radius: var(--r-lg); padding: 40px; box-shadow: var(--shadow-md);">
             <span class="eyebrow">Request access</span>
-            <div style="font-family: var(--font-serif); font-size: 30px; font-weight: 500; margin: 12px 0 8px;">Start a pilot workspace.</div>
+            <h1 style="font-family: var(--font-serif); font-size: 30px; font-weight: 500; margin: 12px 0 8px;">Tell us about your company.</h1>
             <div style="font-size: 14px; color: var(--gw-ink-500); margin-bottom: 28px;">
-              A specialist will provision a sandboxed workspace with your data and reach out within one business day.
+              We'll reply by email to set up a walkthrough call and talk through whether Groundwork fits. Want to look
+              around first? The{' '}
+              <a href="/explore" style="color: var(--gw-forest-700); text-decoration: underline;">sample workspace</a>{' '}
+              is clickable, with fictional data.
             </div>
             <form
               data-live-submit
@@ -94,6 +98,7 @@ export function SignupPage() {
                   placeholder="Current tools, team size, biggest headache…"
                 ></textarea>
               </label>
+              <FormSafety />
               <button type="submit" class="btn btn-primary" style="justify-content: center; margin-top: 8px;">
                 Request access <span class="arrow">→</span>
               </button>

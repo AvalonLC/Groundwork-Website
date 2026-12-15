@@ -11,7 +11,19 @@
 // defined. site.js's recalc() and Groundwork AI's get_pricing_estimate tool
 // both consume the same module (see src/lib/pricing.ts header comment for
 // how site.js gets a compiled copy of the math itself, not just the data).
-import { CALC_PLANS, AI_PACKAGES } from '../lib/pricing'
+import { CALC_PLANS, AI_PACKAGES, calculatePricing } from '../lib/pricing'
+
+// Default team size shown before any interaction. Must match the input's
+// initial value below. The totals are server-rendered from the same math as
+// site.js so no-JS readers, crawlers and the first paint never see the old
+// "$0 estimated total" placeholder (MKT-06 finding, 2026-12-15).
+const DEFAULT_USERS = 6
+
+function initial(planKey: string) {
+  const r = calculatePricing(planKey, DEFAULT_USERS, 'included')
+  if (!r.ok) throw new Error(r.error)
+  return r
+}
 
 export function PricingCalculator() {
   return (
@@ -32,7 +44,7 @@ export function PricingCalculator() {
             <button type="button" class="calc-step" data-calc-step="users" data-dir="-1" aria-label="Decrease">
               −
             </button>
-            <input type="number" min="1" max="999" value="6" data-calc-input="users" inputmode="numeric" />
+            <input type="number" min="1" max="999" value={String(DEFAULT_USERS)} data-calc-input="users" inputmode="numeric" />
             <button type="button" class="calc-step" data-calc-step="users" data-dir="1" aria-label="Increase">
               +
             </button>
@@ -61,7 +73,9 @@ export function PricingCalculator() {
       </label>
 
       <div class="pricing-calc-results">
-        {CALC_PLANS.map((p) => (
+        {CALC_PLANS.map((p) => {
+          const init = initial(p.key)
+          return (
           <div
             class={`calc-result${p.badge ? ' active' : ''}`}
             data-calc-plan={p.key}
@@ -79,7 +93,7 @@ export function PricingCalculator() {
               </div>
               <div class="calc-line">
                 <span>Additional users</span>
-                <span data-calc-users-line>$0/mo</span>
+                <span data-calc-users-line>${init.additionalUsersCost}/mo</span>
               </div>
               <div class="calc-line calc-line-ai" data-calc-ai-line-row>
                 <span data-calc-ai-line-label>Included AI</span>
@@ -89,7 +103,7 @@ export function PricingCalculator() {
 
             <div class="calc-total">
               <span class="calc-total-label">Estimated total</span>
-              <span data-calc-total>$0</span>
+              <span data-calc-total>${init.grandTotal}</span>
               <small>/mo</small>
             </div>
             <div class="calc-note" data-calc-note></div>
@@ -97,7 +111,8 @@ export function PricingCalculator() {
               Get this as a real quote →
             </a>
           </div>
-        ))}
+          )
+        })}
         <div class="calc-result calc-result-enterprise">
           <div class="calc-badge-spacer"></div>
           <div class="calc-plan-name">Enterprise</div>

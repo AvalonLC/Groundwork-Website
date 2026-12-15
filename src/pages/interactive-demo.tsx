@@ -6,8 +6,8 @@ import { Icon } from '../components/Icon'
 // Interactive Demo (/explore) — a click-around sample workspace.
 // 100% client-side, no backend, no persisted state, resets on reload.
 // Data is the same illustrative fictional cast used elsewhere on the site
-// (Cedar Grove Landscape Co. — Knesley, Patel, Aleman, Grumley, Dhulipala,
-// Lampard, Ozawa, McDermott — plus a handful of new intake-only leads).
+// (Cedar Grove Landscape Co. — Ellison, Patel, Aleman, Marsh, Brightwater,
+// Pike, Ozawa, Delgado — plus a handful of new intake-only leads).
 //
 // Full-sidebar pass (2026-09-22): every item in the real product's left
 // nav (Command Center, Pipeline, Leads, Clients, Properties, Estimates,
@@ -29,16 +29,16 @@ import { Icon } from '../components/Icon'
 
 export function InteractiveDemoPage() {
   const tasks = [
-    { title: 'Follow up with Nicole Knesley', overdue: true, tags: [{ label: 'Follow-Up', variant: 'follow' }, { label: 'Jul 6', variant: 'overdue' }] },
-    { title: 'Follow up with Sydney Lampard', overdue: true, tags: [{ label: 'Follow-Up', variant: 'follow' }, { label: 'Jul 6', variant: 'overdue' }] },
-    { title: 'Post site-visit email · Julie Grumley', overdue: false, tags: [{ label: 'Email', variant: 'email' }] },
-    { title: 'Confirm crew for Vijay Dhulipala install', overdue: false, tags: [{ label: 'Operations', variant: 'website' }] },
-    { title: 'Send updated proposal to T. McDermott', overdue: false, tags: [{ label: 'Follow-Up', variant: 'follow' }] },
+    { title: 'Follow up with Maya Ellison', overdue: true, tags: [{ label: 'Follow-Up', variant: 'follow' }, { label: 'Jul 6', variant: 'overdue' }] },
+    { title: 'Follow up with Jordan Pike', overdue: true, tags: [{ label: 'Follow-Up', variant: 'follow' }, { label: 'Jul 6', variant: 'overdue' }] },
+    { title: 'Post site-visit email · Hannah Marsh', overdue: false, tags: [{ label: 'Email', variant: 'email' }] },
+    { title: 'Confirm crew for Owen Brightwater install', overdue: false, tags: [{ label: 'Operations', variant: 'website' }] },
+    { title: 'Send updated proposal to R. Delgado', overdue: false, tags: [{ label: 'Follow-Up', variant: 'follow' }] },
   ]
 
   const leadDetails = [
     {
-      id: 'knesley', name: 'Nicole Knesley', sub: 'CLIENT · LORTON VA', phone: '(571) 451-4944', address: '6005 Chapman Rd, Lorton, VA 22079',
+      id: 'ellison', name: 'Maya Ellison', sub: 'CLIENT · MAPLE RIDGE', phone: '(555) 010-0142', address: '118 Sample Lane, Maple Ridge',
       ops: [
         { title: 'Pool Coping Replacement', meta: '$58,200', tag: 'Budget Qualified', variant: 'qual' },
         { title: 'Bi-weekly Maintenance', meta: '$340/visit', tag: 'Active', variant: 'rapport' },
@@ -46,17 +46,17 @@ export function InteractiveDemoPage() {
       note: 'Budget conversation went well on the site walk — waiting on a follow-up call before the proposal goes out.',
     },
     {
-      id: 'grumley', name: 'Julie Grumley', sub: 'CLIENT · FAIRFAX VA', phone: '(703) 288-1102', address: '412 Vale Ct, Fairfax, VA 22030',
+      id: 'marsh', name: 'Hannah Marsh', sub: 'CLIENT · CEDAR GROVE', phone: '(555) 010-0187', address: '42 Example Ct, Cedar Grove',
       ops: [{ title: 'Tree Removal', meta: '$8,200', tag: 'Discovery', variant: 'website' }],
       note: 'First contact from a referral. Site walk scheduled — two dead oaks near the driveway.',
     },
     {
-      id: 'dhulipala', name: 'Vijay Dhulipala', sub: 'CLIENT · VIENNA VA', phone: '(703) 552-9081', address: '88 Birchwood Ln, Vienna, VA 22180',
+      id: 'brightwater', name: 'Owen Brightwater', sub: 'CLIENT · OAK HOLLOW', phone: '(555) 010-0163', address: '88 Birchwood Ln, Oak Hollow',
       ops: [{ title: 'Backyard Redesign', meta: '$32,000', tag: 'Discovery', variant: 'website' }],
       note: 'Full backyard redesign — patio, lighting, planting beds. Waiting on a second measurement visit.',
     },
     {
-      id: 'lampard', name: 'Sydney Lampard', sub: 'CLIENT · ALEXANDRIA VA', phone: '(571) 902-7734', address: '19 Duke St, Alexandria, VA 22314',
+      id: 'pike', name: 'Jordan Pike', sub: 'CLIENT · RIVERTON', phone: '(555) 010-0119', address: '19 Harbor St, Riverton',
       ops: [{ title: 'Deck Lighting', meta: '$18,000', tag: 'Decision Pending', variant: 'follow' }],
       note: 'Proposal sent 6 days ago. No response yet — this is the deal Groundwork AI is flagging as going quiet.',
     },
@@ -66,12 +66,12 @@ export function InteractiveDemoPage() {
     { client: 'R. Aleman', job: 'Full landscape · job complete, not yet invoiced', tag: 'Needs an Invoice', variant: 'qual' },
     { client: 'D. Patel', job: 'Hardscape · invoiced Jul 3, unpaid 12 days', tag: 'Needs to be Paid', variant: 'red' },
     { client: 'L. Ozawa', job: "Maint. Contract · amount doesn't match estimate", tag: "Something's Off", variant: 'red' },
-    { client: 'J. Grumley', job: 'Tree Removal · 3 calls, no answer', tag: 'Needs Your Call', variant: 'follow' },
+    { client: 'H. Marsh', job: 'Tree Removal · 3 calls, no answer', tag: 'Needs Your Call', variant: 'follow' },
   ]
 
   const aiDeals = [
-    { name: 'Nicole Knesley', detail: 'Pool Coping · $58,200 · no contact 7 days', risk: '$58,200 at risk', action: 'Suggested action: a personal check-in call today — deals with no contact past 5 days lose 3x the close rate for every week they sit.' },
-    { name: 'Sydney Lampard', detail: 'Deck lighting · $18,000 · missed follow-up', risk: '$18,000 at risk', action: 'Suggested action: send the "still thinking it over?" template — reps who follow up within 24 hours of a stall recover 4 in 10 of these deals.' },
+    { name: 'Maya Ellison', detail: 'Pool Coping · $58,200 · no contact 7 days', risk: '$58,200 at risk', action: 'Suggested action: a personal check-in call today — deals with no contact past 5 days lose 3x the close rate for every week they sit.' },
+    { name: 'Jordan Pike', detail: 'Deck lighting · $18,000 · missed follow-up', risk: '$18,000 at risk', action: 'Suggested action: send the "still thinking it over?" template — reps who follow up within 24 hours of a stall recover 4 in 10 of these deals.' },
   ]
 
   // Role switcher — lets a visitor see the same sample workspace the way
@@ -80,11 +80,11 @@ export function InteractiveDemoPage() {
   // documented on /product/admin and /roles. "owner" shows everything
   // (no filtering) since Owner is the full-access role in that same model.
   const roles: { key: string; label: string; name: string; groups: string[]; landing: string }[] = [
-    { key: 'owner', label: 'Owner', name: 'Tyler', groups: ['sales', 'financial', 'insights', 'operations', 'admin'], landing: 'command' },
+    { key: 'owner', label: 'Owner', name: 'Alex', groups: ['sales', 'financial', 'insights', 'operations', 'admin'], landing: 'command' },
     { key: 'sales', label: 'Sales Rep', name: 'Marcus', groups: ['sales'], landing: 'pipeline' },
     { key: 'office', label: 'Office Manager', name: 'Angela', groups: ['sales', 'financial', 'insights'], landing: 'money' },
     { key: 'ops', label: 'Dispatcher', name: 'Jasmine', groups: ['operations'], landing: 'dispatch' },
-    { key: 'foreman', label: 'Foreman', name: 'N. Knesley', groups: ['operations'], landing: 'workorders' },
+    { key: 'foreman', label: 'Foreman', name: 'M. Ellison', groups: ['operations'], landing: 'workorders' },
   ]
 
   const sidebarStops = ['command', 'pipeline', 'leads', 'clients', 'properties', 'estimates', 'money', 'budget', 'invoicing', 'reports', 'schedule', 'recurring', 'dispatch', 'workorders', 'assets', 'inventory', 'timetracker', 'clientportal', 'employees', 'aar', 'audit']
@@ -219,7 +219,7 @@ export function InteractiveDemoPage() {
                       <div class="demo-bell-dropdown-list" data-demo-bell-dropdown-list></div>
                     </div>
                   </span>
-                  <span style="opacity: 0.7;" data-demo-topbar-name>Tyler</span>
+                  <span style="opacity: 0.7;" data-demo-topbar-name>Alex</span>
                   {/* Fullscreen-exit — only ever visible while the box is
                       in full-screen mode (CSS-gated, see .pm-workspace
                       .pm-fullscreen-exit in styles.css); the entry trigger
@@ -229,7 +229,7 @@ export function InteractiveDemoPage() {
                   </button>
                 </div>
                 <div class="demo-search-empty" data-demo-search-empty hidden>
-                  No matches in this sample workspace for “<span data-demo-search-empty-term></span>”. Try “Knesley,”
+                  No matches in this sample workspace for “<span data-demo-search-empty-term></span>”. Try “Ellison,”
                   “invoice,” or clear the search to keep exploring.
                 </div>
 
@@ -327,18 +327,18 @@ export function InteractiveDemoPage() {
                     <div class="demo-kanban-wide">
                       <div data-demo-kanban-col="newlead">
                         <div class="demo-kanban-h" data-demo-kanban-h style="border-bottom-color: var(--gw-forest-600);">New Lead · <span data-demo-kanban-count>1</span></div>
-                        <div class="demo-lead-card" draggable="true" data-demo-lead="grumley" data-demo-searchable="julie grumley tree removal" style="background: var(--gw-cream-200); border-radius: 6px; padding: 10px;">
-                          <div style="font-size: 12px; font-weight: 600;">Julie Grumley</div>
+                        <div class="demo-lead-card" draggable="true" data-demo-lead="marsh" data-demo-searchable="hannah marsh tree removal" style="background: var(--gw-cream-200); border-radius: 6px; padding: 10px;">
+                          <div style="font-size: 12px; font-weight: 600;">Hannah Marsh</div>
                           <div style="font-size: 10.5px; color: var(--gw-ink-500);">Tree Removal · $8.2k</div>
-                          <div class="demo-kanban-meta"><span class="demo-avatar">JG</span><span>2d in stage</span></div>
+                          <div class="demo-kanban-meta"><span class="demo-avatar">AR</span><span>2d in stage</span></div>
                         </div>
                       </div>
                       <div data-demo-kanban-col="introcall">
                         <div class="demo-kanban-h" data-demo-kanban-h style="border-bottom-color: var(--gw-green-500);">Intro Call · <span data-demo-kanban-count>1</span></div>
-                        <div class="demo-lead-card" draggable="true" data-demo-lead="dhulipala" data-demo-searchable="vijay dhulipala backyard redesign" style="background: var(--gw-cream-200); border-radius: 6px; padding: 10px;">
-                          <div style="font-size: 12px; font-weight: 600;">Vijay Dhulipala</div>
+                        <div class="demo-lead-card" draggable="true" data-demo-lead="brightwater" data-demo-searchable="owen brightwater backyard redesign" style="background: var(--gw-cream-200); border-radius: 6px; padding: 10px;">
+                          <div style="font-size: 12px; font-weight: 600;">Owen Brightwater</div>
                           <div style="font-size: 10.5px; color: var(--gw-ink-500);">Backyard · $32k</div>
-                          <div class="demo-kanban-meta"><span class="demo-avatar">TR</span><span>4d in stage</span></div>
+                          <div class="demo-kanban-meta"><span class="demo-avatar">AR</span><span>4d in stage</span></div>
                           <div class="demo-kanban-nextup">Next: 2nd measurement visit</div>
                         </div>
                       </div>
@@ -348,11 +348,11 @@ export function InteractiveDemoPage() {
                       </div>
                       <div data-demo-kanban-col="estimatedev">
                         <div class="demo-kanban-h" data-demo-kanban-h style="border-bottom-color: var(--gw-amber-500);">Estimate Dev. · <span data-demo-kanban-count>1</span></div>
-                        <div class="demo-lead-card" draggable="true" data-demo-lead="knesley" data-demo-searchable="nicole knesley pool coping" style="background: var(--gw-green-050); border: 1px solid #C5DDCC; border-radius: 6px; padding: 10px;">
-                          <div style="font-size: 12px; font-weight: 600;">Nicole Knesley</div>
+                        <div class="demo-lead-card" draggable="true" data-demo-lead="ellison" data-demo-searchable="maya ellison pool coping" style="background: var(--gw-green-050); border: 1px solid #C5DDCC; border-radius: 6px; padding: 10px;">
+                          <div style="font-size: 12px; font-weight: 600;">Maya Ellison</div>
                           <div style="font-size: 10.5px; color: var(--gw-ink-500);">Pool Coping · $58k</div>
                           <div style="margin-top: 4px;"><span class="tag tag-qual">Qualified</span></div>
-                          <div class="demo-kanban-meta"><span class="demo-avatar">TR</span><span>6d in stage</span></div>
+                          <div class="demo-kanban-meta"><span class="demo-avatar">AR</span><span>6d in stage</span></div>
                         </div>
                       </div>
                       <div data-demo-kanban-col="presentation">
@@ -361,10 +361,10 @@ export function InteractiveDemoPage() {
                       </div>
                       <div data-demo-kanban-col="decision">
                         <div class="demo-kanban-h" data-demo-kanban-h style="border-bottom-color: var(--gw-red-500);">Decision Pending · <span data-demo-kanban-count>1</span></div>
-                        <div class="demo-lead-card" draggable="true" data-demo-lead="lampard" data-demo-searchable="sydney lampard deck lighting" style="background: var(--gw-cream-200); border-radius: 6px; padding: 10px;">
-                          <div style="font-size: 12px; font-weight: 600;">Sydney Lampard</div>
+                        <div class="demo-lead-card" draggable="true" data-demo-lead="pike" data-demo-searchable="jordan pike deck lighting" style="background: var(--gw-cream-200); border-radius: 6px; padding: 10px;">
+                          <div style="font-size: 12px; font-weight: 600;">Jordan Pike</div>
                           <div style="font-size: 10.5px; color: var(--gw-ink-500);">Deck lighting · $18k</div>
-                          <div class="demo-kanban-meta"><span class="demo-avatar">TR</span><span>9d in stage</span></div>
+                          <div class="demo-kanban-meta"><span class="demo-avatar">AR</span><span>9d in stage</span></div>
                           <div class="demo-kanban-nextup">⚠ No contact 6 days</div>
                         </div>
                       </div>
@@ -468,10 +468,10 @@ export function InteractiveDemoPage() {
                   <PMCard heading="Client Value" chip="Lifetime revenue by account">
                     <div class="demo-hbars" style="margin-bottom: 4px;">
                       {[
-                        { label: 'N. Knesley', pct: 100, value: '$59.9k' },
-                        { label: 'V. Dhulipala', pct: 53, value: '$32.0k' },
-                        { label: 'S. Lampard', pct: 30, value: '$18.0k' },
-                        { label: 'J. Grumley', pct: 14, value: '$8.2k' },
+                        { label: 'M. Ellison', pct: 100, value: '$59.9k' },
+                        { label: 'O. Brightwater', pct: 53, value: '$32.0k' },
+                        { label: 'J. Pike', pct: 30, value: '$18.0k' },
+                        { label: 'H. Marsh', pct: 14, value: '$8.2k' },
                       ].map((s) => (
                         <div class="demo-hbar-row">
                           <span class="demo-hbar-label">{s.label}</span>
@@ -484,10 +484,10 @@ export function InteractiveDemoPage() {
                   <PMCard heading="Client Roster" chip="Click a client to expand">
                     <div data-demo-clientlist>
                       {[
-                        { name: 'Nicole Knesley', addr: '6005 Chapman Rd, Lorton VA', value: '$59.9k lifetime', note: '2 properties on file · bi-weekly maintenance contract active since 2024.' },
-                        { name: 'Julie Grumley', addr: '412 Vale Ct, Fairfax VA', value: '$8.2k lifetime', note: 'New client — first job (tree removal) still in Discovery.' },
-                        { name: 'Vijay Dhulipala', addr: '88 Birchwood Ln, Vienna VA', value: '$32k lifetime', note: 'Backyard redesign in Discovery — second measurement visit pending.' },
-                        { name: 'Sydney Lampard', addr: '19 Duke St, Alexandria VA', value: '$18k lifetime', note: 'Deck lighting proposal sent — this is the deal Groundwork AI is flagging.' },
+                        { name: 'Maya Ellison', addr: '118 Sample Lane, Maple Ridge', value: '$59.9k lifetime', note: '2 properties on file · bi-weekly maintenance contract active since 2024.' },
+                        { name: 'Hannah Marsh', addr: '42 Example Ct, Cedar Grove', value: '$8.2k lifetime', note: 'New client — first job (tree removal) still in Discovery.' },
+                        { name: 'Owen Brightwater', addr: '88 Birchwood Ln, Oak Hollow', value: '$32k lifetime', note: 'Backyard redesign in Discovery — second measurement visit pending.' },
+                        { name: 'Jordan Pike', addr: '19 Duke St, Riverton', value: '$18k lifetime', note: 'Deck lighting proposal sent — this is the deal Groundwork AI is flagging.' },
                       ].map((c) => (
                         <div class="demo-row demo-row-expand" data-demo-expand data-demo-searchable={`${c.name.toLowerCase()} ${c.addr.toLowerCase()}`}>
                           <div class="demo-row-main">
@@ -516,10 +516,10 @@ export function InteractiveDemoPage() {
                   ]} />
                   <PMCard heading="Property Records" chip="Click a property to expand access notes">
                     {[
-                      { addr: '6005 Chapman Rd, Lorton VA', client: 'Nicole Knesley', status: 'Pool coping in progress', note: 'Gate code 4471. Friendly dog on property. Irrigation shutoff behind garage.' },
-                      { addr: '412 Vale Ct, Fairfax VA', client: 'Julie Grumley', status: 'Site walk scheduled', note: 'Two dead oaks near the driveway — confirm utility markout before removal.' },
-                      { addr: '88 Birchwood Ln, Vienna VA', client: 'Vijay Dhulipala', status: 'Awaiting 2nd measurement', note: 'Full backyard redesign — patio, lighting, planting beds. HOA approval on file.' },
-                      { addr: '19 Duke St, Alexandria VA', client: 'Sydney Lampard', status: 'Proposal sent', note: 'Deck lighting — access via side gate only, no rear driveway access.' },
+                      { addr: '118 Sample Lane, Maple Ridge', client: 'Maya Ellison', status: 'Pool coping in progress', note: 'Gate code 4471. Friendly dog on property. Irrigation shutoff behind garage.' },
+                      { addr: '42 Example Ct, Cedar Grove', client: 'Hannah Marsh', status: 'Site walk scheduled', note: 'Two dead oaks near the driveway — confirm utility markout before removal.' },
+                      { addr: '88 Birchwood Ln, Oak Hollow', client: 'Owen Brightwater', status: 'Awaiting 2nd measurement', note: 'Full backyard redesign — patio, lighting, planting beds. HOA approval on file.' },
+                      { addr: '19 Duke St, Riverton', client: 'Jordan Pike', status: 'Proposal sent', note: 'Deck lighting — access via side gate only, no rear driveway access.' },
                     ].map((p) => (
                       <div class="demo-row demo-row-expand" data-demo-expand data-demo-searchable={`${p.addr.toLowerCase()} ${p.client.toLowerCase()}`}>
                         <div class="demo-row-main">
@@ -582,10 +582,10 @@ export function InteractiveDemoPage() {
                       </thead>
                       <tbody>
                         {[
-                          { num: 'EST-1042', client: 'N. Knesley', title: 'Pool Coping Replacement', amount: '$58,200', tag: 'Sent', status: 'follow', variant: 'follow', tagLabel: 'Follow-up needed', engagement: 'Opened 3× · last Jul 4', updated: 'Jul 4', materials: '$31,400', labor: '$21,800', margin: '15%' },
-                          { num: 'EST-1041', client: 'J. Grumley', title: 'Tree Removal', amount: '$8,200', tag: 'Draft', status: 'draft', variant: 'follow', tagLabel: 'Draft', engagement: 'Not yet sent', updated: 'Jul 2', materials: '$900', labor: '$5,200', margin: '25%' },
-                          { num: 'EST-1039', client: 'V. Dhulipala', title: 'Backyard Redesign', amount: '$32,000', tag: 'Viewed', status: 'viewed', variant: 'website', tagLabel: 'Viewed', engagement: 'Opened 1× · Jun 30', updated: 'Jun 30', materials: '$18,600', labor: '$10,400', margin: '9%' },
-                          { num: 'EST-1035', client: 'S. Lampard', title: 'Deck Lighting', amount: '$18,000', tag: 'Accepted', status: 'accepted', variant: 'rapport', tagLabel: 'Accepted', engagement: 'Signed Jun 24', updated: 'Jun 24', materials: '$9,200', labor: '$6,300', margin: '14%' },
+                          { num: 'EST-1042', client: 'M. Ellison', title: 'Pool Coping Replacement', amount: '$58,200', tag: 'Sent', status: 'follow', variant: 'follow', tagLabel: 'Follow-up needed', engagement: 'Opened 3× · last Jul 4', updated: 'Jul 4', materials: '$31,400', labor: '$21,800', margin: '15%' },
+                          { num: 'EST-1041', client: 'H. Marsh', title: 'Tree Removal', amount: '$8,200', tag: 'Draft', status: 'draft', variant: 'follow', tagLabel: 'Draft', engagement: 'Not yet sent', updated: 'Jul 2', materials: '$900', labor: '$5,200', margin: '25%' },
+                          { num: 'EST-1039', client: 'O. Brightwater', title: 'Backyard Redesign', amount: '$32,000', tag: 'Viewed', status: 'viewed', variant: 'website', tagLabel: 'Viewed', engagement: 'Opened 1× · Jun 30', updated: 'Jun 30', materials: '$18,600', labor: '$10,400', margin: '9%' },
+                          { num: 'EST-1035', client: 'J. Pike', title: 'Deck Lighting', amount: '$18,000', tag: 'Accepted', status: 'accepted', variant: 'rapport', tagLabel: 'Accepted', engagement: 'Signed Jun 24', updated: 'Jun 24', materials: '$9,200', labor: '$6,300', margin: '14%' },
                         ].map((e) => (
                           <>
                             <tr data-demo-table-row data-demo-status={e.status} data-demo-searchable={`${e.title.toLowerCase()} ${e.client.toLowerCase()} ${e.num.toLowerCase()}`}>
@@ -696,8 +696,8 @@ export function InteractiveDemoPage() {
                     ))}
                   </PMCard>
                   <PMCard heading="Overhead Pools" chip="Immutable history">
-                    <div style="font-size: 11.5px; color: var(--gw-ink-500); padding: 6px 0; border-bottom: 1px solid var(--gw-cream-300);">Shop &amp; yard · $612k/yr pool · effective Jul 1, 2026</div>
-                    <div style="font-size: 11.5px; color: var(--gw-ink-500); padding: 6px 0;">Insurance &amp; admin · $198k/yr pool · effective Jan 1, 2026</div>
+                    <div style="font-size: 11.5px; color: var(--gw-ink-500); padding: 6px 0; border-bottom: 1px solid var(--gw-cream-300);">Shop &amp; yard · $612k/yr pool · effective Jul 1</div>
+                    <div style="font-size: 11.5px; color: var(--gw-ink-500); padding: 6px 0;">Insurance &amp; admin · $198k/yr pool · effective Jan 1</div>
                   </PMCard>
                   <DemoGoto to="estimates" label="See these rates price a real estimate" />
                 </div>
@@ -724,7 +724,7 @@ export function InteractiveDemoPage() {
                       { client: 'R. Aleman', job: 'Full landscape', amount: '$84,000', tag: 'Paid', variant: 'rapport' },
                       { client: 'D. Patel', job: 'Hardscape', amount: '$52,000', tag: 'Deposit', variant: 'qual' },
                       { client: 'L. Ozawa', job: 'Maint. Contract', amount: '$1,200', tag: 'Past due 12d', variant: 'red' },
-                      { client: 'J. Grumley', job: 'Tree Removal', amount: '$8,200', tag: 'Sent', variant: 'website' },
+                      { client: 'H. Marsh', job: 'Tree Removal', amount: '$8,200', tag: 'Sent', variant: 'website' },
                     ].map((row) => (
                       <div class="demo-row" data-demo-handle data-demo-handled-label="Reminder sent" data-demo-searchable={`${row.client.toLowerCase()} ${row.job.toLowerCase()}`}>
                         <div>
@@ -748,7 +748,7 @@ export function InteractiveDemoPage() {
                     block to expand its dispatch note — reuses the generic
                     data-demo-expand handler already wired in site.js. */}
                 <div data-demo-panel="schedule" hidden>
-                  <PMTitleRow title="Schedule" sub="SAMPLE WORKSPACE · WEEK OF JULY 7 · CALENDAR + CREW VIEW" />
+                  <PMTitleRow title="Schedule" sub="SAMPLE WORKSPACE · THIS WEEK · CALENDAR + CREW VIEW" />
                   <PMStats stats={[
                     { label: 'Scheduled Hours', value: '146' },
                     { label: 'Crew Utilization', value: '91%', variant: 'sold' },
@@ -758,7 +758,7 @@ export function InteractiveDemoPage() {
                   <div class="demo-schedule-toolbar">
                     <div class="demo-schedule-datenav">
                       <span class="demo-schedule-navbtn"><Icon name="arrow" size={11} style="transform: scaleX(-1);" /></span>
-                      <span>Jul 7 – Jul 11, 2026</span>
+                      <span>Mon – Fri · this week</span>
                       <span class="demo-schedule-navbtn"><Icon name="arrow" size={11} /></span>
                       <span class="demo-schedule-todaybtn">Today</span>
                     </div>
@@ -802,15 +802,15 @@ export function InteractiveDemoPage() {
                     ]
                     const crews = [
                       { name: 'Crew A', color: 'var(--gw-blue-500)', meta: 'T. Reyes · 4 people · 38/40 hrs', jobs: [
-                        { client: 'N. Knesley', job: 'Pool Coping', meta: 'Day 1 of 2', time: '7:00–3:30', note: 'Dispatched to Field Mode automatically at 6:30 AM. Foreman gets the route, checklist, and client notes on their phone.' },
-                        { client: 'N. Knesley', job: 'Pool Coping', meta: 'Day 2 of 2', time: '7:00–3:30', note: 'Final day — grout, seal, and client walkthrough. Work order auto-closes once the checklist is complete.' },
+                        { client: 'M. Ellison', job: 'Pool Coping', meta: 'Day 1 of 2', time: '7:00–3:30', note: 'Dispatched to Field Mode automatically at 6:30 AM. Foreman gets the route, checklist, and client notes on their phone.' },
+                        { client: 'M. Ellison', job: 'Pool Coping', meta: 'Day 2 of 2', time: '7:00–3:30', note: 'Final day — grout, seal, and client walkthrough. Work order auto-closes once the checklist is complete.' },
                         null,
                         { client: 'R. Aleman', job: 'Full Landscape', meta: 'Phase 2 of 3', time: '7:00–4:00', note: 'Irrigation rough-in. Materials for phase 3 already staged based on the job\u2019s bill of materials.' },
                         { client: 'R. Aleman', job: 'Full Landscape', meta: 'Phase 3 of 3', time: '7:00–2:30', note: 'Planting + sod. Client walkthrough scheduled for 2:00 PM.' },
                       ]},
                       { name: 'Crew B', color: 'var(--gw-green-500)', meta: 'J. Alvarez · 5 people · 40/40 hrs', jobs: [
                         { client: 'Recurring Maint.', job: 'Route 1 · 6 stops', meta: null, time: '7:00–2:00', note: 'Weekly recurring route — set once, runs on autopilot until the client cancels or the season ends.' },
-                        { client: 'Recurring Maint.', job: 'Route 1 · 6 stops', meta: null, time: '7:00–2:00', conflict: true, note: 'Capacity conflict: Crew B is also assigned an emergency irrigation callout at J. Grumley\u2019s from 1:30\u20133:00 PM today. Scheduling flags the overlap automatically \u2014 reassign a crew or push one job before Tuesday.' },
+                        { client: 'Recurring Maint.', job: 'Route 1 · 6 stops', meta: null, time: '7:00–2:00', conflict: true, note: 'Capacity conflict: Crew B is also assigned an emergency irrigation callout at H. Marsh\u2019s from 1:30\u20133:00 PM today. Scheduling flags the overlap automatically \u2014 reassign a crew or push one job before Tuesday.' },
                         { client: 'Recurring Maint.', job: 'Route 1 · 6 stops', meta: null, time: '7:00–2:00', note: 'Weekly recurring route — set once, runs on autopilot until the client cancels or the season ends.' },
                         { client: 'Recurring Maint.', job: 'Route 2 · 5 stops', meta: null, time: '7:00–1:30', note: 'Bi-weekly route, second week of the cycle. Auto-invoices the morning after completion.' },
                         { client: 'Recurring Maint.', job: 'Route 2 · 5 stops', meta: null, time: '7:00–1:30', note: 'Bi-weekly route, second week of the cycle. Auto-invoices the morning after completion.' },
@@ -819,8 +819,8 @@ export function InteractiveDemoPage() {
                         null,
                         { client: 'D. Patel', job: 'Hardscape Install', meta: 'Day 1 of 3', time: '7:30–4:00', note: 'Skid steer delivered by 7:30 AM. Materials confirmed on-site the day before via the supplier integration.' },
                         { client: 'D. Patel', job: 'Hardscape Install', meta: 'Day 2 of 3', time: '7:30–4:00', note: 'Paver base + drainage. Weather flagged clear all day \u2014 no delay risk.' },
-                        { client: 'S. Lampard', job: 'Deck Lighting', meta: 'Install day', time: '8:00–3:00', note: 'Single-day install. Client will receive an automatic \u201con our way\u201d text 30 minutes out.' },
-                        { client: 'J. Grumley', job: 'Tree Removal', meta: 'Follow-up trim', time: '7:30–11:00', note: 'Short follow-up visit from last month\u2019s removal job \u2014 billed against the original estimate\u2019s punch list.' },
+                        { client: 'J. Pike', job: 'Deck Lighting', meta: 'Install day', time: '8:00–3:00', note: 'Single-day install. Client will receive an automatic \u201con our way\u201d text 30 minutes out.' },
+                        { client: 'H. Marsh', job: 'Tree Removal', meta: 'Follow-up trim', time: '7:30–11:00', note: 'Short follow-up visit from last month\u2019s removal job \u2014 billed against the original estimate\u2019s punch list.' },
                       ]},
                     ]
                     return (
@@ -883,7 +883,7 @@ export function InteractiveDemoPage() {
                     {[
                       {
                         name: 'Bi-Weekly Maintenance',
-                        client: 'N. Knesley',
+                        client: 'M. Ellison',
                         freq: 'Bi-weekly',
                         crew: 'Crew B · Route 2',
                         next: 'Jul 14',
@@ -959,7 +959,7 @@ export function InteractiveDemoPage() {
 
                 {/* ================= 11. Dispatch ================= */}
                 <div data-demo-panel="dispatch" hidden>
-                  <PMTitleRow title="Dispatch Board" sub="SAMPLE WORKSPACE · WEEK OF JULY 7" />
+                  <PMTitleRow title="Dispatch Board" sub="SAMPLE WORKSPACE · THIS WEEK" />
                   <PMStats stats={[
                     { label: 'Scheduled', value: '18' },
                     { label: 'In Progress', value: '3', variant: 'sold' },
@@ -968,7 +968,7 @@ export function InteractiveDemoPage() {
                   ]} />
                   <PMCard heading="Today's Timeline" chip="7:00 AM – 4:00 PM window">
                     {[
-                      { crew: 'Crew A', left: 0, width: 83.3, color: 'var(--gw-green-500)', label: 'Knesley · 7:00–3:30' },
+                      { crew: 'Crew A', left: 0, width: 83.3, color: 'var(--gw-green-500)', label: 'Ellison · 7:00–3:30' },
                       { crew: 'Crew B', left: 0, width: 77.8, color: 'var(--gw-amber-500)', label: 'Maint. route · 7:00–2:00' },
                       { crew: 'Crew C', left: 5.6, width: 94.4, color: 'var(--gw-green-500)', label: 'Patel · 7:30–4:00' },
                     ].map((g) => (
@@ -983,7 +983,7 @@ export function InteractiveDemoPage() {
                   </PMCard>
                   <PMCard heading="Crews" chip="Today's dispatched jobs · click for ETA notes">
                     {[
-                      { crew: 'Crew A', label: 'Knesley · Pool Coping', status: '● On site 07:12', color: 'var(--gw-green-500)', note: 'Checked in on time. Materials delivered yesterday — no blockers expected.' },
+                      { crew: 'Crew A', label: 'Ellison · Pool Coping', status: '● On site 07:12', color: 'var(--gw-green-500)', note: 'Checked in on time. Materials delivered yesterday — no blockers expected.' },
                       { crew: 'Crew B', label: 'Recurring maint. · 6 stops', status: '● En route', color: 'var(--gw-amber-500)', note: 'Stop 2 of 6. Running ~15 min behind schedule after a locked gate at stop 1.' },
                       { crew: 'Crew C', label: 'Patel · Hardscape', status: '● On site 07:45', color: 'var(--gw-green-500)', note: 'Checked in on time. Skid steer delivered by 07:30.' },
                     ].map((row) => (
@@ -998,7 +998,7 @@ export function InteractiveDemoPage() {
                   </PMCard>
                   <PMCard heading="Activity Feed">
                     {[
-                      { text: 'Crew A checked in · Knesley', time: '07:12' },
+                      { text: 'Crew A checked in · Ellison', time: '07:12' },
                       { text: 'Crew C checked in · Patel', time: '07:45' },
                       { text: 'Crew B en route · Maint. stop 2 of 6', time: '08:10' },
                     ].map((row, i) => (
@@ -1012,11 +1012,11 @@ export function InteractiveDemoPage() {
 
                 {/* ================= 12. Work Orders ================= */}
                 <div data-demo-panel="workorders" hidden>
-                  <PMTitleRow title="Work Order #WO-2264" sub="SAMPLE WORKSPACE · KNESLEY · POOL COPING · CREW A" />
+                  <PMTitleRow title="Work Order #WO-2264" sub="SAMPLE WORKSPACE · ELLISON · POOL COPING · CREW A" />
                   <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
                     <div style="background: var(--gw-cream-200); border-radius: 8px; padding: 12px;">
                       <div class="demo-microlabel">Scheduled</div>
-                      <div style="font-size: 13px; font-weight: 600;">Mon Jul 7 – Tue Jul 8</div>
+                      <div style="font-size: 13px; font-weight: 600;">Mon – Tue</div>
                     </div>
                     <div style="background: var(--gw-cream-200); border-radius: 8px; padding: 12px;">
                       <div class="demo-microlabel">Crew</div>
@@ -1087,7 +1087,7 @@ export function InteractiveDemoPage() {
                           { name: 'Zero-Turn Mower', tagline: 'Exmark 60"', cat: 'equipment', catLabel: 'Equipment', crew: 'Crew B', status: 'In Use', variant: 'rapport', last: 'Jun 15', next: 'Sep 15', detail: 'Blade sharpening + deck cleaning Jun 15. 288 hours on the meter.' },
                           { name: '½-Ton Pickup', tagline: 'Ford F-150 · Unit 02', cat: 'vehicle', catLabel: 'Vehicle', crew: 'Unassigned', status: 'Available', variant: 'website', last: 'May 30', next: 'Aug 30', detail: 'Standard oil change interval. Currently parked at the yard — available for next dispatch.' },
                           { name: 'Compact Excavator', tagline: 'Kubota KX040', cat: 'equipment', catLabel: 'Equipment', crew: 'Unassigned', status: 'Available', variant: 'website', last: 'Jun 1', next: 'Sep 1', detail: 'Undercarriage inspection Jun 1. Available for hardscape jobs starting next week.' },
-                          { name: 'Utility Trailer', tagline: '12ft open · Unit 07', cat: 'vehicle', catLabel: 'Vehicle', crew: 'Crew A', status: 'In Use', variant: 'rapport', last: 'Apr 22', next: 'Oct 22', detail: 'Wheel bearing repack Apr 22. Hauling irrigation materials for the Knesley job this week.' },
+                          { name: 'Utility Trailer', tagline: '12ft open · Unit 07', cat: 'vehicle', catLabel: 'Vehicle', crew: 'Crew A', status: 'In Use', variant: 'rapport', last: 'Apr 22', next: 'Oct 22', detail: 'Wheel bearing repack Apr 22. Hauling irrigation materials for the Ellison job this week.' },
                         ].map((a) => (
                           <>
                             <tr data-demo-table-row data-demo-status={a.cat} data-demo-searchable={`${a.name.toLowerCase()} ${a.tagline.toLowerCase()} ${a.crew.toLowerCase()}`}>
@@ -1166,7 +1166,7 @@ export function InteractiveDemoPage() {
                           {[
                             { name: 'Pre-Emergent Herbicide', tagline: '2.5-gal jugs', onhand: '3', reorder: '6', low: true, supplier: 'Turf Supply Co.', detail: 'Below reorder point — flagged after last week\u2019s spring cleanup round used more than forecast. A purchase order was opened Jul 5 for 12 more jugs.' },
                             { name: 'Paver Base Gravel', tagline: 'Yard bulk · tons', onhand: '4', reorder: '3', low: false, supplier: 'Cedar Grove Aggregate', detail: 'Comfortably above reorder point. Reserved 1.5 tons against D. Patel\u2019s hardscape install this week.' },
-                            { name: 'Irrigation Fittings Kit', tagline: '¾" PVC assortment', onhand: '5', reorder: '8', low: true, supplier: 'Turf Supply Co.', detail: 'Below reorder point after the Grumley emergency callout used most of the on-hand stock. Not yet on an open purchase order — needs one raised.' },
+                            { name: 'Irrigation Fittings Kit', tagline: '¾" PVC assortment', onhand: '5', reorder: '8', low: true, supplier: 'Turf Supply Co.', detail: 'Below reorder point after the Marsh emergency callout used most of the on-hand stock. Not yet on an open purchase order — needs one raised.' },
                             { name: 'Mulch (Dyed Brown)', tagline: 'Yard bulk · cubic yards', onhand: '18', reorder: '10', low: false, supplier: 'Cedar Grove Aggregate', detail: 'Well stocked for the current job list. Last restocked Jun 28.' },
                           ].map((s) => (
                             <>
@@ -1208,7 +1208,7 @@ export function InteractiveDemoPage() {
                   <div class="demo-clock-card">
                     <div>
                       <div class="demo-clock-time" data-demo-clock-time>00:00:00</div>
-                      <div class="demo-clock-sub" data-demo-clock-sub>Clocked in · Pool Coping · N. Knesley</div>
+                      <div class="demo-clock-sub" data-demo-clock-sub>Clocked in · Pool Coping · M. Ellison</div>
                     </div>
                     <button type="button" class="demo-clock-btn running" data-demo-clock-btn>Clock Out</button>
                   </div>
@@ -1218,10 +1218,10 @@ export function InteractiveDemoPage() {
                     { label: 'Overtime (wk)', value: '4', variant: 'overdue' },
                     { label: 'Active Crews', value: '3' },
                   ]} />
-                  <PMCard heading="Week Summary · Jul 7–11" chip="By employee · click to expand daily breakdown">
+                  <PMCard heading="Week Summary · Mon–Fri" chip="By employee · click to expand daily breakdown">
                     {[
-                      { name: 'Tyler Reyes', role: 'Foreman · Crew A', hours: '38.0 hrs', tag: 'On Track', variant: 'rapport', detail: 'Mon 7.5 · Tue 7.5 · Wed 7.5 · Thu 7.5 · Fri 8.0 — all shifts clocked in/out on time.' },
-                      { name: 'Marcus Webb', role: 'Crew A', hours: '38.0 hrs', tag: 'On Track', variant: 'rapport', detail: 'Mon 7.5 · Tue 7.5 · Wed 7.5 · Thu 7.5 · Fri 8.0 — matches Tyler\u2019s shift on the Knesley job.' },
+                      { name: 'Alex Reyes', role: 'Foreman · Crew A', hours: '38.0 hrs', tag: 'On Track', variant: 'rapport', detail: 'Mon 7.5 · Tue 7.5 · Wed 7.5 · Thu 7.5 · Fri 8.0 — all shifts clocked in/out on time.' },
+                      { name: 'Marcus Webb', role: 'Crew A', hours: '38.0 hrs', tag: 'On Track', variant: 'rapport', detail: 'Mon 7.5 · Tue 7.5 · Wed 7.5 · Thu 7.5 · Fri 8.0 — matches Alex\u2019s shift on the Ellison job.' },
                       { name: 'Jasmine Alvarez', role: 'Foreman · Crew B', hours: '42.0 hrs', tag: '2.0 OT', variant: 'follow', detail: 'Recurring maintenance route ran long Wed due to a locked gate at stop 1 — 2 hrs of overtime flagged for payroll review.' },
                       { name: 'Priya Anand', role: 'Crew B', hours: '40.0 hrs', tag: 'On Track', variant: 'rapport', detail: 'Full 40-hour week across the two recurring maintenance routes.' },
                       { name: 'Dmitri Sokolov', role: 'Foreman · Crew C', hours: '34.0 hrs', tag: 'Under 40', variant: 'website', detail: 'Hardscape install wrapped early Thursday — no Friday job assigned yet.' },
@@ -1271,9 +1271,9 @@ export function InteractiveDemoPage() {
                   </PMCard>
                   <PMCard heading="Portal Users" chip="3 total · click Disable/Enable to toggle">
                     {[
-                      { name: 'Nicole Knesley', status: 'Active', last: 'Logged in 2d ago' },
+                      { name: 'Maya Ellison', status: 'Active', last: 'Logged in 2d ago' },
                       { name: 'D. Patel', status: 'Pending', last: 'Invited · not yet accepted' },
-                      { name: 'R. Aleman', status: 'Disabled', last: 'Revoked by Tyler' },
+                      { name: 'R. Aleman', status: 'Disabled', last: 'Revoked by Alex' },
                     ].map((u) => (
                       <div class="demo-row demo-portal-user" data-demo-portal-status={u.status}>
                         <div>
@@ -1296,9 +1296,9 @@ export function InteractiveDemoPage() {
                       <span style="font-size: 9.5px; letter-spacing: 0.06em; color: var(--gw-ink-500); text-transform: uppercase; font-weight: 600; padding-bottom: 6px; border-bottom: 1px solid var(--gw-cream-300);">Detail</span>
                       <span style="font-size: 9.5px; letter-spacing: 0.06em; color: var(--gw-ink-500); text-transform: uppercase; font-weight: 600; padding-bottom: 6px; border-bottom: 1px solid var(--gw-cream-300);">Date</span>
                       {[
-                        { event: 'Login', actor: 'Nicole Knesley', detail: 'Portal home', date: 'Jul 6' },
-                        { event: 'Invite sent', actor: 'Tyler', detail: 'D. Patel', date: 'Jul 3' },
-                        { event: 'Access revoked', actor: 'Tyler', detail: 'R. Aleman', date: 'Jun 28' },
+                        { event: 'Login', actor: 'Maya Ellison', detail: 'Portal home', date: 'Jul 6' },
+                        { event: 'Invite sent', actor: 'Alex', detail: 'D. Patel', date: 'Jul 3' },
+                        { event: 'Access revoked', actor: 'Alex', detail: 'R. Aleman', date: 'Jun 28' },
                       ].map((r, i) => (
                         <>
                           <span style={`font-size: 11px; padding: 6px 0;${i < 2 ? ' border-bottom: 1px solid var(--gw-cream-300);' : ''}`}>{r.event}</span>
@@ -1327,7 +1327,7 @@ export function InteractiveDemoPage() {
                   <PMCard heading="Pending Approvals" chip="Click Approve or Deny">
                     {[
                       { title: 'PTO request \u00b7 Chloe Ferretti', sub: 'Jul 21\u201325 \u00b7 5 days \u00b7 Crew C', id: 'pto-1' },
-                      { title: 'Timesheet correction \u00b7 Jasmine Alvarez', sub: 'Wed Jul 9 \u00b7 +2.0 hrs \u00b7 overtime flagged', id: 'pto-2' },
+                      { title: 'Timesheet correction \u00b7 Jasmine Alvarez', sub: 'Wed \u00b7 +2.0 hrs \u00b7 overtime flagged', id: 'pto-2' },
                     ].map((a) => (
                       <div class="demo-row demo-approval-row" data-demo-approval-row={a.id}>
                         <div>
@@ -1362,14 +1362,14 @@ export function InteractiveDemoPage() {
                       </thead>
                       <tbody>
                         {[
-                          { name: 'Tyler Reyes', role: 'Foreman', cat: 'foreman', crew: 'Crew A', status: 'Active', variant: 'rapport', hire: 'Mar 2022', detail: 'Leads Crew A. Certified for pool coping and hardscape installs. Direct line for client walkthroughs.' },
+                          { name: 'Alex Reyes', role: 'Foreman', cat: 'foreman', crew: 'Crew A', status: 'Active', variant: 'rapport', hire: 'Mar 2022', detail: 'Leads Crew A. Certified for pool coping and hardscape installs. Direct line for client walkthroughs.' },
                           { name: 'Marcus Webb', role: 'Landscape Tech', cat: 'crew', crew: 'Crew A', status: 'Active', variant: 'rapport', hire: 'Jun 2023', detail: 'General labor + irrigation rough-in. Cross-trained on skid steer operation.' },
                           { name: 'Jasmine Alvarez', role: 'Foreman', cat: 'foreman', crew: 'Crew B', status: 'Active', variant: 'rapport', hire: 'Jan 2021', detail: 'Leads Crew B\u2019s recurring maintenance routes. Manages the weekly route schedule directly.' },
                           { name: 'Priya Anand', role: 'Maintenance Tech', cat: 'crew', crew: 'Crew B', status: 'Active', variant: 'rapport', hire: 'Aug 2024', detail: 'Runs Route 2 stops solo on Fridays. Recently certified on the new mower fleet.' },
                           { name: 'Dmitri Sokolov', role: 'Foreman', cat: 'foreman', crew: 'Crew C', status: 'Active', variant: 'rapport', hire: 'Nov 2020', detail: 'Leads Crew C\u2019s hardscape installs. Longest-tenured foreman on staff.' },
                           { name: 'Chloe Ferretti', role: 'Landscape Tech', cat: 'crew', crew: 'Crew C', status: 'On PTO', variant: 'follow', hire: 'Apr 2024', detail: 'Out through Jul 12 \u2014 approved vacation. Crew C is running one tech short until she\u2019s back.' },
                           { name: 'Nadia Chen', role: 'Office Manager', cat: 'office', crew: '\u2014', status: 'Active', variant: 'rapport', hire: 'Feb 2022', detail: 'Handles invoicing follow-up, client portal invites, and AAR review triage.' },
-                          { name: 'Tyler', role: 'Owner / Admin', cat: 'office', crew: '\u2014', status: 'Active', variant: 'rapport', hire: 'Founder', detail: 'Full admin access \u2014 Budget & Rates, Client Portal, and Admin & Permissions.' },
+                          { name: 'Alex', role: 'Owner / Admin', cat: 'office', crew: '\u2014', status: 'Active', variant: 'rapport', hire: 'Founder', detail: 'Full admin access \u2014 Budget & Rates, Client Portal, and Admin & Permissions.' },
                           { name: 'Open: Crew C Tech', role: 'Landscape Tech', cat: 'crew', crew: 'Crew C', status: 'Hiring', variant: 'overdue', hire: '\u2014', detail: 'Posted 2 weeks ago to cover Chloe\u2019s route load during peak season. 4 applicants in review.' },
                         ].map((e) => (
                           <>
@@ -1417,7 +1417,7 @@ export function InteractiveDemoPage() {
                   ]} />
                   <PMCard heading="Submitted Reports" chip="Click a report to mark it reviewed">
                     {[
-                      { crew: 'Crew A', job: 'Knesley · Pool Coping', date: 'Jul 6', flag: false },
+                      { crew: 'Crew A', job: 'Ellison · Pool Coping', date: 'Jul 6', flag: false },
                       { crew: 'Crew C', job: 'Patel · Hardscape', date: 'Jul 6', flag: false },
                       { crew: 'Crew B', job: 'Ozawa · Maint. stop 3', date: 'Jul 5', flag: true },
                     ].map((r) => (
@@ -1496,7 +1496,7 @@ export function InteractiveDemoPage() {
                   <div style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 14px;">
                     <PMCard heading="Rep Leaderboard" chip="Sold this quarter">
                       {[
-                        { name: 'Tyler Reyes', value: '$186k', pct: 100 },
+                        { name: 'Alex Reyes', value: '$186k', pct: 100 },
                         { name: 'Marcus Webb', value: '$94k', pct: 51 },
                         { name: 'D. Patel (Estimator)', value: '$52k', pct: 28 },
                       ].map((r, i) => (
@@ -1560,13 +1560,13 @@ export function InteractiveDemoPage() {
                       </thead>
                       <tbody>
                         {[
-                          { event: 'Estimate discounted −15%', cat: 'financial', actor: 'Tyler', detail: 'EST-1035 · S. Lampard', ip: '73.14.xx.xx', when: '2m ago', full: 'Discount required Owner-level approval per the Financial Overview permission rule — logged automatically, cannot be edited or deleted.' },
-                          { event: 'Role permission changed', cat: 'access', actor: 'Tyler', detail: "Estimator role: revoked Payments view", ip: '73.14.xx.xx', when: '18m ago', full: 'Changed via Admin & Permissions → Roles & Permissions matrix. Applies to all 2 users currently on the Estimator role.' },
-                          { event: 'Client Portal access revoked', cat: 'access', actor: 'Tyler', detail: 'R. Aleman', ip: '73.14.xx.xx', when: '1h ago', full: 'Revoked from the Client Portal admin screen. R. Aleman can no longer log in to view job status.' },
+                          { event: 'Estimate discounted −15%', cat: 'financial', actor: 'Alex', detail: 'EST-1035 · J. Pike', ip: '73.14.xx.xx', when: '2m ago', full: 'Discount required Owner-level approval per the Financial Overview permission rule — logged automatically, cannot be edited or deleted.' },
+                          { event: 'Role permission changed', cat: 'access', actor: 'Alex', detail: "Estimator role: revoked Payments view", ip: '73.14.xx.xx', when: '18m ago', full: 'Changed via Admin & Permissions → Roles & Permissions matrix. Applies to all 2 users currently on the Estimator role.' },
+                          { event: 'Client Portal access revoked', cat: 'access', actor: 'Alex', detail: 'R. Aleman', ip: '73.14.xx.xx', when: '1h ago', full: 'Revoked from the Client Portal admin screen. R. Aleman can no longer log in to view job status.' },
                           { event: 'Job rescheduled', cat: 'schedule', actor: 'Nadia Chen', detail: 'Crew B · Recurring Route 1 → Wed 8:00 AM', ip: '108.2.xx.xx', when: '2h ago', full: 'Moved via drag-and-drop on the Schedule calendar to resolve a capacity conflict with an emergency callout.' },
-                          { event: 'Invoice sent', cat: 'financial', actor: 'Nadia Chen', detail: 'J. Grumley · $8,200', ip: '108.2.xx.xx', when: '3h ago', full: 'Generated from the accepted estimate EST-1041 and emailed directly from Invoice Reporting.' },
-                          { event: 'Work order reassigned', cat: 'schedule', actor: 'Tyler', detail: 'WO-2264 · Crew A → Crew A (no change, confirmed)', ip: '73.14.xx.xx', when: '5h ago', full: 'Dispatcher confirmed the existing crew assignment after a client reschedule request — no crew change, timestamp logged regardless.' },
-                          { event: 'Login', cat: 'access', actor: 'Tyler', detail: 'Owner / Admin', ip: '73.14.xx.xx', when: 'Yesterday, 6:58 AM', full: 'Standard daily login — no MFA challenge (device already trusted for 30 days).' },
+                          { event: 'Invoice sent', cat: 'financial', actor: 'Nadia Chen', detail: 'H. Marsh · $8,200', ip: '108.2.xx.xx', when: '3h ago', full: 'Generated from the accepted estimate EST-1041 and emailed directly from Invoice Reporting.' },
+                          { event: 'Work order reassigned', cat: 'schedule', actor: 'Alex', detail: 'WO-2264 · Crew A → Crew A (no change, confirmed)', ip: '73.14.xx.xx', when: '5h ago', full: 'Dispatcher confirmed the existing crew assignment after a client reschedule request — no crew change, timestamp logged regardless.' },
+                          { event: 'Login', cat: 'access', actor: 'Alex', detail: 'Owner / Admin', ip: '73.14.xx.xx', when: 'Yesterday, 6:58 AM', full: 'Standard daily login — no MFA challenge (device already trusted for 30 days).' },
                         ].map((a) => (
                           <>
                             <tr data-demo-table-row data-demo-status={a.cat} data-demo-searchable={`${a.event.toLowerCase()} ${a.actor.toLowerCase()} ${a.detail.toLowerCase()}`}>

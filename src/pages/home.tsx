@@ -1,7 +1,7 @@
 import { Layout } from '../components/Layout'
 import { Button } from '../components/Button'
 import { Icon } from '../components/Icon'
-import { CTABand, FAQItem, SectionHead, TestimonialCard } from '../components/Blocks'
+import { CTABand, FAQItem, SectionHead, WorkflowCard } from '../components/Blocks'
 import { PM, PMCard, PMMain, PMSectionLabel, PMSidebar, PMSidebarSimple, PMStats, PMTask, PMTitleRow } from '../components/ProductMock'
 
 export function HomePage() {
@@ -14,7 +14,7 @@ export function HomePage() {
       {/* Hero — tightened to one clear idea (run the business in one
           place) and two CTAs instead of three, both built around getting
           a visitor into /explore fast: the hero tag is itself a link to
-          it, "Try the live demo" leads the button row, and the whole
+          it, "Explore the demo" leads the button row, and the whole
           product mock below is wrapped as a clickable link into it too.
           Mobile swaps that dense desktop mock for a short, dedicated
           explore card instead of a scaled-down (and still scroll-heavy)
@@ -22,8 +22,8 @@ export function HomePage() {
       <header class="hero" data-screen-label="Hero">
         <div class="hero-grid">
           <a href="/explore" class="hero-tag hero-tag-link">
-            <span class="pill">Live</span>
-            Click around the real app — no signup
+            <span class="pill">Demo</span>
+            Click around a sample workspace — no signup
             <Icon name="arrow" size={12} />
           </a>
           <h1>
@@ -35,7 +35,7 @@ export function HomePage() {
           </p>
           <div class="hero-ctas">
             <Button href="/explore" variant="primary" arrow>
-              Try the live demo
+              Explore the demo
             </Button>
             <Button href="/demo" variant="secondary">
               Book a call
@@ -46,7 +46,7 @@ export function HomePage() {
               <svg class="ico" viewBox="0 0 24 24">
                 <polyline points="4 12 10 18 20 6" />
               </svg>
-              Live in 2–3 weeks
+              Start with one workflow
             </span>
             <span class="dot"></span>
             <span>Role-based views from owner to laborer</span>
@@ -63,18 +63,18 @@ export function HomePage() {
             </span>
             <span class="hero-mobile-explore-text">
               <strong>Try it yourself — no signup</strong>
-              <span>Tap into a real, clickable Groundwork workspace</span>
+              <span>A clickable sample workspace with fictional data</span>
             </span>
             <Icon name="arrow" size={16} />
           </a>
 
           {/* Hero product mock — now a link straight into /explore, with a
-              badge calling out that it's the real app, not a screenshot. */}
-          <a href="/explore" class="hero-mock-link" aria-label="Open the live interactive demo">
+              badge saying it is a sample workspace with fictional data. */}
+          <a href="/explore" class="hero-mock-link" aria-label="Open the interactive sample workspace">
           <div class="hero-mock">
             <span class="hero-mock-badge">
               <Icon name="sparkle" size={13} />
-              This is the real app — click to try it
+              Sample workspace · fictional data · click to explore
             </span>
             <div class="pm pm-lg">
               <PMSidebar />
@@ -86,7 +86,7 @@ export function HomePage() {
                 </div>
                 <PMTitleRow
                   title="Today"
-                  sub="TYLER · TUESDAY, JULY 7"
+                  sub="ALEX · TODAY · SAMPLE DATA"
                   actions={
                     <div style="display:flex; gap: 6px;">
                       <span style="background: var(--gw-forest-800); color: white; padding: 5px 12px; border-radius: 5px; font-size: 11px; font-weight: 500;">
@@ -112,52 +112,52 @@ export function HomePage() {
                 <PMCard heading="My Tasks" chip="2 overdue · Add Task">
                   <PMSectionLabel label="Overdue (2)" />
                   <PMTask
-                    title="Follow up with Nicole Knesley"
+                    title="Follow up with Maya Ellison"
                     overdue
                     tags={[
                       { label: 'Follow-Up', variant: 'follow' },
-                      { label: 'Jul 6, 2026', variant: 'overdue' },
-                      { label: 'Nicole Knesley', variant: 'name' },
+                      { label: '1 day overdue', variant: 'overdue' },
+                      { label: 'Maya Ellison', variant: 'name' },
                     ]}
                   />
                   <PMTask
-                    title="Follow up with Sydney Lampard"
+                    title="Follow up with Jordan Pike"
                     overdue
                     tags={[
                       { label: 'Follow-Up', variant: 'follow' },
-                      { label: 'Jul 6, 2026', variant: 'overdue' },
-                      { label: 'Sydney Lampard', variant: 'name' },
+                      { label: '1 day overdue', variant: 'overdue' },
+                      { label: 'Jordan Pike', variant: 'name' },
                     ]}
                   />
                   <PMSectionLabel label="Upcoming" upcoming />
                   <PMTask
-                    title="Follow up with Theresa McDermott"
+                    title="Follow up with Rosa Delgado"
                     done
                     tags={[
                       { label: 'Follow-Up', variant: 'follow' },
-                      { label: 'Theresa McDermott', variant: 'name' },
+                      { label: 'Rosa Delgado', variant: 'name' },
                     ]}
                   />
                   <PMTask
-                    title="Follow up with Pardha Karamsetty"
+                    title="Follow up with Sam Whitaker"
                     done
                     tags={[
                       { label: 'Follow-Up', variant: 'follow' },
-                      { label: 'Pardha Karamsetty', variant: 'name' },
+                      { label: 'Sam Whitaker', variant: 'name' },
                     ]}
                   />
                   <PMTask
                     title="Post Site Visit Email"
                     tags={[
                       { label: 'Email', variant: 'email' },
-                      { label: 'Nicole Knesley', variant: 'name' },
+                      { label: 'Maya Ellison', variant: 'name' },
                     ]}
                   />
                   <PMTask
-                    title="Follow up with Vijay Dhulipala"
+                    title="Follow up with Owen Brightwater"
                     tags={[
                       { label: 'Follow-Up', variant: 'follow' },
-                      { label: 'Vijay Dhulipala', variant: 'name' },
+                      { label: 'Owen Brightwater', variant: 'name' },
                     ]}
                   />
                 </PMCard>
@@ -240,9 +240,9 @@ export function HomePage() {
               </summary>
               <div class="pillar-row-body">
                 <ul class="pillar-row-list">
-                  <li>Multi-stage pipeline with objection handling &amp; scripts</li>
-                  <li>Automated follow-up scheduling</li>
-                  <li>Estimates, proposals, and pricing tools</li>
+                  <li>Pipeline with your own stages</li>
+                  <li>Follow-up tasks and reminders</li>
+                  <li>Estimates and proposals clients approve online</li>
                 </ul>
                 <div class="pillar-row-snip">
                   <div class="snip-card">
@@ -250,8 +250,8 @@ export function HomePage() {
                       <span class="snip-label">Budget</span>
                       <span class="snip-badge">Stage 4 of 7</span>
                     </div>
-                    <div class="snip-value" style="font-size: 15px;">Nicole Knesley</div>
-                    <div class="snip-sub">Pool Coping · Lorton, VA</div>
+                    <div class="snip-value" style="font-size: 15px;">Maya Ellison</div>
+                    <div class="snip-sub">Pool Coping · Maple Ridge</div>
                   </div>
                 </div>
               </div>
@@ -270,9 +270,9 @@ export function HomePage() {
               </summary>
               <div class="pillar-row-body">
                 <ul class="pillar-row-list">
-                  <li>Invoices tied to jobs, estimates, and change orders</li>
-                  <li>Money Loop — overhead-coverage &amp; cash-health dashboard</li>
-                  <li>Budget &amp; Rates — burdened labor, equipment &amp; overhead costing</li>
+                  <li>Invoices tied to jobs and estimates</li>
+                  <li>Money dashboard — how much overhead you have covered</li>
+                  <li>Rates &amp; Overhead — burdened labor, equipment and overhead costing</li>
                 </ul>
                 <div class="pillar-row-snip">
                   <div class="snip-card">
@@ -302,14 +302,14 @@ export function HomePage() {
               </summary>
               <div class="pillar-row-body">
                 <ul class="pillar-row-list">
-                  <li>Schedule + dispatch + recurring services</li>
+                  <li>Schedule board, dispatch and recurring service plans</li>
                   <li>Crew view, work orders &amp; time tracking</li>
-                  <li>Assets, maintenance, inventory, tools</li>
+                  <li>Assets and equipment maintenance</li>
                 </ul>
                 <div class="pillar-row-snip">
                   <div class="snip-card">
                     <div class="snip-row">
-                      <span class="snip-label">Crew A · Chapman Rd</span>
+                      <span class="snip-label">Crew A · Sample Lane</span>
                       <span class="snip-value" style="font-size: 11px; color: var(--gw-green-500);">On site</span>
                     </div>
                     <div class="snip-row">
@@ -352,7 +352,7 @@ export function HomePage() {
                   ))}
                 </div>
                 <ul class="pillar-row-list">
-                  <li>Access matrix at the screen level, role by role</li>
+                  <li>Role permissions enforced on the server</li>
                   <li>Client Portal — invite, activity log, preview as client</li>
                 </ul>
                 <Button href="/roles" variant="secondary" arrow>
@@ -376,34 +376,31 @@ export function HomePage() {
       <section
         class="section"
         style="background: var(--gw-cream-100); border-top: 1px solid var(--gw-line); border-bottom: 1px solid var(--gw-line);"
-        data-screen-label="Testimonials"
+        data-screen-label="Workflows"
       >
         <div class="wrap">
           <SectionHead
-            eyebrow="What operators say"
-            title="The tool people said they always wanted — finally built for their trade."
+            eyebrow="How teams use it"
+            title="One workflow at a time, for each person on the team."
           />
           <div class="testimonials">
-            <TestimonialCard
-              quote="We replaced three tools and a very tired spreadsheet the first week. My sales manager can actually see the pipeline now — and I can see whether we'll hit the month before it's over."
-              initials="MK"
-              name="Marcus Kolar"
-              role="Owner · Regional landscape company"
+            <WorkflowCard
+              role="Owner"
+              title="Start the day with the whole picture."
+              body="Open pipeline, overdue follow-ups and this week's jobs on one screen, so the morning check-in takes minutes instead of three logins."
             />
-            <TestimonialCard
-              quote="Follow-ups don't slip anymore. That's the whole thing. Every rep opens the same daily view, works the queue, and closes deals we would have lost to silence."
-              initials="AR"
-              name="Angela Ruiz"
-              role="Office Manager · Home services group"
+            <WorkflowCard
+              role="Sales & office"
+              title="Work the follow-up queue, not your memory."
+              body="Each rep sees what is due, what is overdue and what changed. Estimates and notes stay on the client record for whoever picks it up next."
             />
-            <TestimonialCard
-              quote='Field Mode is the first "office" software my foremen have actually used on their own. They open it in the truck, do the day, close it out. That was never happening before.'
-              initials="DT"
-              name="Derek Thompson"
-              role="Operations Director · Multi-crew field service"
+            <WorkflowCard
+              role="Foreman & crew"
+              title="Show up knowing the job."
+              body="Crews see today's work orders, scope and client notes on their phone, then close the day with a short end-of-day report."
             />
           </div>
-          <div class="tm-note">— Illustrative customer voice · Real testimonials to be added at launch</div>
+          <div class="tm-note">Workflow examples, not customer quotes.</div>
         </div>
       </section>
 
@@ -450,7 +447,7 @@ export function HomePage() {
                 ]}
               />
               <PMMain>
-                <PMTitleRow title="Today" sub="TYLER · TUESDAY, JULY 7" />
+                <PMTitleRow title="Today" sub="ALEX · TODAY · SAMPLE DATA" />
                 <PMStats
                   stats={[
                     { label: 'Open', value: '5' },
@@ -463,30 +460,30 @@ export function HomePage() {
                   <PMCard heading="Due Now" chip="2 follow-ups">
                     <div style="border-left: 3px solid var(--gw-red-500); padding: 8px 10px; background: rgba(178,58,58,0.04); border-radius: 4px; margin-bottom: 8px;">
                       <div style="display: flex; justify-content: space-between; align-items: start;">
-                        <div style="font-weight: 600; color: var(--gw-ink-900); font-size: 12.5px;">Nicole Knesley</div>
+                        <div style="font-weight: 600; color: var(--gw-ink-900); font-size: 12.5px;">Maya Ellison</div>
                         <span class="tag tag-red">OVERDUE</span>
                       </div>
-                      <div style="font-size: 11px; color: var(--gw-ink-500); margin-top: 4px;">Pool Coping · Lorton VA · Next: Jul 6, 2026</div>
+                      <div style="font-size: 11px; color: var(--gw-ink-500); margin-top: 4px;">Pool Coping · Maple Ridge · Next: yesterday</div>
                     </div>
                     <div style="border-left: 3px solid var(--gw-red-500); padding: 8px 10px; background: rgba(178,58,58,0.04); border-radius: 4px;">
                       <div style="display: flex; justify-content: space-between; align-items: start;">
-                        <div style="font-weight: 600; color: var(--gw-ink-900); font-size: 12.5px;">Sydney Lampard</div>
+                        <div style="font-weight: 600; color: var(--gw-ink-900); font-size: 12.5px;">Jordan Pike</div>
                         <span class="tag tag-red">OVERDUE</span>
                       </div>
-                      <div style="font-size: 11px; color: var(--gw-ink-500); margin-top: 4px;">Landscape / lighting · Arlington · Next: Jul 6</div>
+                      <div style="font-size: 11px; color: var(--gw-ink-500); margin-top: 4px;">Landscape / lighting · Brookfield · Next: Jul 6</div>
                     </div>
                   </PMCard>
                   <PMCard heading="Recently Updated" chip="6 items">
                     <div style="padding: 6px 0; border-bottom: 1px solid var(--gw-cream-300); font-size: 12px;">
-                      <div style="font-weight: 600; color: var(--gw-ink-900);">Nicole Knesley</div>
+                      <div style="font-weight: 600; color: var(--gw-ink-900);">Maya Ellison</div>
                       <div style="color: var(--gw-ink-500);">Pool Coping · Today</div>
                     </div>
                     <div style="padding: 6px 0; border-bottom: 1px solid var(--gw-cream-300); font-size: 12px;">
-                      <div style="font-weight: 600; color: var(--gw-ink-900);">Vijay Dhulipala</div>
+                      <div style="font-weight: 600; color: var(--gw-ink-900);">Owen Brightwater</div>
                       <div style="color: var(--gw-ink-500);">Backyard Hardscape · Yesterday</div>
                     </div>
                     <div style="padding: 6px 0; font-size: 12px;">
-                      <div style="font-weight: 600; color: var(--gw-ink-900);">Theresa McDermott</div>
+                      <div style="font-weight: 600; color: var(--gw-ink-900);">Rosa Delgado</div>
                       <div style="color: var(--gw-ink-500);">Front Garden · 4d ago</div>
                     </div>
                   </PMCard>
@@ -513,7 +510,7 @@ export function HomePage() {
             <div class="bento-card narrow dark">
               <div class="b-icon">AI</div>
               <h4>Groundwork AI</h4>
-              <p>A slide-over assistant on every screen, plus an owner-level Coach that flags at-risk deals.</p>
+              <p>Suggestions, a setup checklist and a coach view that flags deals going quiet. AI drafting is being verified in production.</p>
             </div>
             <div class="bento-card narrow">
               <div class="b-icon">
@@ -527,28 +524,28 @@ export function HomePage() {
                 <Icon name="file-text" size={18} />
               </div>
               <h4>After Action Reports</h4>
-              <p>A configurable end-of-day field report, required before clock-out.</p>
+              <p>A configurable end-of-day field report you can require before clock-out.</p>
             </div>
             <div class="bento-card narrow">
               <div class="b-icon">
                 <Icon name="refresh" size={18} />
               </div>
               <h4>Workflows &amp; automations</h4>
-              <p>Trigger emails, tasks, and stage changes from events across the system.</p>
+              <p>Create tasks, reminders and team notifications from events. Nothing goes to a customer automatically.</p>
             </div>
             <div class="bento-card narrow">
               <div class="b-icon">
                 <Icon name="smartphone" size={18} />
               </div>
               <h4>Field Mode &amp; mobile</h4>
-              <p>Rugged mobile view for foremen. Read-only crew view for laborers.</p>
+              <p>Runs in the phone’s browser. Crews see today’s work orders, clock time and close out the day.</p>
             </div>
             <div class="bento-card narrow">
               <div class="b-icon">
                 <Icon name="bolt" size={18} />
               </div>
-              <h4>Integrations</h4>
-              <p>QuickBooks, Google Calendar, email, Twilio, Stripe, and an open API for the rest.</p>
+              <h4>Works with your tools</h4>
+              <p>Email built in. Gmail, Google Calendar and texting with your own accounts. QuickBooks stays your books.</p>
             </div>
           </div>
         </div>
@@ -559,29 +556,29 @@ export function HomePage() {
         <div class="wrap">
           <SectionHead
             eyebrow="Implementation"
-            title="Live in 2–3 weeks. Not 2–3 quarters."
-            lede="We migrate your existing data, configure Groundwork to your service lines and stages, train your team by role, and turn it on. No 90-day slog. No abandoned rollout."
+            title="Start with one workflow. Add the rest when it helps."
+            lede="You don't have to switch everything at once. We suggest starting with the pipeline or the schedule, keeping your accounting and payroll tools, and bringing the rest of the business in step by step."
           />
           <div class="steps">
             <div class="step">
-              <div class="step-num">Week 1 — Scope</div>
+              <div class="step-num">Step 1 — Scope</div>
               <h4>Discovery &amp; migration plan</h4>
-              <p>We map your current tools, roles, pipeline stages, service lines, and data. You approve the setup plan.</p>
+              <p>Pick the first workflow, map your roles, stages and service lines, and agree on what moves over.</p>
             </div>
             <div class="step">
-              <div class="step-num">Week 1–2 — Build</div>
+              <div class="step-num">Step 2 — Set up</div>
               <h4>Configuration &amp; data import</h4>
-              <p>Roles, permissions, templates, pipeline, and existing clients / properties / open deals imported and cleaned.</p>
+              <p>Configure roles and stages, then import clients, properties and contacts from spreadsheets. You preview every import before it is applied.</p>
             </div>
             <div class="step">
-              <div class="step-num">Week 2–3 — Train</div>
+              <div class="step-num">Step 3 — Train</div>
               <h4>Role-based training</h4>
               <p>Separate short sessions for owners, office, sales, and field. Everyone learns their view, not the whole app.</p>
             </div>
             <div class="step">
-              <div class="step-num">Week 3 — Go live</div>
-              <h4>Live &amp; supported</h4>
-              <p>You go live with a dedicated implementation lead on call for the first 30 days. No abandoned rollout.</p>
+              <div class="step-num">Step 4 — Go live</div>
+              <h4>Go live, then expand</h4>
+              <p>Run the first workflow for real, review it with us, then add the next one. Timing depends on your data and team.</p>
             </div>
           </div>
         </div>
@@ -590,7 +587,7 @@ export function HomePage() {
       {/* Dark CTA band */}
       <CTABand
         title={<>See <em>your business</em> running on Groundwork in 30 minutes.</>}
-        description="Walk through the workspace with a specialist who knows your trade. No slides. We'll use your real workflow — sales, dispatch, invoicing — and show you exactly what changes."
+        description="Walk through the workspace with a Groundwork specialist. We'll map one of your real workflows — sales, scheduling or job costing — and show you what changes."
         secondaryHref="/features"
         secondaryLabel="Explore the product"
         showLogin
@@ -602,7 +599,7 @@ export function HomePage() {
             </div>
             <div>
               <Icon name="email" size={14} style="vertical-align:-2px; margin-right:6px;" />
-              Live with a Groundwork specialist
+              With a Groundwork specialist
             </div>
             <div>
               <Icon name="check" size={14} style="color: var(--gw-green-600); vertical-align:-2px;" /> Tailored to your service lines
@@ -622,44 +619,46 @@ export function HomePage() {
               to your service lines. It is not a general-purpose CRM re-marketed to contractors.
             </FAQItem>
             <FAQItem question="How does Groundwork handle multiple roles across office, sales, and field?">
-              Roles &amp; permissions are configured at the screen level with an access matrix. Every role — Owner,
-              Office Manager, Sales Rep, Estimator, Field, and View-Only — starts from a sensible company default and
-              can be customized per person. Field crews get a distraction-free Field Mode designed for phones.
+              Each person has a role — owner, admin, office manager, sales rep, estimator, division manager, foreman,
+              laborer, mechanic or view-only — and the server enforces what that role can see and do. Field crews use
+              Field Mode in their phone's browser.
             </FAQItem>
             <FAQItem question="Can we import our existing clients, properties, and open deals?">
-              Yes. Our implementation team handles data migration from your current CRM, spreadsheets, or scheduling
-              tools. We map your existing pipeline into Groundwork's stages, clean the data, and hand you a working
-              system with your history intact.
+              Yes. You can import clients, properties and contacts from spreadsheets (up to 1,000 rows per file): you
+              preview each import and approve it before anything is applied. For larger moves we help you map and
+              import your records on a walkthrough call.
             </FAQItem>
             <FAQItem question="Does it integrate with QuickBooks and Google?">
-              Yes — QuickBooks (Online), Google Calendar, Gmail, Stripe for payments, Twilio for SMS, and more. We
-              also expose an open API for custom integrations.
+              Groundwork works alongside QuickBooks rather than replacing it: you can import customers and open
+              invoices from QuickBooks export files, and QuickBooks stays your books. A read-only QuickBooks Online
+              connection is in development. Gmail and Google Calendar connect per user once your company's Google
+              Workspace connection is set up. There is no public API yet. See{' '}
+              <a href="/product/platform" style="color: var(--gw-forest-700); text-decoration: underline;">
+                what connects today
+              </a>
+              .
             </FAQItem>
             <FAQItem question="What about the field crew? Do laborers need to learn a CRM?">
-              No. Laborers and foremen get a purpose-built mobile view (Field Mode) that only shows today's assigned
-              work, time tracking, and an end-of-day After Action Report. There's no pipeline, no pricing, no admin —
-              just the job. Training a crew takes 15 minutes.
+              No. Crew members use Field Mode on their phone: today's assigned work orders, the time clock and an
+              end-of-day report. They don't see the pipeline, prices or admin screens.
             </FAQItem>
             <FAQItem question="How long does implementation take?">
-              Most teams go live in 2–3 weeks. That includes discovery, configuration, data migration, role-based
-              training, and the first 30 days of dedicated support. We don't do 90-day rollouts.
+              It depends on how much you move over at once. We recommend starting with one workflow, such as the
+              pipeline or the schedule, and adding the rest step by step. We don't publish a fixed timeline because
+              we haven't measured one across enough teams yet.
             </FAQItem>
             <FAQItem question="How is Groundwork priced?">
-              A <strong>plan</strong> (Core, Growth, Pro, Enterprise) sets which workspaces your whole company can
-              use — reporting, automation, the client portal — and includes a starting allotment of internal users.
-              Every additional internal user beyond that is a flat $25/mo, no matter their role — an owner, a rep,
-              and a field crew member all cost the same. <strong>Groundwork AI</strong> is a separate, shared
-              company-wide allowance included on every plan, not billed per user. Customer-portal and other
-              external logins are always free. See{' '}
+              Pricing is a monthly <strong>plan</strong> (Core, Growth, Pro or Enterprise) that includes a number of
+              internal users, plus a flat rate for each additional user. <strong>Groundwork AI</strong> is a
+              company-wide monthly allowance, not billed per user. Client-portal logins don't count as users. See{' '}
               <a href="/pricing" style="color: var(--gw-forest-700); text-decoration: underline;">
                 pricing
               </a>
               , or a specialist will walk through it on the demo call.
             </FAQItem>
             <FAQItem question="Can I try Groundwork before committing?">
-              Every prospect gets a 30-minute personalized walkthrough followed by a sandboxed pilot workspace loaded
-              with your data. We don't do generic free trials — the value shows up when it's your business inside the
-              system.
+              Yes. Click through the sample workspace at any time — it uses fictional data — or book a 30-minute
+              walkthrough where we map one of your own workflows in Groundwork.
             </FAQItem>
           </div>
         </div>

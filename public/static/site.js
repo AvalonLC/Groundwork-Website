@@ -424,7 +424,7 @@
           var key = pill.getAttribute('data-demo-role-trigger')
           var groups = pill.getAttribute('data-demo-role-groups') || ''
           var landing = pill.getAttribute('data-demo-role-landing') || 'command'
-          var name = pill.getAttribute('data-demo-role-name') || 'Tyler'
+          var name = pill.getAttribute('data-demo-role-name') || 'Alex'
           var label = pill.getAttribute('data-demo-role-label') || 'Owner'
 
           pills.forEach(function (p) {
@@ -629,7 +629,7 @@
         if (running) {
           btn.textContent = 'Clock Out'
           btn.classList.add('running')
-          if (sub) sub.textContent = 'Clocked in \u00b7 Pool Coping \u00b7 N. Knesley'
+          if (sub) sub.textContent = 'Clocked in \u00b7 Pool Coping \u00b7 M. Ellison'
           startTicking()
         } else {
           btn.textContent = 'Clock In'
@@ -654,12 +654,12 @@
         if (isDisabled) {
           user.setAttribute('data-demo-portal-status', 'Active')
           if (tag) { tag.textContent = 'Active'; tag.className = 'tag tag-rapport' }
-          if (last) last.textContent = 'Re-enabled by Tyler just now'
+          if (last) last.textContent = 'Re-enabled by Alex just now'
           btn.textContent = 'Disable'
         } else {
           user.setAttribute('data-demo-portal-status', 'Disabled')
           if (tag) { tag.textContent = 'Disabled'; tag.className = 'tag tag-red' }
-          if (last) last.textContent = 'Revoked by Tyler just now'
+          if (last) last.textContent = 'Revoked by Alex just now'
           btn.textContent = 'Enable'
         }
       })
@@ -833,7 +833,7 @@
       if (!log || !input || !sendBtn) return
 
       var answers = [
-        { match: /at risk|risk|going quiet|quiet/i, reply: 'Two deals are flagged: Nicole Knesley\u2019s Pool Coping ($58,200, no contact 7 days) and Sydney Lampard\u2019s Deck Lighting ($18,000, missed follow-up). Both are on the Coach tab with a suggested next step.' },
+        { match: /at risk|risk|going quiet|quiet/i, reply: 'Two deals are flagged: Maya Ellison\u2019s Pool Coping ($58,200, no contact 7 days) and Jordan Pike\u2019s Deck Lighting ($18,000, missed follow-up). Both are on the Coach tab with a suggested next step.' },
         { match: /outstanding|owe|unpaid|invoice/i, reply: 'Right now: R. Aleman\u2019s full landscape job is complete but not yet invoiced, and D. Patel\u2019s hardscape invoice has been unpaid for 12 days. Both are sitting in the Money Loop.' },
         { match: /hitting|month|goal|target|quota/i, reply: 'Pipeline value is $202k with a weighted value of $96k and a 58% win rate over the last 90 days \u2014 tracking ahead of last month\u2019s close rate. See the Reports & Analytics panel for the full trend.' },
         { match: /behind on hours|hours|overtime|timesheet/i, reply: 'Jasmine Alvarez logged 42.0 hrs this week (2.0 hrs overtime) after a recurring maintenance route ran long. There\u2019s also a pending timesheet correction for her waiting on approval in Employees & Teams.' },

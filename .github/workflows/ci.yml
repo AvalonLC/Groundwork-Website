@@ -1,0 +1,79 @@
+name: CI + preview
+
+# MKT-09 / MKT-10. Every pull request is built and tested. A same-repo PR is
+# then deployed to an isolated Cloudflare Pages *preview* (never production):
+#   https://pr-<number>.groundwork-crm-marketing.pages.dev
+# Previews are safe by construction:
+#   - wrangler.jsonc env.preview binds no D1 database (no production writes);
+#   - lead forms on non-production hosts return a synthetic success and send
+#     no email (guardForm in src/index.tsx);
+#   - every non-production host is served with X-Robots-Tag: noindex.
+# The smoke check then verifies the preview is serving this exact commit,
+# every key route is 200, no banned claim appears and the preview is noindex.
+on:
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Unit tests (pricing, chat, claim registry staleness)
+        run: npm test
+      - name: Whole-site tests (routes, links, banned claims, metadata, forms)
+        run: npm run test:site
+        env:
+          GITHUB_SHA: ${{ github.event.pull_request.head.sha }}
+
+  preview:
+    needs: test
+    # Fork PRs get no secrets; only same-repo branches deploy a preview.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build
+        run: npm run build
+        env:
+          GITHUB_SHA: ${{ github.event.pull_request.head.sha }}
+      - name: Deploy preview (not production)
+        id: deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=groundwork-crm-marketing --branch=pr-${{ github.event.pull_request.number }}
+      - name: Smoke-test the preview
+        run: node scripts/smoke.mjs "https://pr-${{ github.event.pull_request.number }}.groundwork-crm-marketing.pages.dev" "${{ github.event.pull_request.head.sha }}"
+      - name: Post preview link
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const url = `https://pr-${context.issue.number}.groundwork-crm-marketing.pages.dev`
+            const marker = '<!-- groundwork-preview -->'
+            const body = `${marker}\n**Preview (noindex, no production data, forms don't send):** ${url}\n\nCommit \`${context.payload.pull_request.head.sha.slice(0, 7)}\` — smoke check passed.\n\n---\n_Posted by the CI + preview workflow_`
+            const { data: comments } = await github.rest.issues.listComments({ ...context.repo, issue_number: context.issue.number, per_page: 100 })
+            const mine = comments.find((c) => c.body && c.body.includes(marker))
+            if (mine) await github.rest.issues.updateComment({ ...context.repo, comment_id: mine.id, body })
+            else await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body })

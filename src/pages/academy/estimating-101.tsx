@@ -6,7 +6,7 @@ export function AcademyEstimating101Page() {
   return (
     <Layout
       title="Estimating 101 — Groundwork Academy"
-      description="How to scope, price, and present a job — a six-lesson training track built directly into Groundwork."
+      description="How to scope, price, and present a job — a free six-lesson training track from Groundwork."
       path="/academy/estimating-101"
     >
       <AcademyHero
@@ -35,9 +35,9 @@ export function AcademyEstimating101Page() {
             </Lesson>
             <Lesson n={4} title="Labor Costing" type="Lesson" duration="7 min">
               The difference between what you pay a crew and what a labor hour actually costs the business — burden
-              (payroll tax, workers' comp, benefits) rolled into a fully-loaded rate. This is the same math Budget
-              & Rates runs behind every price in the system; this lesson explains why it matters at estimate time,
-              not just at reporting time.
+              (payroll tax, workers' comp, benefits) rolled into a fully-loaded rate. This is the same burdened-rate math
+              Groundwork's Budget &amp; Rates uses for job costing; this lesson explains why it matters at estimate
+              time, not just at reporting time.
             </Lesson>
             <Lesson n={5} title="Building Your Margin" type="Lesson" duration="6 min">
               Once cost is known, this lesson covers how to set a target margin deliberately — instead of backing
@@ -71,14 +71,14 @@ export function AcademyEstimating101Page() {
         items={[
           { href: '/academy/sales', title: 'Sales Academy', desc: 'Estimating in the context of a live pipeline.' },
           { href: '/academy/financial-literacy', title: 'Financial Literacy', desc: 'How estimate margin rolls up to P&L.' },
-          { href: '/academy/crm-guide', title: 'CRM Guide', desc: 'How estimates flow into invoices and payments.' },
-          { href: '/product/financial', title: 'Budget & Rates', desc: 'The burdened-cost engine this track teaches.' },
+          { href: '/academy/crm-guide', title: 'CRM Guide', desc: 'How estimates flow into invoices.' },
+          { href: '/product/financial', title: 'Budget & Rates', desc: 'Burdened labor and equipment rates.' },
         ]}
       />
 
       <CTABand
         title={<>Stop pricing jobs by&nbsp;<em>feel.</em></>}
-        description="A specialist will walk through Budget & Rates and how Estimating 101 teaches your team to use it."
+        description="Book a walkthrough call and we'll go through Budget &amp; Rates and job costing with you."
         secondaryHref="/start"
         secondaryLabel="Start here"
       />

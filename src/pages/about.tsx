@@ -16,39 +16,12 @@ export function AboutPage() {
       body: 'The gap between office and truck is where money leaks. Groundwork closes it.',
     },
     {
-      title: 'Fast to live',
-      body: 'Two to three weeks. Not two to three quarters.',
+      title: 'Start where it helps',
+      body: 'Begin with one workflow — sales, scheduling, or job costing — and keep the accounting and payroll tools you already trust.',
     },
     {
       title: 'Honest',
       body: 'No manufactured urgency. No dark patterns. If Groundwork is not right for you, we will say so.',
-    },
-  ]
-
-  const team = [
-    {
-      initials: 'TR',
-      name: 'Tyler Reid',
-      role: 'CEO · Founder',
-      bio: 'Former owner, regional landscape company. 12 years running crews before writing a line of software.',
-    },
-    {
-      initials: 'AR',
-      name: 'Angela Ruiz',
-      role: 'VP Product',
-      bio: "Former COO of a 3-branch home service group. Now designs the workspace she wishes she'd had.",
-    },
-    {
-      initials: 'DT',
-      name: 'Derek Thompson',
-      role: 'VP Ops & Implementation',
-      bio: '20 years in restoration. Leads customer implementation & the migration playbook.',
-    },
-    {
-      initials: 'MK',
-      name: 'Marcus Kolar',
-      role: 'VP Engineering',
-      bio: 'Built distributed systems at Stripe. Now writes the plumbing under Groundwork.',
     },
   ]
 
@@ -61,8 +34,8 @@ export function AboutPage() {
             Practical software, built for real&nbsp;<em style="font-style: italic; color: var(--gw-forest-700);">operators.</em>
           </h1>
           <p class="lede">
-            Groundwork was built by people who have run service companies — not by product managers who have never
-            dispatched a crew. Every screen, every default, every stage is shaped by the actual work.
+            Groundwork is built alongside a working service company. Screens, defaults and stages are shaped by the
+            actual work of selling, scheduling and running crews.
           </p>
         </div>
       </section>
@@ -79,9 +52,9 @@ export function AboutPage() {
                 works.
               </p>
               <p style="color: var(--gw-ink-700); font-size: 15.5px; margin-top: 16px;">
-                Groundwork is what happens when a group of people who have run landscape and home service companies
-                decide to build the software they always wanted — and then bring in operators from adjacent trades to
-                make sure it works for them too.
+                Groundwork grew out of the day-to-day work of running a landscape and outdoor-services company: the
+                follow-ups, the crew schedules, the job costs. It is built and used in that business first, then
+                shaped for other service trades.
               </p>
             </div>
             <div>
@@ -95,35 +68,6 @@ export function AboutPage() {
                 ))}
               </ul>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section
-        class="section"
-        style="background: var(--gw-cream-100); border-top: 1px solid var(--gw-line); border-bottom: 1px solid var(--gw-line);"
-      >
-        <div class="wrap">
-          <SectionHead
-            eyebrow="The team"
-            title="People who have carried the pager."
-            lede="Our leadership includes former owners and GMs of landscape, HVAC, and restoration businesses — plus product engineers who have built at scale. It's not a coincidence."
-          />
-          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;">
-            {team.map((t) => (
-              <div style="background: var(--gw-cream-100); border: 1px solid var(--gw-line); border-radius: 12px; padding: 24px;">
-                <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--gw-forest-700); color: white; display: grid; place-items: center; font-weight: 600; margin-bottom: 14px;">
-                  {t.initials}
-                </div>
-                <div style="font-family: var(--font-serif); font-size: 18px; font-weight: 500; color: var(--gw-ink-900); margin-bottom: 2px;">
-                  {t.name}
-                </div>
-                <div style="font-size: 12px; color: var(--gw-forest-700); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 10px;">
-                  {t.role}
-                </div>
-                <div style="font-size: 13.5px; color: var(--gw-ink-500);">{t.bio}</div>
-              </div>
-            ))}
           </div>
         </div>
       </section>

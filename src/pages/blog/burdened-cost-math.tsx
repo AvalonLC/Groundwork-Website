@@ -16,7 +16,7 @@ export function BurdenedCostMathPost() {
         '@type': 'BlogPosting',
         headline: post.title,
         description: post.desc,
-        author: { '@type': 'Person', name: post.authorName },
+        author: { '@type': 'Organization', name: post.authorName },
         datePublished: post.date,
       }]}
     >
@@ -61,8 +61,8 @@ export function BurdenedCostMathPost() {
         </p>
 
         <PullQuote>
-          This is the same math whether you're quoting a job by hand on a clipboard or inside a CRM. The CRM
-          just makes it impossible to accidentally skip.
+          This is the same math whether you're quoting a job by hand on a clipboard or inside a CRM. Software
+          just makes it harder to accidentally skip.
         </PullQuote>
 
         <h2>It's not just labor — equipment rates hide the same gap</h2>
@@ -113,8 +113,8 @@ export function BurdenedCostMathPost() {
       />
 
       <CTABand
-        title={<>See Budget &amp; Rates price a job for&nbsp;real.</>}
-        description="A specialist will walk through the burdened-cost engine behind every estimate and every margin report."
+        title={<>See Budget &amp; Rates and job&nbsp;costing.</>}
+        description="Burdened labor and equipment rates, kept as dated versions, feed what each job cost. Book a walkthrough to see it."
         secondaryHref="/product/financial"
         secondaryLabel="See Budget & Rates"
       />

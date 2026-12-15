@@ -1,5 +1,7 @@
 import { Hono } from 'hono'
 import { secureHeaders } from 'hono/secure-headers'
+import type { Context } from 'hono'
+import { checkAndIncrementRateLimit } from './lib/chat/db'
 import { HomePage } from './pages/home'
 import { ProductHubPage } from './pages/product/hub'
 import { MyDayPage } from './pages/product/my-day'
@@ -22,7 +24,6 @@ import { ForemenPage } from './pages/roles/foremen'
 import { LaborersPage } from './pages/roles/laborers'
 import { PricingPage } from './pages/pricing'
 import { CustomersPage } from './pages/customers'
-import { CaseStudiesPage } from './pages/case-studies'
 import { ResourcesPage } from './pages/resources'
 import { InteractiveDemoPage } from './pages/interactive-demo'
 import { AcademyHubPage } from './pages/academy/hub'
@@ -56,6 +57,26 @@ import type { ChatEnvBindings } from './lib/chat/config'
 type AppBindings = Bindings & ChatEnvBindings
 
 const app = new Hono<{ Bindings: AppBindings }>()
+
+// Canonical host + preview protection (MKT-09/MKT-10).
+// - www.groundwork-crm.info 301s to the apex, keeping path + query.
+// - Any host other than the production apex (pages.dev aliases, preview
+//   branch deploys like <branch>.groundwork-crm-marketing.pages.dev, local
+//   dev) gets X-Robots-Tag: noindex so previews never compete in search.
+// Exported for tests.
+export const PRODUCTION_HOST = 'groundwork-crm.info'
+app.use('*', async (c, next) => {
+  const url = new URL(c.req.url)
+  if (url.hostname === `www.${PRODUCTION_HOST}`) {
+    url.hostname = PRODUCTION_HOST
+    url.protocol = 'https:'
+    return c.redirect(url.toString(), 301)
+  }
+  await next()
+  if (url.hostname !== PRODUCTION_HOST) {
+    c.header('X-Robots-Tag', 'noindex, nofollow')
+  }
+})
 
 // Security headers — applied to every response. CSP allowlist is deliberately
 // narrow and hand-matched to this site's actual external resources (checked
@@ -105,6 +126,37 @@ const NOTIFY_FROM = 'notifications@groundwork-crm.com'
 // Both forms post JSON here. We validate required fields, then relay to SendGrid
 // (server-side only — the API key is a Cloudflare secret, never exposed to the browser).
 
+// Shared protections for the three lead forms (MKT-07):
+//  1. Honeypot: a visually hidden "website" field humans never fill. Bots
+//     that do get a normal-looking success and nothing is sent.
+//  2. Per-IP rate limit (5 submissions / 10 min) when the D1 binding exists.
+//  3. Preview/non-production hosts never send real email: they return a
+//     synthetic success flagged preview:true, so previews and synthetic test
+//     submissions can't reach the real inbox.
+// Returns a Response to short-circuit with, or null to continue.
+const FORM_RATE_LIMIT = { max: 5, windowMs: 10 * 60 * 1000 }
+async function guardForm(c: Context, data: Record<string, unknown>, form: string): Promise<Response | null> {
+  if (typeof data.website === 'string' && data.website.trim() !== '') {
+    return c.json({ ok: true })
+  }
+  const env = c.env as { DB?: D1Database }
+  if (env.DB) {
+    const ip = c.req.header('CF-Connecting-IP') || 'unknown'
+    try {
+      const limit = await checkAndIncrementRateLimit(env.DB, `form:${form}:${ip}`, FORM_RATE_LIMIT.max, FORM_RATE_LIMIT.windowMs)
+      if (!limit.allowed) {
+        return c.json({ ok: false, error: 'Too many submissions. Please wait a few minutes or email us directly.' }, 429)
+      }
+    } catch {
+      // Fail open: a rate-limit storage problem must never drop a real lead.
+    }
+  }
+  if (new URL(c.req.url).hostname !== PRODUCTION_HOST) {
+    return c.json({ ok: true, preview: true })
+  }
+  return null
+}
+
 app.post('/api/demo-request', async (c) => {
   const { env } = c
   let data: Record<string, unknown>
@@ -134,6 +186,9 @@ app.post('/api/demo-request', async (c) => {
     `Trade: ${trade}`,
     `Team size: ${teamSize}`,
   ].join('\n')
+
+  const guarded = await guardForm(c, data, 'demo')
+  if (guarded) return guarded
 
   const result = await sendMail({
     apiKey: env.SENDGRID_API_KEY,
@@ -181,6 +236,9 @@ app.post('/api/contact', async (c) => {
     `Message:`,
     message,
   ].join('\n')
+
+  const guarded = await guardForm(c, data, 'contact')
+  if (guarded) return guarded
 
   const result = await sendMail({
     apiKey: env.SENDGRID_API_KEY,
@@ -230,6 +288,9 @@ app.post('/api/signup-request', async (c) => {
     ...(notes ? ['', 'Notes:', notes] : []),
   ].join('\n')
 
+  const guarded = await guardForm(c, data, 'signup')
+  if (guarded) return guarded
+
   const result = await sendMail({
     apiKey: env.SENDGRID_API_KEY,
     to: NOTIFY_TO,
@@ -262,6 +323,13 @@ app.post('/api/signup-request', async (c) => {
 // redirect paths — none of those are pages search engines should index.
 const SITE_ORIGIN = 'https://groundwork-crm.info'
 
+// Release marker (MKT-10). Used by deploy.yml's post-deploy smoke check and by
+// anyone verifying which commit is live. No secrets, no request data.
+app.get('/version.json', (c) => {
+  c.header('Cache-Control', 'no-store')
+  return c.json({ sha: typeof __BUILD_SHA__ === 'string' ? __BUILD_SHA__ : 'unknown', built: typeof __BUILD_TIME__ === 'string' ? __BUILD_TIME__ : 'unknown' })
+})
+
 app.get('/robots.txt', (c) =>
   c.text(
     ['User-agent: *', 'Allow: /', '', `Sitemap: ${SITE_ORIGIN}/sitemap.xml`, ''].join('\n'),
@@ -292,7 +360,6 @@ app.get('/sitemap.xml', (c) => {
     '/roles/laborers',
     '/pricing',
     '/customers',
-    '/case-studies',
     '/resources',
     '/blog',
     '/blog/discovery-call-framework',
@@ -350,7 +417,6 @@ app.get('/roles/foremen', (c) => c.html(<ForemenPage />))
 app.get('/roles/laborers', (c) => c.html(<LaborersPage />))
 app.get('/pricing', (c) => c.html(<PricingPage />))
 app.get('/customers', (c) => c.html(<CustomersPage />))
-app.get('/case-studies', (c) => c.html(<CaseStudiesPage />))
 app.get('/resources', (c) => c.html(<ResourcesPage />))
 app.get('/blog', (c) => c.html(<BlogIndexPage />))
 app.get('/blog/discovery-call-framework', (c) => c.html(<DiscoveryCallFrameworkPost />))
@@ -378,6 +444,8 @@ app.get('/download', (c) => c.html(<DownloadPage />))
 
 // Redirect rules from the design handoff
 app.get('/book-demo', (c) => c.redirect('/demo', 301))
+// MKT-01: the fictional case studies were removed; keep the URL working.
+app.get('/case-studies', (c) => c.redirect('/customers#stories', 301))
 app.get('/info', (c) => c.redirect('/', 301))
 
 // Redirects from the old /solutions structure (renamed to /trades — see

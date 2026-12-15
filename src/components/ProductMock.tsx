@@ -240,7 +240,7 @@ export function PMSidebar({
         <div class="pm-sidebar-footer">
           <span class="pm-sidebar-avatar" data-demo-sidebar-avatar>T</span>
           <span class="pm-sidebar-footer-text">
-            <strong data-demo-sidebar-footer-name>Tyler</strong>
+            <strong data-demo-sidebar-footer-name>Alex</strong>
             <small data-demo-sidebar-footer-role>Owner / Admin</small>
           </span>
         </div>

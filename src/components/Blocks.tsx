@@ -220,6 +220,41 @@ export function TestimonialCard({
   )
 }
 
+// Workflow example — replaces the old illustrative testimonials (MKT-01). It
+// describes what a role does in the product, never a quote attributed to a
+// person. Real customer quotes need written permission and an evidence link
+// in src/data/claims.ts before they appear on the site.
+export function WorkflowCard({ role, title, body }: { role: string; title: string; body: string }) {
+  return (
+    <div class="tm-card workflow-card">
+      <div class="eyebrow" style="margin-bottom: 10px;">{role}</div>
+      <div class="name" style="font-family: var(--font-serif); font-size: 20px; font-weight: 500; color: var(--gw-ink-900); margin-bottom: 8px;">
+        {title}
+      </div>
+      <div style="font-size: 14.5px; color: var(--gw-ink-600, var(--gw-ink-500)); line-height: 1.55;">{body}</div>
+    </div>
+  )
+}
+
+// Lead-form safety block (MKT-07): a honeypot field humans never see (the
+// server drops any submission that fills it — see guardForm in
+// src/index.tsx) and a plain statement of what happens to the details.
+export function FormSafety() {
+  return (
+    <>
+      <div class="form-hp" aria-hidden="true">
+        <label>
+          Leave this empty
+          <input type="text" name="website" tabindex={-1} autocomplete="off" />
+        </label>
+      </div>
+      <p class="form-consent" style="font-size: 12px; color: var(--gw-ink-500); margin: 0;">
+        We email these details to the Groundwork team so we can reply to you. They aren’t added to a mailing list.
+      </p>
+    </>
+  )
+}
+
 export function FAQItem({
   question,
   children,

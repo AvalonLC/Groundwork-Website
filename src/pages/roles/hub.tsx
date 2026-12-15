@@ -8,49 +8,49 @@ export function RolesHubPage() {
       href: '/roles/owners',
       icon: 'key',
       title: 'Owners',
-      tag: 'Clarity, cash, and pipeline',
-      desc: 'Owners get Business Pulse, Financial Snapshot, Money Loop, and Ops Snapshot — dashboards that answer "where is the business right now?" in 30 seconds.',
+      tag: 'Clarity, invoices and pipeline',
+      desc: 'Owners get Command Center dashboards for pipeline, operations and business performance, plus job costing — the answer to "where is the business right now?"',
     },
     {
       href: '/roles/office-managers',
       icon: 'clipboard',
       title: 'Office managers',
       tag: 'Coordination and control',
-      desc: 'Office managers keep the machine running. Groundwork gives them cross-team pipeline visibility, invoicing queues, and the tools to nudge sales and chase payments.',
+      desc: 'Office managers keep the machine running. Groundwork gives them cross-team pipeline visibility, invoicing, timesheet approval and follow-ups to keep sales moving.',
     },
     {
       href: '/roles/sales-reps',
       icon: 'briefcase',
       title: 'Sales reps',
       tag: 'Work the queue, not the inbox',
-      desc: "Reps get a ranked daily queue, sales resources attached to the stage they're in, and scripts / pricing / objection handling in hand mid-call.",
+      desc: "Reps get due and overdue follow-ups first, every client conversation on one record, and estimates built from your price list.",
     },
     {
       href: '/roles/foremen',
       icon: 'hard-hat',
       title: 'Foremen',
-      tag: 'Field leadership, mobile-first',
-      desc: 'Foremen open Groundwork in the truck. Route, scope, crew assignments, safety checklists, and clean field logging for time and progress.',
+      tag: 'Field leadership, phone-first',
+      desc: 'Foremen open Groundwork in the phone browser in the truck. Today\'s jobs, scope, crew assignments, time tracking and the end-of-day report.',
     },
     {
       href: '/roles/laborers',
       icon: 'boot',
       title: 'Laborers',
       tag: "Just today's work",
-      desc: "Field crews don't need a CRM. They need to know where they're going, who they're with, and when they're done. Groundwork gives them exactly that.",
+      desc: "Field crews don't need a CRM. They need to know where they're going, who they're with, and when they're done. Groundwork gives them a focused view for that.",
     },
   ]
 
   return (
     <Layout
       title="Roles — Groundwork CRM"
-      description="Owner, office manager, sales rep, foreman, laborer — every seat sees the workspace built for their job."
+      description="Owner, office manager, sales rep, estimator, foreman, crew member — each role lands on the screens for their job."
       path="/roles"
     >
       <SubpageHero
         eyebrow="Roles"
         title={<>Owner to laborer — everyone lands where they need to&nbsp;<em style="font-style: italic; color: var(--gw-forest-700);">be.</em></>}
-        lede="Groundwork is one system with five doors. Each role sees a workspace tuned to their job — same underlying data, different lens. Nobody digs through screens they do not need."
+        lede="Groundwork is one system with a door for each role. Owners, office managers, sales reps, estimators, foremen and crew members each land on the screens for their job, with permissions by role."
         secondaryHref="/product/admin"
         secondaryLabel="See permission model"
       />
@@ -85,8 +85,8 @@ export function RolesHubPage() {
       </section>
 
       <CTABand
-        title={<>One system. Five seats.&nbsp;<em>Zero</em> retraining across roles.</>}
-        description="Book a demo — we'll show you every role's view, tuned to your business."
+        title={<>One system. Every seat.&nbsp;<em>One</em> set of records.</>}
+        description="Book a walkthrough — we'll show you each role's view using sample data."
         secondaryHref="/start"
         secondaryLabel="Start here"
       />

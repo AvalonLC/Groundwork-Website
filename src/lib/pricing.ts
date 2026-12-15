@@ -109,30 +109,27 @@ export const PLAN_ADDED_FEATURES: Record<string, string[]> = {
   core: [
     'Pipeline, Leads, Clients & Properties',
     'Estimates & proposals',
-    'Communications & templates',
+    'Email & templates',
     'Schedule Board & Dispatch',
     'Work Orders & Time Tracker',
-    'Invoices & Payments',
+    'Invoices & payment recording',
     'Field Mode (mobile) & After Action Reports',
   ],
   growth: [
-    'Business Pulse, Money Loop & Operations Snapshot',
-    'Budget & Rates — burdened labor & equipment costing',
+    'Command Center & Money dashboard',
+    'Rates & Overhead — burdened labor & equipment costing',
     'Recurring services & asset/maintenance tracking',
-    'Deposits & statements',
+    'Statement & QuickBooks file uploads',
     'Approval queue',
-    'Academy — role-based training',
+    'In-product Academy training',
   ],
   pro: [
-    'Automation Center & workflow builder',
-    'Audit log',
+    'Internal automations (tasks, reminders, notifications)',
+    'Activity history',
     'Client Portal — invite, activity log, preview as client',
-    'Groundwork AI Coach — owner-level at-risk deal alerts',
+    'Groundwork AI coach — flags deals going quiet',
     'System config, custom templates & AAR question builder',
-    'SSO / SAML',
-    'API access',
-    'Dedicated success manager',
-    'Bring your own OpenAI API key available',
+    'Option to use your own AI provider key',
   ],
 }
 
@@ -251,7 +248,7 @@ export function calculateRoi(
   const dollarsSavedPerMonth = hoursSavedPerMonth * hourlyCostUsd
 
   const assumptions: string[] = [
-    `Estimate assumes ~${Math.round(ROI_TIME_SAVINGS_FRACTION * 100)}% of current admin/scheduling/invoicing time is reclaimed by consolidating into one system — a planning estimate, not a guarantee, and it will vary by business.`,
+    `Estimate assumes ~${Math.round(ROI_TIME_SAVINGS_FRACTION * 100)}% of current admin/scheduling/invoicing time is reclaimed by consolidating into one system. This is a planning assumption you can change, not a figure measured from Groundwork customers, and results will vary.`,
     `Based on ${adminHoursPerWeek} admin hour${adminHoursPerWeek === 1 ? '' : 's'}/week today at an assumed $${hourlyCostUsd}/hr loaded cost${Number.isFinite(hourlyCostUsdInput) && (hourlyCostUsdInput as number) > 0 ? '' : ' (default — tell me your real number for a more accurate estimate)'}.`,
   ]
 

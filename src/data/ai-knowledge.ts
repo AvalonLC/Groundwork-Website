@@ -12,6 +12,8 @@
 
 import { TRADES } from './trades'
 import { CALC_PLANS, AI_PACKAGES } from '../lib/pricing'
+import { CLAIMS, STATE_LABEL } from './claims'
+import { FAQS as SITE_FAQS } from './faq'
 
 export type FeatureStatus = 'live' | 'demo_only' | 'roadmap'
 
@@ -40,9 +42,13 @@ export const COMPANY_FACTS = {
   oneLiner: 'The operating system for landscape, home service, and field service businesses.',
   longDescription:
     'A CRM and operations platform built for landscape, home service, and field service companies — sales pipeline, scheduling, dispatch, invoicing, and AI-assisted follow-up in one connected system, rather than a general-purpose CRM re-marketed to contractors.',
-  implementationTimeline: 'Most teams go live in 2–3 weeks: discovery, configuration, data migration, role-based training, and the first 30 days of dedicated support. No 90-day rollouts.',
-  integrations: ['QuickBooks (Online)', 'Google Calendar', 'Gmail', 'Stripe (payments)', 'Twilio (SMS)', 'an open API for custom integrations'],
-  trialPolicy: 'No generic free trial. Every prospect gets a 30-minute personalized walkthrough, then a sandboxed pilot workspace loaded with their own data.',
+  implementationTimeline: 'No fixed timeline is published. Groundwork recommends starting with one workflow (pipeline or schedule), keeping existing accounting and payroll tools, and adding the rest step by step. Never promise a number of weeks or a dedicated support period.',
+  // Derived from the claim registry so the assistant can never advertise an
+  // integration the site itself doesn't (MKT-01).
+  integrations: CLAIMS.filter((c) => c.area === 'integrations' && c.state !== 'planned').map(
+    (c) => `${c.name} [${STATE_LABEL[c.state]}${c.prerequisites ? ` — ${c.prerequisites}` : ''}]`
+  ),
+  trialPolicy: 'No free trial is advertised. Visitors can click through the sample workspace at /explore (fictional data) or book a 30-minute walkthrough at /demo.',
 }
 
 // Four platform pillars, mirroring the homepage's consolidated Platform
@@ -54,9 +60,9 @@ export const PILLARS: KnowledgePillar[] = [
     status: 'live',
     summary: 'Pipeline, leads, and follow-ups that don\u2019t slip.',
     bullets: [
-      'Multi-stage pipeline with objection handling & scripts',
-      'Automated follow-up scheduling',
-      'Estimates, proposals, and pricing tools',
+      'Pipeline with your own stages',
+      'Follow-up tasks and reminders',
+      'Estimates and proposals clients approve online (no e-signature)',
     ],
   },
   {
@@ -65,9 +71,9 @@ export const PILLARS: KnowledgePillar[] = [
     status: 'live',
     summary: 'See the money — and what it costs you — at a glance.',
     bullets: [
-      'Invoices tied to jobs, estimates, and change orders',
-      'Money Loop — overhead-coverage & cash-health dashboard',
-      'Budget & Rates — burdened labor, equipment & overhead costing',
+      'Invoices tied to jobs and estimates; check/cash payments recorded (online payments in development)',
+      'Money dashboard — overhead covered',
+      'Rates & Overhead — burdened labor, equipment and overhead costing; job costing with confidence labels',
     ],
   },
   {
@@ -76,9 +82,9 @@ export const PILLARS: KnowledgePillar[] = [
     status: 'live',
     summary: 'Schedule, dispatch, and work — connected.',
     bullets: [
-      'Schedule + dispatch + recurring services',
+      'Schedule board, dispatch list by crew, recurring service plans (no route optimization)',
       'Crew view, work orders & time tracking',
-      'Assets, maintenance, inventory, tools',
+      'Assets and equipment maintenance',
     ],
   },
   {
@@ -87,9 +93,9 @@ export const PILLARS: KnowledgePillar[] = [
     status: 'live',
     summary: 'Give every person the view built for their job.',
     bullets: [
-      'Access matrix at the screen level, role by role',
-      'Owner, Office Manager, Sales Rep, Foreman, Laborer — each a tuned workspace',
-      'Client Portal — invite, activity log, preview as client',
+      'Role permissions enforced on the server',
+      'Roles: owner, admin, office manager, sales rep, estimator, division manager, foreman, laborer, mechanic, view-only',
+      'Client Portal — clients see their own records and approve estimates; invite, activity log, preview as client',
     ],
   },
 ]
@@ -102,44 +108,16 @@ export const PRODUCT_AI_FEATURE: KnowledgePillar = {
   key: 'product_ai',
   name: 'Groundwork AI (in-product)',
   status: 'live',
-  summary: 'A slide-over assistant on every screen, plus an owner-level Coach that flags at-risk deals.',
+  summary: 'Rule-based suggestions, setup checklist and a coach view that flags deals going quiet are available. AI text drafting and in-product chat are still being verified in production — say so; never claim they are proven live.',
   bullets: [
     'Company-wide AI allowance included on every plan, billed once per company (not per user)',
-    'Optional add-on packages (Essentials/Plus/Max) for higher monthly action volume, or bring-your-own API key',
-    'Coach view flags deals going quiet (e.g. proposals sent with no response) — illustrated live in the interactive demo',
+    'Optional add-on packages (Essentials/Plus/Max) for higher monthly action volume, or bring your own AI provider key',
+    'AI only drafts: nothing is sent without a person confirming it'
   ],
 }
 
-export const FAQS: KnowledgeFaq[] = [
-  {
-    question: 'Is Groundwork built for a specific trade?',
-    answer: 'Groundwork is built for service businesses — landscape, home services, HVAC, plumbing, restoration, exteriors, and multi-service field operations. Stages, templates, and workflows are configurable to your service lines. It is not a general-purpose CRM re-marketed to contractors.',
-  },
-  {
-    question: 'How does Groundwork handle multiple roles across office, sales, and field?',
-    answer: 'Roles & permissions are configured at the screen level with an access matrix. Every role — Owner, Office Manager, Sales Rep, Estimator, Field, and View-Only — starts from a sensible company default and can be customized per person. Field crews get a distraction-free Field Mode designed for phones.',
-  },
-  {
-    question: 'Can we import our existing clients, properties, and open deals?',
-    answer: 'Yes. The implementation team handles data migration from your current CRM, spreadsheets, or scheduling tools, mapping your existing pipeline into Groundwork\u2019s stages with your history intact.',
-  },
-  {
-    question: 'Does it integrate with QuickBooks and Google?',
-    answer: 'Yes — QuickBooks (Online), Google Calendar, Gmail, Stripe for payments, Twilio for SMS, and more. There\u2019s also an open API for custom integrations.',
-  },
-  {
-    question: 'What about the field crew? Do laborers need to learn a CRM?',
-    answer: 'No. Laborers and foremen get a purpose-built mobile view (Field Mode) that only shows today\u2019s assigned work, time tracking, and an end-of-day After Action Report — no pipeline, no pricing, no admin. Training a crew takes about 15 minutes.',
-  },
-  {
-    question: 'How long does implementation take?',
-    answer: 'Most teams go live in 2–3 weeks, including discovery, configuration, data migration, role-based training, and the first 30 days of dedicated support.',
-  },
-  {
-    question: 'Can I try Groundwork before committing?',
-    answer: 'Every prospect gets a 30-minute personalized walkthrough followed by a sandboxed pilot workspace loaded with their own data — no generic free trial.',
-  },
-]
+// Same answers as the public /faq page (src/data/faq.ts) — one source.
+export const FAQS: KnowledgeFaq[] = SITE_FAQS.map((f) => ({ question: f.q, answer: f.a }))
 
 // Real /explore (interactive demo) panels. ALL of these are tagged
 // 'demo_only' deliberately: /explore is an illustrative sample workspace, not
@@ -153,21 +131,21 @@ export const DEMO_PANELS: KnowledgeDemoPanel[] = [
   { key: 'clients', label: 'Clients', status: 'demo_only', description: 'Client records and relationship history.' },
   { key: 'properties', label: 'Properties', status: 'demo_only', description: 'Property-level service and equipment history.' },
   { key: 'estimates', label: 'Estimates', status: 'demo_only', description: 'Estimate and proposal builder.' },
-  { key: 'money', label: 'Money Loop', status: 'demo_only', description: 'Overhead-coverage and cash-health dashboard.' },
-  { key: 'budget', label: 'Budget & Rates', status: 'demo_only', description: 'Burdened labor, equipment, and overhead costing.' },
-  { key: 'invoicing', label: 'Invoicing', status: 'demo_only', description: 'Invoices tied to jobs, estimates, and change orders.' },
+  { key: 'money', label: 'Money', status: 'demo_only', description: 'Overhead-coverage and cash-health dashboard.' },
+  { key: 'budget', label: 'Rates & Overhead', status: 'demo_only', description: 'Burdened labor, equipment, and overhead costing.' },
+  { key: 'invoicing', label: 'Invoicing', status: 'demo_only', description: 'Invoices tied to jobs and estimates.' },
   { key: 'reports', label: 'Reports', status: 'demo_only', description: 'Built-in reporting across sales, ops, and financial surfaces.' },
   { key: 'schedule', label: 'Schedule Board', status: 'demo_only', description: 'Crew and job scheduling board.' },
-  { key: 'recurring', label: 'Recurring Services', status: 'demo_only', description: 'Recurring maintenance contracts on autopilot.' },
+  { key: 'recurring', label: 'Recurring Services', status: 'demo_only', description: 'Recurring service plans and visits.' },
   { key: 'dispatch', label: 'Dispatch', status: 'demo_only', description: 'Daily dispatch view for crews and techs.' },
   { key: 'workorders', label: 'Work Orders', status: 'demo_only', description: 'Work order tracking from creation to completion.' },
   { key: 'assets', label: 'Assets', status: 'demo_only', description: 'Equipment and asset tracking.' },
-  { key: 'inventory', label: 'Inventory', status: 'demo_only', description: 'Parts and materials inventory.' },
+  { key: 'inventory', label: 'Inventory', status: 'demo_only', description: 'Parts and materials list (illustration only).' },
   { key: 'timetracker', label: 'Time Tracker', status: 'demo_only', description: 'Crew time tracking tied to jobs.' },
   { key: 'clientportal', label: 'Client Portal', status: 'demo_only', description: 'Client-facing portal — invite, activity log, preview-as-client.' },
   { key: 'employees', label: 'Employees', status: 'demo_only', description: 'Team roster and role assignment.' },
-  { key: 'aar', label: 'After Action Reports', status: 'demo_only', description: 'End-of-day field report, required before clock-out.' },
-  { key: 'audit', label: 'Audit Log', status: 'demo_only', description: 'Append-only activity audit trail.' },
+  { key: 'aar', label: 'After Action Reports', status: 'demo_only', description: 'End-of-day field report a company can require before clock-out.' },
+  { key: 'audit', label: 'Audit Log', status: 'demo_only', description: 'Activity history of key changes.' },
 ]
 
 // Roadmap items — explicitly NOT built, NOT in the demo. Kept short and
@@ -209,7 +187,6 @@ export const ROUTE_ALLOWLIST: string[] = [
   '/roles/foremen',
   '/roles/laborers',
   '/customers',
-  '/case-studies',
   '/resources',
   '/explore',
   '/faq',
@@ -263,7 +240,16 @@ export function getAllFeatureEntries(): KnowledgeFeatureEntry[] {
     summary: r.summary,
     searchText: `${r.name} ${r.summary} ${r.bullets.join(' ')}`.toLowerCase(),
   }))
-  return [...pillarEntries, productAiEntry, ...demoEntries, ...roadmapEntries]
+  // Claim registry entries come first so a direct question ("do you have
+  // Zapier?") resolves to the verified state, not a demo illustration.
+  const claimEntries: KnowledgeFeatureEntry[] = CLAIMS.map((c) => ({
+    key: `claim:${c.key}`,
+    label: c.name,
+    status: c.state === 'available' || c.state === 'limited' ? 'live' : 'roadmap',
+    summary: `${STATE_LABEL[c.state]}: ${c.copy}${c.prerequisites ? ` (${c.prerequisites})` : ''}`,
+    searchText: `${c.key.replace(/_/g, ' ')} ${c.name} ${c.copy}`.toLowerCase(),
+  }))
+  return [...claimEntries, ...pillarEntries, productAiEntry, ...demoEntries, ...roadmapEntries]
 }
 
 /** Best-effort keyword match — returns null if nothing scores above zero
@@ -312,7 +298,7 @@ export function buildPricingKnowledgeText(): string {
   )
   const aiLines = AI_PACKAGES.map((a) => `- ${a.label}: ${a.price === null ? 'Custom — contact sales' : `$${a.price}/mo, billed once per company`}`)
   return [
-    'Plans (internal users — anyone who logs in to run the business; customer-portal/external logins are always free and never counted):',
+    'Plans (internal users — anyone who logs in to run the business; client-portal logins do not count as users). Prices are published by Groundwork; there is no online checkout — quotes are confirmed on a walkthrough call:',
     ...planLines,
     '',
     'Groundwork AI add-on packages (flat per-company cost, never multiplied by user count):',
@@ -342,6 +328,10 @@ export function buildKnowledgeBaseText(): string {
     '=== PLATFORM PILLARS (all LIVE — real, shipped product features) ===',
     ...pillarLines,
     `- ${PRODUCT_AI_FEATURE.name} [LIVE]: ${PRODUCT_AI_FEATURE.summary} (${PRODUCT_AI_FEATURE.bullets.join('; ')})`,
+    '',
+    '=== VERIFIED PRODUCT CLAIM REGISTRY (authoritative — overrides anything else here) ===',
+    'Only "Available" items may be described as working today. "Available with setup" must always include its setup requirement. "In development" and "Not available yet" must be described exactly that way. Anything not listed: say you are not sure and offer a walkthrough.',
+    ...CLAIMS.map((c) => `- ${c.name} [${STATE_LABEL[c.state]}]: ${c.copy}${c.prerequisites ? ` (${c.prerequisites})` : ''}`),
     '',
     '=== PRICING (always show the full calculation via get_pricing_estimate — never state a number from memory) ===',
     buildPricingKnowledgeText(),

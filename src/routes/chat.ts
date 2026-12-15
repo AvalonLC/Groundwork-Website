@@ -23,6 +23,17 @@ const DEGRADED_MESSAGE =
   "Groundwork AI is temporarily unavailable right now. You can still book a walkthrough directly or reach the team — nothing else on the site is affected."
 const DEGRADED_LINKS = { bookingUrl: '/demo', email: 'tyler@groundwork-crm.com' }
 
+// MKT-10: preview deployments have no D1 binding (wrangler.jsonc env.preview),
+// so chat answers 503 there instead of throwing.
+chatRoutes.use('/api/chat/*', async (c, next) => {
+  if (!(c.env as { DB?: unknown }).DB) return c.json({ ok: false, error: 'Chat is unavailable on preview deployments.' }, 503)
+  await next()
+})
+chatRoutes.use('/api/chat', async (c, next) => {
+  if (!(c.env as { DB?: unknown }).DB) return c.json({ ok: false, error: 'Chat is unavailable on preview deployments.' }, 503)
+  await next()
+})
+
 function isValidSessionId(id: unknown): id is string {
   return typeof id === 'string' && /^[a-zA-Z0-9_-]{8,100}$/.test(id)
 }

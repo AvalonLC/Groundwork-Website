@@ -50,15 +50,13 @@ const SOFTWARE_APPLICATION_LD = {
   '@id': `${SITE_ORIGIN}/#software`,
   name: 'Groundwork CRM',
   applicationCategory: 'BusinessApplication',
-  operatingSystem: 'Web, iOS, Android',
+  // Web only: there are no app-store apps (claim store_apps). No `offers`
+  // block: pricing has no approved product source of truth yet (MKT-06), and
+  // the old "$25" offer misstated the entry price. No ratings or reviews,
+  // ever, unless real and verified (MKT-09).
+  operatingSystem: 'Web',
   url: SITE_ORIGIN,
-  description: 'A CRM and operations platform built for landscape, home service, and field service companies — sales pipeline, scheduling, dispatch, invoicing, and AI-assisted follow-up in one system.',
-  offers: {
-    '@type': 'Offer',
-    price: '25',
-    priceCurrency: 'USD',
-    description: 'Starting at $25/mo per additional user on top of the base plan — see /pricing for full plan tiers.',
-  },
+  description: 'A CRM and operations platform for landscape, home service and field service companies: pipeline, estimates, scheduling, work orders, time tracking and job costing in one system.',
 }
 
 export function Layout({ title, description, path, structuredData, children }: PropsWithChildren<LayoutProps>) {

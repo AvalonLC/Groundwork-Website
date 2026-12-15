@@ -1,5 +1,11 @@
 # Groundwork CRM — Marketing Site
 
+> **Website 2.0 (2026-12):** product claims on this site come from the evidence registry in
+> `src/data/claims.ts` (rendered at `docs/claims/REGISTRY.md`). Audit: `docs/MKT-00-audit.md`.
+> Release and rollback: `docs/RUNBOOK-release.md`. Parts of this README and
+> `docs/sales-pricing-cheatsheet.md` predate the audit and may describe features that are not
+> available; the registry wins.
+
 ## Project Overview
 - **Name**: Groundwork CRM marketing site
 - **Goal**: Public-facing conversion site for Groundwork CRM (a service-business operating system for landscape, home service, and field service companies). Explains the product, targets owners/office managers/sales reps/foremen/laborers, and drives demo requests.
