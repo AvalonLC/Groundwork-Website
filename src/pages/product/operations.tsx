@@ -50,7 +50,7 @@ export function OperationsPage() {
                   <div class="pm-card-h">Crews <span class="chip">Today's dispatched jobs</span></div>
                   {[
                     { crew: 'Crew A', label: 'Ellison · Pool Coping', status: '● In progress', color: 'var(--gw-green-500)' },
-                    { crew: 'Crew B', label: 'Recurring maint. · 6 stops', status: '● Scheduled', color: 'var(--gw-amber-500)' },
+                    { crew: 'Crew B', label: 'Recurring maint. · 6 stops', status: '● Scheduled', color: '#946212' },
                     { crew: 'Crew C', label: 'Patel · Hardscape', status: '● In progress', color: 'var(--gw-green-500)' },
                   ].map((row, i) => (
                     <div style={`display: flex; justify-content: space-between; padding: 8px 0; font-size: 12px;${i < 2 ? ' border-bottom: 1px solid var(--gw-cream-300);' : ''}`}>

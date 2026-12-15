@@ -156,7 +156,7 @@ export function DemoPage() {
                 <button type="submit" class="btn btn-primary" style="justify-content: center; margin-top: 8px;">
                   Request demo <span class="arrow">→</span>
                 </button>
-                <div data-form-error style="display: none; font-size: 12.5px; color: #b42318; text-align: center; margin-top: 2px;"></div>
+                <div data-form-error role="alert" aria-live="assertive" style="display: none; font-size: 12.5px; color: #b42318; text-align: center; margin-top: 2px;"></div>
                 <div style="font-size: 12px; color: var(--gw-ink-500); text-align: center; margin-top: 4px;">
                   Prefer to log in?{' '}
                   <a href="/login" style="color: var(--gw-forest-700); text-decoration: underline;">

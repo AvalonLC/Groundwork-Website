@@ -11,7 +11,7 @@
   --gw-forest-600: #245740;
   --gw-forest-500: #2E6B50;
   --gw-green-600: #0F6B45;   /* primary CTA */
-  --gw-green-500: #178A5A;
+  --gw-green-500: #137A50;   /* darkened from #178A5A for WCAG AA text and white-on-green (2026-12-15) */
   --gw-green-100: #DCEAE1;
   --gw-green-050: #EDF3EE;
 
@@ -24,7 +24,7 @@
   --gw-ink-800: #1B2124;
   --gw-ink-700: #2A3235;
   --gw-ink-500: #56605F;
-  --gw-ink-400: #7A8582;
+  --gw-ink-400: #5F6966;   /* darkened from #7A8582 for WCAG AA on cream (2026-12-15) */
   --gw-ink-300: #A6ADAA;
 
   --gw-line: #E4DFD3;
@@ -602,9 +602,9 @@ h4 { font-size: 18px; font-family: var(--font-sans); font-weight: 600; letter-sp
   font-size: 0;
   border-radius: 5px;
 }
-.pm-sidebar .brand-sub { font-size: 10px; color: #7A9788; margin-bottom: 18px; letter-spacing: 0.02em; padding-left: 30px; margin-top: -6px; }
+.pm-sidebar .brand-sub { font-size: 10px; color: #9AB8A9; margin-bottom: 18px; letter-spacing: 0.02em; padding-left: 30px; margin-top: -6px; }
 .pm-sidebar .sb-group { margin-top: 14px; }
-.pm-sidebar .sb-label { color: #6E8B7C; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 6px; padding: 0 6px; }
+.pm-sidebar .sb-label { color: #8FAE9F; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 6px; padding: 0 6px; }
 .pm-sidebar .sb-item {
   display: flex;
   align-items: center;
@@ -717,9 +717,9 @@ h4 { font-size: 18px; font-family: var(--font-sans); font-weight: 600; letter-sp
 .tag-name { background: var(--gw-green-050); color: var(--gw-forest-700); }
 .tag-overdue { background: #FBDCD8; color: #A02B2B; }
 .tag-red { background: #FBDCD8; color: #A02B2B; }
-.tag-qual { background: #F6E4B8; color: #8A651C; }
+.tag-qual { background: #F6E4B8; color: #6E5010; }
 .tag-rapport { background: #D8E8DC; color: #2E6B50; }
-.tag-website { background: #DDE7F1; color: #3C6E9A; }
+.tag-website { background: #DDE7F1; color: #30597F; }
 .tag-email { background: #E4E0F0; color: #5E4E88; }
 
 .pm-section-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gw-red-500); font-weight: 600; margin: 12px 0 6px; }
@@ -1401,7 +1401,7 @@ h4 { font-size: 18px; font-family: var(--font-sans); font-weight: 600; letter-sp
   padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1);
 }
 .calc-cta:hover { text-decoration: underline; }
-.calc-result-enterprise { opacity: 0.75; }
+.calc-result-enterprise { }
 
 /* ===========================================================
    Dedicated Groundwork AI section — sits between the calculator
@@ -4173,3 +4173,27 @@ body.demo-fullscreen-lock { overflow: hidden; }
 .dropdown-panel-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; min-width: 620px; }
 .dropdown-panel-cols .dropdown-grid + .dropdown-grid { border-left: 1px solid var(--gw-cream-300); padding-left: 18px; }
 .dropdown-panel-cols .dropdown-section:not(:first-child) { margin-top: 0; padding-top: 0; border-top: 0; }
+
+/* Skip link + single main landmark (WCAG 2.4.1), 2026-12-15 */
+.skip-link {
+  position: absolute; left: 12px; top: -48px; z-index: 1000;
+  background: var(--gw-forest-900); color: #fff; padding: 10px 16px; border-radius: 8px;
+  font-weight: 600; text-decoration: none; transition: top 0.15s;
+}
+.skip-link:focus { top: 12px; outline: 3px solid var(--gw-green-500); outline-offset: 2px; }
+main#main:focus { outline: none; }
+.pm-main[tabindex]:focus-visible { outline: 2px solid var(--gw-green-600); outline-offset: 2px; }
+
+/* Visible keyboard focus everywhere (WCAG 2.4.7 / 2.4.11) */
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--gw-green-600); outline-offset: 2px;
+}
+.calc-stepper input:focus-visible { outline: 2px solid var(--gw-green-600); outline-offset: 2px; }
+
+/* Respect reduced-motion preferences (WCAG 2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+  }
+}

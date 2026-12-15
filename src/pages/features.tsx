@@ -82,7 +82,7 @@ export function FeaturesPage() {
             />
           </div>
           <div class="pm" style="grid-template-columns: 1fr; box-shadow: var(--shadow-lg); min-height: 500px;">
-            <main class="pm-main">
+            <div class="pm-main" role="group" aria-label="Sample workspace preview, fictional data" tabindex={0}>
               <PMTitleRow title="Pipeline" sub="SALES · SAMPLE DATA" />
               <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
                 {salesColumns.map((col) => (
@@ -100,7 +100,7 @@ export function FeaturesPage() {
                   </div>
                 ))}
               </div>
-            </main>
+            </div>
           </div>
         </div>
       </section>
@@ -209,9 +209,9 @@ export function FeaturesPage() {
                 <div class="pm-card">
                   <div class="pm-card-h">Crews <span class="chip">Today's dispatched jobs</span></div>
                   {[
-                    { crew: 'Crew A', label: 'Ellison · Pool Coping', status: '● In progress', color: 'var(--gw-green-500)' },
-                    { crew: 'Crew B', label: 'Recurring maint. · 6 stops', status: '● Scheduled', color: 'var(--gw-amber-500)' },
-                    { crew: 'Crew C', label: 'Patel · Hardscape', status: '● In progress', color: 'var(--gw-green-500)' },
+                    { crew: 'Crew A', label: 'Ellison · Pool Coping', status: '● In progress', color: 'var(--gw-green-600)' },
+                    { crew: 'Crew B', label: 'Recurring maint. · 6 stops', status: '● Scheduled', color: '#946212' },
+                    { crew: 'Crew C', label: 'Patel · Hardscape', status: '● In progress', color: 'var(--gw-green-600)' },
                   ].map((row, i) => (
                     <div style={`display: flex; justify-content: space-between; padding: 8px 0; font-size: 12px;${i < 2 ? ' border-bottom: 1px solid var(--gw-cream-300);' : ''}`}>
                       <span><strong>{row.crew}</strong><br /><span style="color: var(--gw-ink-500); font-size: 11px;">{row.label}</span></span>
@@ -328,7 +328,7 @@ export function FeaturesPage() {
           <div style="margin-top: 40px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--r-lg); overflow: hidden; max-width: 420px; margin-left: auto; margin-right: 0;">
             <div style="display: flex; gap: 4px; padding: 12px 14px 0;">
               {['Home', 'Suggestions', 'Coach', 'Setup', 'Chat'].map((t, i) => (
-                <span style={`font-size: 10px; letter-spacing: 0.04em; padding: 6px 9px; border-radius: 5px 5px 0 0; ${i === 2 ? 'background: rgba(255,255,255,0.08); color: white; font-weight: 600;' : 'color: #7A9788;'}`}>{t}</span>
+                <span style={`font-size: 10px; letter-spacing: 0.04em; padding: 6px 9px; border-radius: 5px 5px 0 0; ${i === 2 ? 'background: rgba(255,255,255,0.08); color: white; font-weight: 600;' : 'color: #9AB8A9;'}`}>{t}</span>
               ))}
             </div>
             <div style="padding: 16px 18px 20px; border-top: 1px solid rgba(255,255,255,0.08);">

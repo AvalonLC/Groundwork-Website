@@ -270,14 +270,21 @@ export function PMSidebarSimple({ items }: { items: { label: string; active?: bo
   )
 }
 
-export function PMMain({ children, style, dark = false }: PropsWithChildren<{ style?: string; dark?: boolean }>) {
+// A div, not <main>: pages have exactly one main landmark. tabindex lets
+// keyboard users scroll the mock where it overflows on small screens
+// (WCAG 2.1.1, axe scrollable-region-focusable); pass focusable={false}
+// when the mock sits inside a link.
+export function PMMain({ children, style, dark = false, focusable = true }: PropsWithChildren<{ style?: string; dark?: boolean; focusable?: boolean }>) {
   return (
-    <main
+    <div
       class="pm-main"
+      role={focusable ? 'group' : undefined}
+      aria-label={focusable ? 'Sample workspace preview, fictional data' : undefined}
+      tabindex={focusable ? 0 : undefined}
       style={`${dark ? 'background: var(--gw-forest-900); color: var(--gw-cream-100);' : ''}${style ?? ''}`}
     >
       {children}
-    </main>
+    </div>
   )
 }
 

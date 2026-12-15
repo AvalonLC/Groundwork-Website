@@ -142,6 +142,19 @@ const NOTIFY_FROM = 'notifications@groundwork-crm.com'
 //     submissions can't reach the real inbox.
 // Returns a Response to short-circuit with, or null to continue.
 const FORM_RATE_LIMIT = { max: 5, windowMs: 10 * 60 * 1000 }
+// Server-side validation shared by the three lead forms (MKT-07): field
+// types, email format and lengths. Error messages never echo the input.
+const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/
+function invalidLead(data: Record<string, unknown>, longField?: string): string | null {
+  for (const [k, v] of Object.entries(data)) {
+    if (v !== undefined && v !== null && typeof v !== 'string') return 'Invalid field type'
+    if (typeof v === 'string' && v.length > (k === longField ? 5000 : 200)) return 'A field is too long'
+  }
+  if (!EMAIL_RE.test(String(data.email ?? '').trim())) return 'Please enter a valid email address'
+  return null
+}
+const oneLine = (v: string) => v.replace(/[\r\n]+/g, ' ').slice(0, 120)
+
 async function guardForm(c: Context, data: Record<string, unknown>, form: string): Promise<Response | null> {
   if (typeof data.website === 'string' && data.website.trim() !== '') {
     return c.json({ ok: true })
@@ -183,6 +196,8 @@ app.post('/api/demo-request', async (c) => {
   if (!firstName || !lastName || !email || !company || !trade || !teamSize) {
     return c.json({ ok: false, error: 'Missing required fields' }, 400)
   }
+  const invalid = invalidLead(data)
+  if (invalid) return c.json({ ok: false, error: invalid }, 400)
 
   const text = [
     `New demo request from the marketing site.`,
@@ -203,12 +218,12 @@ app.post('/api/demo-request', async (c) => {
     from: NOTIFY_FROM,
     fromName: 'Groundwork Website',
     replyTo: email,
-    subject: `New demo request — ${company}`,
+    subject: `New demo request — ${oneLine(company)}`,
     text,
   })
 
   if (!result.ok) {
-    console.error('SendGrid demo-request error', result.status, result.error)
+    console.error('SendGrid demo-request error', result.status) // status only: the provider error can echo addresses
     return c.json({ ok: false, error: 'Failed to send. Please try again or email contact@groundwork-crm.com directly.' }, 502)
   }
 
@@ -232,6 +247,8 @@ app.post('/api/contact', async (c) => {
   if (!name || !email || !topic || !message) {
     return c.json({ ok: false, error: 'Missing required fields' }, 400)
   }
+  const invalid = invalidLead(data, 'message')
+  if (invalid) return c.json({ ok: false, error: invalid }, 400)
 
   const text = [
     `New contact form message from the marketing site.`,
@@ -253,12 +270,12 @@ app.post('/api/contact', async (c) => {
     from: NOTIFY_FROM,
     fromName: 'Groundwork Website',
     replyTo: email,
-    subject: `New contact form message — ${name} (${topic})`,
+    subject: `New contact form message — ${oneLine(name)} (${oneLine(topic)})`,
     text,
   })
 
   if (!result.ok) {
-    console.error('SendGrid contact error', result.status, result.error)
+    console.error('SendGrid contact error', result.status)
     return c.json({ ok: false, error: 'Failed to send. Please try again or email contact@groundwork-crm.com directly.' }, 502)
   }
 
@@ -284,6 +301,8 @@ app.post('/api/signup-request', async (c) => {
   if (!firstName || !lastName || !email || !company || !role) {
     return c.json({ ok: false, error: 'Missing required fields' }, 400)
   }
+  const invalid = invalidLead(data, 'notes')
+  if (invalid) return c.json({ ok: false, error: invalid }, 400)
 
   const text = [
     `New pilot access request from the marketing site.`,
@@ -304,12 +323,12 @@ app.post('/api/signup-request', async (c) => {
     from: NOTIFY_FROM,
     fromName: 'Groundwork Website',
     replyTo: email,
-    subject: `New pilot access request — ${company}`,
+    subject: `New pilot access request — ${oneLine(company)}`,
     text,
   })
 
   if (!result.ok) {
-    console.error('SendGrid signup-request error', result.status, result.error)
+    console.error('SendGrid signup-request error', result.status)
     return c.json({ ok: false, error: 'Failed to send. Please try again or email contact@groundwork-crm.com directly.' }, 502)
   }
 
@@ -516,5 +535,16 @@ app.route('/', adminRoutes)
 // bookmarks, broken external links). Still returns a real 404 status so
 // crawlers/monitoring treat it correctly — only the body is upgraded.
 app.notFound((c) => c.html(<NotFoundPage />, 404))
+
+// Unexpected errors: a plain, noindex 500 with no stack trace or request data.
+// Only the error name and path are logged (never the body, which may hold PII).
+app.onError((err, c) => {
+  console.error('unhandled', err?.name ?? 'Error', new URL(c.req.url).pathname)
+  if (c.req.path.startsWith('/api/')) return c.json({ ok: false, error: 'Something went wrong. Please try again.' }, 500)
+  return c.html(
+    '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><title>Something went wrong — Groundwork CRM</title><link rel="stylesheet" href="/static/styles.css"></head><body><main id="main" style="max-width:640px;margin:80px auto;padding:0 24px"><h1>Something went wrong.</h1><p>Please try again in a moment, or go back to the <a href="/">home page</a>. If it keeps happening, email <a href="mailto:support@groundwork-crm.com">support@groundwork-crm.com</a>.</p></main></body></html>',
+    500
+  )
+})
 
 export default app

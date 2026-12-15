@@ -49,7 +49,7 @@ export function SiteNav({ path }: { path: string }) {
             <a href="/demo" class="btn btn-primary">
               Book a demo <span class="arrow">→</span>
             </a>
-            <button class="mobile-menu-toggle" aria-label="Open menu" data-mobile-toggle>
+            <button class="mobile-menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-mobile-toggle data-mobile-open>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
                 <line x1="4" y1="7" x2="20" y2="7" />
                 <line x1="4" y1="12" x2="20" y2="12" />
@@ -137,12 +137,12 @@ function MegaPanel({ item }: { item: NavItem }) {
 
 function MobileMenu() {
   return (
-    <div class="mobile-menu" role="dialog" aria-label="Site navigation">
+    <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site navigation">
       <div class="mobile-menu-head">
         <a href="/" class="brand">
           <span class="brand-mark"></span> Groundwork
         </a>
-        <button class="mobile-menu-toggle" aria-label="Close menu" data-mobile-toggle>
+        <button class="mobile-menu-toggle" aria-label="Close menu" data-mobile-toggle data-mobile-close>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
             <line x1="6" y1="6" x2="18" y2="18" />
             <line x1="18" y1="6" x2="6" y2="18" />

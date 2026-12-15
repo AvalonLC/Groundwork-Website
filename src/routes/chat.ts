@@ -129,7 +129,7 @@ chatRoutes.post('/api/chat', async (c) => {
       await logEvent(env.DB, sessionId, 'message_sent', { toolCallCount: result.toolCallCount, hitLoopLimit: result.hitLoopLimit })
       await stream.writeSSE({ event: 'done', data: JSON.stringify({ ok: true, messageId: result.assistantMessageId }) })
     } catch (err) {
-      console.error('Groundwork AI chat turn failed', err)
+      console.error('Groundwork AI chat turn failed', err instanceof Error ? err.name : 'Error')
       await logEvent(env.DB, sessionId, 'tool_error', { error: err instanceof Error ? err.message : String(err) })
       await stream.writeSSE({
         event: 'error',

@@ -82,7 +82,11 @@ export function PrivacyPage() {
       <h2>Cookies, analytics and browser storage</h2>
       <ul>
         <li>This website does not set cookies.</li>
-        <li>This website does not use analytics or advertising trackers. If that changes, we’ll update this notice first.</li>
+        <li>
+          We use Cloudflare Web Analytics to count page visits and measure page speed. Cloudflare describes this
+          service as working without cookies or local storage. We don’t use advertising trackers. If that changes,
+          we’ll update this notice first.
+        </li>
         <li>
           The site assistant stores a conversation ID and your recent chat history in your browser’s session storage, so
           the conversation follows you between pages. Session storage is cleared when you close the tab.
@@ -97,7 +101,7 @@ export function PrivacyPage() {
       <h2>Service providers</h2>
       <p>We use these providers to run this website:</p>
       <ul>
-        <li>Cloudflare: hosting, and the database that holds site assistant conversations and rate-limit records.</li>
+        <li>Cloudflare: hosting, page-visit analytics, and the database that holds site assistant conversations and rate-limit records.</li>
         <li>Twilio SendGrid: delivering form submissions and assistant follow-up details to the Groundwork team by email.</li>
         <li>OpenAI: generating site assistant replies, when the assistant is switched on.</li>
         <li>Google: web fonts and the demo booking calendar.</li>

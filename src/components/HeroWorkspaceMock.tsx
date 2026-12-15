@@ -5,19 +5,19 @@ import { PMCard, PMMain, PMSectionLabel, PMSidebar, PMStats, PMTask, PMTitleRow 
 // with fictional data, not a product screenshot (MKT-05). It links into /explore.
 export function HeroWorkspaceMock() {
   return (
-    <a href="/explore" class="hero-mock-link" aria-label="Open the interactive sample workspace">
+    <a href="/explore" class="hero-mock-link">
     <div class="hero-mock">
       <span class="hero-mock-badge">
         <Icon name="sparkle" size={13} />
         Sample workspace · fictional data · click to explore
       </span>
-      <div class="pm pm-lg">
+      <div class="pm pm-lg" aria-hidden="true">
         <PMSidebar />
-        <PMMain>
+        <PMMain focusable={false}>
           <div class="pm-topbar">
             <div class="search">Search clients, jobs, estimates…</div>
             <span class="new-btn">+ New</span>
-            <span style="opacity: 0.7;">Admin</span>
+            <span style="color: var(--gw-ink-500);">Admin</span>
           </div>
           <PMTitleRow
             title="Today"

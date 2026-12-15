@@ -50,7 +50,7 @@ export function MultiCrewOpsPage() {
             />
           </div>
           <div class="pm" style="grid-template-columns: 1fr; box-shadow: var(--shadow-lg); min-height: 460px;">
-            <main class="pm-main">
+            <div class="pm-main" role="group" aria-label="Sample workspace preview, fictional data" tabindex={0}>
               <div class="pm-title-row">
                 <div class="pm-title">Team View <small>THIS WEEK · 6 REPS · 3 CREWS · SAMPLE DATA</small></div>
               </div>
@@ -84,7 +84,7 @@ export function MultiCrewOpsPage() {
                   <span><strong>Crew C</strong> · 5</span>
                 </div>
               </div>
-            </main>
+            </div>
           </div>
         </div>
       </section>

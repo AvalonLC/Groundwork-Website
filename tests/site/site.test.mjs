@@ -145,7 +145,7 @@ test('preview pricing shows the draft calculator in test mode, with real totals'
   const h = await r.text()
   assert.match(strip(h), /Test mode/)
   assert.match(strip(h), /not an offer/i)
-  assert.ok(h.includes('<script src="/draft/pricing.js"></script>'))
+  assert.match(h, /<script src="\/draft\/pricing\.js\?v=[^"]+"><\/script>/)
   const totals = [...h.matchAll(/data-calc-total[^>]*>([^<]*)</g)].map((m) => m[1])
   assert.equal(totals.length, 3)
   for (const t of totals) assert.notEqual(t, '$0')
@@ -181,6 +181,7 @@ test('privacy and terms are linked from every page and make no unverified promis
   }
   const privacy = strip(pages.get('/privacy').html)
   assert.match(privacy, /does not set cookies/)
+  assert.match(privacy, /Cloudflare Web Analytics/)
   assert.match(privacy, /OpenAI/)
   assert.match(privacy, /SendGrid/)
 })
@@ -190,6 +191,34 @@ test('site assistant widget offers no price estimates or savings figures', () =>
   const ctx = js.slice(js.indexOf('var PAGE_CONTEXT'), js.indexOf('// Smarter chip suggestions'))
   assert.ok(ctx.length > 200)
   assert.ok(!/estimate (pricing|my|a real)|pricing estimate|time savings|save your team|compare (growth|plans|two plans)/i.test(ctx), 'pricing/savings chip or welcome')
+})
+
+test('forms: server validation rejects bad email, wrong types and oversize fields without echoing input', async () => {
+  const headers = { 'content-type': 'application/json' }
+  const base = { name: 'Synthetic Test', email: 'qa@example.invalid', topic: 'Other', message: 'synthetic' }
+  const cases = [
+    { ...base, email: 'not-an-email' },
+    { ...base, email: { $gt: '' } },
+    { ...base, name: 'x'.repeat(201) },
+    { ...base, message: 'x'.repeat(5001) },
+  ]
+  for (const body of cases) {
+    const r = await get('/api/contact', PROD, { method: 'POST', headers, body: JSON.stringify(body) })
+    assert.equal(r.status, 400, JSON.stringify(body).slice(0, 60))
+    const j = await r.json()
+    assert.equal(j.ok, false)
+    assert.ok(!JSON.stringify(j).includes('not-an-email') && !JSON.stringify(j).includes('xxxx'), 'error echoes input')
+  }
+  const demo = await get('/api/demo-request', PROD, { method: 'POST', headers, body: JSON.stringify({ firstName: 'A', lastName: 'B', email: 'bad', company: 'C', trade: 'T', teamSize: '1-5' }) })
+  assert.equal(demo.status, 400)
+  const signup = await get('/api/signup-request', PROD, { method: 'POST', headers, body: JSON.stringify({ firstName: 'A', lastName: 'B', email: 'bad', company: 'C', role: 'Owner' }) })
+  assert.equal(signup.status, 400)
+})
+
+test('404 page is noindex and returns 404', async () => {
+  const r = await get('/definitely-not-a-page')
+  assert.equal(r.status, 404)
+  assert.match(await r.text(), /<meta name="robots" content="noindex/)
 })
 
 test('forms: honeypot drops silently; preview host never sends; production without key fails safely', async () => {
@@ -245,4 +274,14 @@ test('old platform URLs redirect into the product family', async () => {
     assert.equal(r.status, 301, from)
     assert.ok((r.headers.get('location') || '').endsWith(to), `${from} → ${r.headers.get('location')}`)
   }
+})
+
+test('CSS and JS URLs carry the build version (no old/new asset mixing during rollout)', () => {
+  const h = pages.get('/').html
+  for (const a of ['/static/styles.css', '/static/site.js', '/static/chat-widget.js']) assert.match(h, new RegExp(a.replace(/\./g, '\\.') + '\\?v=[A-Za-z0-9]+'), a)
+})
+
+test('malformed JSON bodies are rejected with 400', async () => {
+  const r = await get('/api/contact', PROD, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{"broken' })
+  assert.equal(r.status, 400)
 })

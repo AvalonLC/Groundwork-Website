@@ -16,3 +16,4 @@ items below. Do not fill these gaps with boilerplate.
 | 8 | Content and trademark ownership, including the working product names | /terms | "Groundwork Winter" has not been cleared (held page) | Trademark review before any product-name claim |
 | 9 | Data-request process | /privacy | Requests go to contact@groundwork-crm.com. There is no identity-verification procedure written down | Written procedure and response time |
 | 10 | Security page | /security | Built from the claim registry. No certifications or uptime claims | Confirm wording is acceptable |
+| 11 | Cloudflare Web Analytics | /privacy | Enabled at the Cloudflare zone (beacon injected on production HTML, seen 2026-12-15); not in this repo's code. Described from Cloudflare's own documentation as cookieless | Confirm wording, or turn it off. Phase 2 (GA4, Meta) will need a consent banner and a notice update before launch |

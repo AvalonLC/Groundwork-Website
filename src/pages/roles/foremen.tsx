@@ -62,7 +62,7 @@ export function ForemenPage() {
           </div>
           <WithTryItLink panel="schedule" label="Try the schedule yourself">
           <div class="pm" style="grid-template-columns: 1fr; box-shadow: var(--shadow-lg); min-height: 460px; overflow:hidden;">
-            <main class="pm-main" style="background: var(--gw-forest-900); color: var(--gw-cream-100);">
+            <div class="pm-main" role="group" aria-label="Sample workspace preview, fictional data" tabindex={0} style="background: var(--gw-forest-900); color: var(--gw-cream-100);">
               <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 16px;">
                 <div style="font-family: var(--font-serif); font-size: 22px; font-weight: 500;">
                   Field Mode{' '}
@@ -88,7 +88,7 @@ export function ForemenPage() {
                   </div>
                 ))}
               </div>
-            </main>
+            </div>
           </div>
           </WithTryItLink>
         </div>

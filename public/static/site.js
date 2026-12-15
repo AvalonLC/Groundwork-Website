@@ -6,19 +6,32 @@
    scroll. FAQ accordions are native <details> — no JS needed.
    ============================================================ */
 (function () {
+  // Honour prefers-reduced-motion for scripted scrolling (WCAG 2.3.3).
+  var SCROLL_BEHAVIOR =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+
   function bindMobileMenu() {
+    var opener = document.querySelector('[data-mobile-open]')
+    var closer = document.querySelector('[data-mobile-close]')
+    function setOpen(open) {
+      document.body.classList.toggle('mobile-menu-open', open)
+      if (opener) opener.setAttribute('aria-expanded', open ? 'true' : 'false')
+      // Move focus into the menu on open and back to the opener on close.
+      if (open && closer) setTimeout(function () { closer.focus() }, 30)
+      else if (!open && opener && document.activeElement && document.activeElement.closest('.mobile-menu')) opener.focus()
+    }
     document.querySelectorAll('[data-mobile-toggle]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        document.body.classList.toggle('mobile-menu-open')
+        setOpen(!document.body.classList.contains('mobile-menu-open'))
       })
     })
     document.querySelectorAll('.mobile-menu a[href]').forEach(function (a) {
       a.addEventListener('click', function () {
-        document.body.classList.remove('mobile-menu-open')
+        setOpen(false)
       })
     })
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') document.body.classList.remove('mobile-menu-open')
+      if (e.key === 'Escape' && document.body.classList.contains('mobile-menu-open')) setOpen(false)
     })
   }
 
@@ -47,7 +60,10 @@
         var el = document.querySelector(href)
         if (el) {
           e.preventDefault()
-          window.scrollTo({ top: el.offsetTop - 80, behavior: 'smooth' })
+          window.scrollTo({ top: el.offsetTop - 80, behavior: SCROLL_BEHAVIOR })
+          // Keep keyboard focus with the scroll (skip link, in-page links).
+          if (!el.hasAttribute('tabindex') && !/^(A|BUTTON|INPUT|SELECT|TEXTAREA|SUMMARY)$/.test(el.tagName)) el.setAttribute('tabindex', '-1')
+          el.focus({ preventScroll: true })
         }
       })
     })
@@ -132,7 +148,7 @@
                     if (intro) intro.style.display = 'none'
                   }
                   panel.style.display = 'block'
-                  panel.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                  panel.scrollIntoView({ behavior: SCROLL_BEHAVIOR, block: 'start' })
                 }
               }
             } else {
@@ -398,7 +414,7 @@
       btn.addEventListener('click', function () {
         showPanel(btn.getAttribute('data-demo-goto'))
         var pm = root.querySelector('.pm')
-        if (pm) pm.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        if (pm) pm.scrollIntoView({ behavior: SCROLL_BEHAVIOR, block: 'start' })
       })
     })
 
@@ -925,7 +941,7 @@
         btn.querySelector('strong').textContent = item.title
         btn.querySelector('span').textContent = item.sub
         btn.addEventListener('click', function () {
-          if (item.el && item.el.scrollIntoView) item.el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+          if (item.el && item.el.scrollIntoView) item.el.scrollIntoView({ behavior: SCROLL_BEHAVIOR, block: 'center' })
           closeBellDropdown()
         })
         bellDropdownList.appendChild(btn)
@@ -1335,7 +1351,7 @@
     if (requestedPanel && STOPS.indexOf(requestedPanel) !== -1) {
       showPanel(requestedPanel)
       var targetPm = root.querySelector('.pm')
-      if (targetPm) targetPm.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      if (targetPm) targetPm.scrollIntoView({ behavior: SCROLL_BEHAVIOR, block: 'start' })
     }
   }
 

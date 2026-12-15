@@ -102,7 +102,7 @@ export function SignupPage() {
               <button type="submit" class="btn btn-primary" style="justify-content: center; margin-top: 8px;">
                 Request access <span class="arrow">→</span>
               </button>
-              <div data-form-error style="display: none; font-size: 12.5px; color: #b42318; text-align: center; margin-top: 2px;"></div>
+              <div data-form-error role="alert" aria-live="assertive" style="display: none; font-size: 12.5px; color: #b42318; text-align: center; margin-top: 2px;"></div>
             </form>
             <div style="font-size: 12.5px; color: var(--gw-ink-500); text-align: center; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--gw-cream-300);">
               Already have a workspace?{' '}

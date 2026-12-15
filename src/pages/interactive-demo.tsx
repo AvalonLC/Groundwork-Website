@@ -219,7 +219,7 @@ export function InteractiveDemoPage() {
                       <div class="demo-bell-dropdown-list" data-demo-bell-dropdown-list></div>
                     </div>
                   </span>
-                  <span style="opacity: 0.7;" data-demo-topbar-name>Alex</span>
+                  <span style="color: var(--gw-ink-500);" data-demo-topbar-name>Alex</span>
                   {/* Fullscreen-exit — only ever visible while the box is
                       in full-screen mode (CSS-gated, see .pm-workspace
                       .pm-fullscreen-exit in styles.css); the entry trigger

@@ -3,6 +3,10 @@ import { SiteNav } from './SiteNav'
 import { SiteFooter } from './SiteFooter'
 import { ChatWidget } from './ChatWidget'
 
+// Asset URLs carry the build SHA so a page from one deployment never pairs
+// with CSS/JS from another while Cloudflare rolls a release out (MKT-10).
+const ASSET_VERSION = (typeof __BUILD_SHA__ === 'string' ? __BUILD_SHA__ : 'dev').slice(0, 12)
+
 interface LayoutProps {
   title: string
   description: string
@@ -103,7 +107,7 @@ export function Layout({ title, description, path, structuredData, noindex, pric
           href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap"
           rel="stylesheet"
         />
-        <link rel="stylesheet" href="/static/styles.css" />
+        <link rel="stylesheet" href={`/static/styles.css?v=${ASSET_VERSION}`} />
 
         {/* Structured data (JSON-LD) — Organization + SoftwareApplication on
             every page, plus whatever this specific page added via
@@ -116,16 +120,19 @@ export function Layout({ title, description, path, structuredData, noindex, pric
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       </head>
       <body>
+        <a class="skip-link" href="#main">Skip to content</a>
         <SiteNav path={path} />
-        {children}
+        <main id="main" tabindex={-1}>
+          {children}
+        </main>
         <SiteFooter />
         <ChatWidget path={path} />
         {/* Draft pricing math, compiled from src/lib/pricing.ts. Only the
             test-mode calculator on preview hosts loads it; /draft/pricing.js
             is a 404 on production while pricing is unpublished. */}
-        {pricingDraft && <script src="/draft/pricing.js"></script>}
-        <script src="/static/site.js"></script>
-        <script src="/static/chat-widget.js"></script>
+        {pricingDraft && <script src={`/draft/pricing.js?v=${ASSET_VERSION}`}></script>}
+        <script src={`/static/site.js?v=${ASSET_VERSION}`}></script>
+        <script src={`/static/chat-widget.js?v=${ASSET_VERSION}`}></script>
       </body>
     </html>
   )

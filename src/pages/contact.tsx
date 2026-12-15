@@ -123,7 +123,7 @@ export function ContactPage() {
                   <button type="submit" class="btn btn-primary" style="justify-content: center; margin-top: 6px;">
                     Send message <span class="arrow">→</span>
                   </button>
-                  <div data-form-error style="display: none; font-size: 12.5px; color: #b42318; text-align: center; margin-top: 2px;"></div>
+                  <div data-form-error role="alert" aria-live="assertive" style="display: none; font-size: 12.5px; color: #b42318; text-align: center; margin-top: 2px;"></div>
                 </form>
               </div>
             </div>
