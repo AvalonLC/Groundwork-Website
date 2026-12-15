@@ -6,7 +6,8 @@ import { defineConfig } from 'vite'
 // Release marker (MKT-10): the commit and build time are baked into the
 // Worker and served at /version.json, so a deploy can be verified by
 // checking that production reports the exact SHA that was merged.
-const BUILD_SHA = process.env.GITHUB_SHA || process.env.CF_PAGES_COMMIT_SHA || 'local'
+// BUILD_SHA is set explicitly by CI: GitHub ignores attempts to override GITHUB_SHA.
+const BUILD_SHA = process.env.BUILD_SHA || process.env.GITHUB_SHA || process.env.CF_PAGES_COMMIT_SHA || 'local'
 const BUILD_TIME = new Date().toISOString()
 
 export default defineConfig({

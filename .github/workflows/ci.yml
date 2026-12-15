@@ -35,7 +35,7 @@ jobs:
       - name: Whole-site tests (routes, links, banned claims, metadata, forms)
         run: npm run test:site
         env:
-          GITHUB_SHA: ${{ github.event.pull_request.head.sha }}
+          BUILD_SHA: ${{ github.event.pull_request.head.sha }}
 
   preview:
     needs: test
@@ -47,7 +47,11 @@ jobs:
       deployments: write
       pull-requests: write
     steps:
+      # Build the PR head itself (not GitHub's merge commit) so the preview's
+      # /version.json matches the commit the smoke check waits for.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -56,7 +60,7 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          GITHUB_SHA: ${{ github.event.pull_request.head.sha }}
+          BUILD_SHA: ${{ github.event.pull_request.head.sha }}
       - name: Deploy preview (not production)
         id: deploy
         uses: cloudflare/wrangler-action@v3
