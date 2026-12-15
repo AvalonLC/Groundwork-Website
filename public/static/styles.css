@@ -4117,3 +4117,59 @@ body.demo-fullscreen-lock { overflow: hidden; }
   .v2-flow-step:not(:last-child)::after { display: block; right: auto; left: 50%; top: auto; bottom: -15px; transform: translateX(-50%) rotate(135deg); }
 }
 .v2-int-head .claim-badge { flex: none; white-space: nowrap; }
+
+/* ===========================================================
+   Product family (MKT-02): /products, homepage family grid, Winter page
+   =========================================================== */
+.v2-products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.v2-product { display: flex; flex-direction: column; gap: 10px; background: white; border: 1px solid var(--gw-line); border-radius: var(--r-lg); padding: 24px; color: inherit; text-decoration: none; transition: box-shadow .15s, border-color .15s, transform .15s; }
+.v2-product:hover { border-color: var(--gw-line-strong); box-shadow: var(--shadow-md); transform: translateY(-1px); }
+.v2-product-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
+.v2-product-icon { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: var(--gw-forest-800); color: #CFE3D6; }
+.v2-product h2, .v2-product h3 { font-family: var(--font-serif); font-weight: 500; font-size: 23px; margin: 0; color: var(--gw-ink-900); }
+.v2-product p { margin: 0; font-size: 14.5px; color: var(--gw-ink-500); line-height: 1.55; flex: 1; }
+.v2-product .claim-badge { flex: none; white-space: nowrap; }
+.v2-family { background: var(--gw-cream-100); border-top: 1px solid var(--gw-line); border-bottom: 1px solid var(--gw-line); }
+.v2-legend-text { font-size: 12.5px; color: var(--gw-ink-500); margin-right: 14px; align-self: center; }
+.v2-onboard-3 { grid-template-columns: repeat(3, 1fr); }
+
+/* Groundwork Winter accents (product tokens: Midnight, Storm Navy, Winter Ice, Beacon) */
+.winter-hero { background: #0B1720; color: #F4F7F7; padding: 96px 0 104px; }
+.winter-hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+.winter-hero h1 { color: #F4F7F7; margin: 20px 0 20px; }
+.winter-hero h1 em { color: #B9D5DE; font-style: italic; }
+.winter-hero .lede { color: #B9C8CE; }
+.winter-eyebrow { color: #B9D5DE; }
+.winter-eyebrow::before { background: #4D8195; }
+.winter-pilot-note { display: flex; gap: 10px; align-items: flex-start; margin-top: 24px; padding: 12px 14px; border: 1px solid rgba(232,162,69,0.45); background: rgba(232,162,69,0.08); border-radius: 6px; font-size: 14px; color: #F4F7F7; max-width: 56ch; }
+.winter-pilot-note .icon-slot { color: #E8A245; margin-top: 2px; }
+.winter-hero .btn-secondary { color: #F4F7F7; border-color: rgba(244,247,247,0.3); background: transparent; }
+.winter-mock { background: #132632; border: 1px solid rgba(185,213,222,0.16); border-radius: 4px; padding: 18px; box-shadow: 0 30px 60px -20px rgba(0,0,0,0.5); font-family: var(--font-sans); }
+.winter-mock-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; margin-bottom: 14px; color: #F4F7F7; }
+.winter-live { font-size: 11px; font-weight: 600; color: #0B1720; background: #E8A245; padding: 3px 8px; border-radius: 3px; }
+.winter-counters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+.winter-counter { background: #0B1720; border: 1px solid rgba(185,213,222,0.12); border-radius: 3px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+.winter-counter span { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #8FA8B1; }
+.winter-counter strong { font-size: 22px; color: #F4F7F7; font-variant-numeric: tabular-nums; }
+.winter-counter.warn strong { color: #E8A245; }
+.winter-routes { display: grid; gap: 10px; }
+.winter-route-top { display: flex; justify-content: space-between; font-size: 12px; color: #D5E2E6; margin-bottom: 6px; gap: 8px; }
+.winter-route-top span:last-child { color: #8FA8B1; white-space: nowrap; }
+.winter-bar { height: 6px; background: rgba(185,213,222,0.14); border-radius: 2px; overflow: hidden; }
+.winter-bar div { height: 100%; background: #4D8195; }
+
+@media (max-width: 1100px) {
+  .v2-products { grid-template-columns: repeat(2, 1fr); }
+  .winter-hero-grid { grid-template-columns: 1fr; gap: 40px; }
+}
+@media (max-width: 720px) {
+  .v2-products, .v2-onboard-3 { grid-template-columns: 1fr; }
+  .v2-product { padding: 20px; }
+  .winter-hero { padding: 64px 0 72px; }
+  .winter-counters { grid-template-columns: repeat(2, 1fr); }
+}
+.winter-hero .btn-primary { background: #E8A245; color: #0B1720; }
+.winter-hero .btn-primary:hover { background: #F0B25F; }
+.dropdown-panel-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; min-width: 620px; }
+.dropdown-panel-cols .dropdown-grid + .dropdown-grid { border-left: 1px solid var(--gw-cream-300); padding-left: 18px; }
+.dropdown-panel-cols .dropdown-section:not(:first-child) { margin-top: 0; padding-top: 0; border-top: 0; }

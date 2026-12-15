@@ -1,4 +1,4 @@
-import { NAV, isSection, type NavItem } from '../data/nav'
+import { NAV, isSection, type NavItem, type NavMenuEntry } from '../data/nav'
 import { Icon } from './Icon'
 
 // <SiteNav /> — recreation of chrome.js renderNav() + renderMobileMenu().
@@ -65,6 +65,32 @@ export function SiteNav({ path }: { path: string }) {
 }
 
 function StandardPanel({ item }: { item: NavItem }) {
+  if (item.columns) {
+    // One column per section (Products: the family | inside Groundwork CRM).
+    const cols: NavMenuEntry[][] = []
+    for (const m of item.menu!) {
+      if (isSection(m) || cols.length === 0) cols.push([])
+      cols[cols.length - 1].push(m)
+    }
+    return (
+      <div class="dropdown-panel dropdown-panel-cols">
+        {cols.map((col) => (
+          <div class="dropdown-grid">
+            {col.map((m) =>
+              isSection(m) ? (
+                <div class="dropdown-section">{m.section}</div>
+              ) : (
+                <a class="dropdown-link" href={m.href}>
+                  <div class="dl-label">{m.label}</div>
+                  {m.desc && <div class="dl-desc">{m.desc}</div>}
+                </a>
+              )
+            )}
+          </div>
+        ))}
+      </div>
+    )
+  }
   return (
     <div class="dropdown-panel">
       <div class="dropdown-grid">

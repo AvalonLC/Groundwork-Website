@@ -41,8 +41,10 @@ import { SignupPage } from './pages/signup'
 import { LoginPage } from './pages/login'
 import { DownloadPage } from './pages/download'
 import { NotFoundPage } from './pages/not-found'
-import { HomeV2Page } from './pages/preview/home-v2'
-import { FinancialV2Page } from './pages/preview/financial-v2'
+import { ProductsPage } from './pages/products/index'
+import { WinterPage } from './pages/products/winter'
+import { ConnectPage } from './pages/products/connect'
+import { AIPage } from './pages/products/ai'
 import { BlogIndexPage } from './pages/blog/index'
 import { DiscoveryCallFrameworkPost } from './pages/blog/discovery-call-framework'
 import { DispatchBoardLeadershipToolPost } from './pages/blog/dispatch-board-leadership-tool'
@@ -351,6 +353,10 @@ app.get('/sitemap.xml', (c) => {
     '/product/admin',
     '/product/mobile',
     '/product/platform',
+    '/products',
+    '/products/winter',
+    '/products/connect',
+    '/products/ai',
     '/features',
     '/trades',
     '/multi-crew-ops',
@@ -394,13 +400,14 @@ ${urls.map((p) => `  <url><loc>${SITE_ORIGIN}${p}</loc></url>`).join('\n')}
   return c.text(body, 200, { 'Content-Type': 'application/xml' })
 })
 
-// MKT-03/04 prototypes for owner review (AvalonLC/Groundwork-Website#3). They
-// exist only on preview hosts, so merging this code never publishes them on
-// groundwork-crm.info. They replace the live pages only after owner approval.
-const previewOnly = (page: () => any) => (c: Context) =>
-  new URL(c.req.url).hostname === PRODUCTION_HOST ? c.notFound() : c.html(page())
-app.get('/preview/home', previewOnly(() => <HomeV2Page />))
-app.get('/preview/product/financial', previewOnly(() => <FinancialV2Page />))
+// Product family (MKT-02/04).
+app.get('/products', (c) => c.html(<ProductsPage />))
+app.get('/products/winter', (c) => c.html(<WinterPage />))
+app.get('/products/connect', (c) => c.html(<ConnectPage />))
+app.get('/products/ai', (c) => c.html(<AIPage />))
+// The old admin link pointed at /platform; the family overview is its home now.
+app.get('/platform', (c) => c.redirect('/products', 301))
+app.get('/winter', (c) => c.redirect('/products/winter', 301))
 
 app.get('/', (c) => c.html(<HomePage />))
 app.get('/product', (c) => c.html(<ProductHubPage />))

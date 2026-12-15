@@ -15,20 +15,18 @@ export function SiteFooter() {
               <span class="brand-mark"></span> Groundwork
             </div>
             <div class="footer-lede">
-              The operating system for service businesses. Sales, ops, financials, and daily execution — in one
-              place.
+              Software for service businesses: one platform for customers, estimates, schedules, crews and job costs.
             </div>
           </div>
           <details class="footer-col" open>
-            <summary>Product</summary>
+            <summary>Products</summary>
             <ul>
-              <li><a href="/product">Overview</a></li>
-              <li><a href="/product/my-day">My Day</a></li>
-              <li><a href="/product/sales">Sales</a></li>
-              <li><a href="/product/financial">Financial</a></li>
-              <li><a href="/product/operations">Operations</a></li>
-              <li><a href="/product/admin">Admin &amp; permissions</a></li>
-              <li><a href="/product/mobile">Mobile &amp; Field Mode</a></li>
+              <li><a href="/products">All products</a></li>
+              <li><a href="/product">Groundwork CRM</a></li>
+              <li><a href="/product/financial">Groundwork Finance</a></li>
+              <li><a href="/products/winter">Groundwork Winter</a></li>
+              <li><a href="/products/connect">Groundwork Connect</a></li>
+              <li><a href="/products/ai">Groundwork AI</a></li>
               <li><a href="/features">All features</a></li>
             </ul>
           </details>

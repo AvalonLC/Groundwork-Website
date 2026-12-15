@@ -24,9 +24,10 @@ const ROUTES = [
   '/', '/product', '/product/platform', '/product/sales', '/product/financial', '/product/operations',
   '/product/mobile', '/features', '/trades', '/trades/landscaping', '/roles/owners', '/pricing',
   '/customers', '/faq', '/security', '/about', '/contact', '/demo', '/explore', '/login', '/download',
+  '/products', '/products/winter', '/products/connect', '/products/ai',
   '/robots.txt', '/sitemap.xml',
 ]
-const REDIRECTS = { '/case-studies': '/customers', '/book-demo': '/demo', '/solutions': '/trades' }
+const REDIRECTS = { '/case-studies': '/customers', '/book-demo': '/demo', '/solutions': '/trades', '/platform': '/products' }
 
 const failures = []
 const fail = (m) => { failures.push(m); console.log(`  ✗ ${m}`) }
@@ -72,13 +73,6 @@ for (const [from, to] of Object.entries(REDIRECTS)) {
   else ok(`${from} → ${to}`)
 }
 
-// MKT-03/04 prototypes: reviewable on previews, never served on production.
-for (const path of ['/preview/home', '/preview/product/financial']) {
-  const r = await fetch(base + path, { redirect: 'manual' })
-  if (production && r.status !== 404) fail(`${path} must be 404 on production (got ${r.status})`)
-  else if (!production && r.status !== 200) fail(`${path} should be reviewable on a preview (got ${r.status})`)
-  else ok(`${path} ${production ? 'hidden' : 'reviewable'}`)
-}
 
 if (failures.length) {
   console.log(`\nSMOKE FAILED: ${failures.length} problem(s)`)

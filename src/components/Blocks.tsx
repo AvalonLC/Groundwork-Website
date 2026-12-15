@@ -284,3 +284,8 @@ export function SplitList({ items }: { items: { num: string; title: string; body
     </ul>
   )
 }
+
+/** Registry status pill (MKT-00): "Available", "Available with setup", "Pilot", … */
+export function StatusBadge({ state, label }: { state: string; label: string }) {
+  return <span class={`claim-badge claim-${state}`}>{label}</span>
+}

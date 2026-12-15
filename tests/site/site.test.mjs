@@ -145,20 +145,32 @@ test('chat answers 503 (not a crash) when no database is bound, as on previews',
   assert.equal(r.status, 503)
 })
 
-test('MKT-03/04 prototypes exist only on preview hosts, are noindex and stay truthful', async () => {
-  const PREVIEW = 'https://pr-1.groundwork-crm-marketing.pages.dev'
-  for (const p of ['/preview/home', '/preview/product/financial']) {
-    assert.equal((await get(p)).status, 404, `${p} must not be served on production`)
-    const r = await get(p, PREVIEW)
-    assert.equal(r.status, 200, `${p} on preview → ${r.status}`)
-    const html = await r.text()
-    assert.match(html, /<meta name="robots" content="noindex, nofollow"/)
-    assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, `${p}: one h1`)
-    const text = strip(html)
-    for (const b of banned) assert.ok(!new RegExp(b.pattern, 'i').test(text), `${p}: ${b.id}`)
-    assert.ok(!PATHS.includes(p), `${p} must not be in the sitemap`)
-  }
-  const home = strip(await (await get('/preview/home', PREVIEW)).text())
+test('homepage carries the approved MKT-03 headline and the product family', () => {
+  const home = strip(pages.get('/').html)
   assert.ok(home.includes('Run your service business in one place.'))
   assert.ok(home.includes('Manage customers, estimates, schedules, crews and job costs in one connected workspace. Keep the tools your business already relies on.'))
+  for (const name of ['Groundwork CRM', 'Groundwork Finance', 'Groundwork Winter', 'Groundwork Connect', 'Groundwork AI']) {
+    assert.ok(home.includes(name), `homepage lists ${name}`)
+  }
+})
+
+test('product pages state their status; Winter says pilot and names its location limits', () => {
+  for (const p of ['/products', '/products/winter', '/products/connect', '/products/ai']) assert.ok(PATHS.includes(p), `${p} in sitemap`)
+  const winter = strip(pages.get('/products/winter').html)
+  assert.match(winter, /Limited pilot/)
+  assert.match(winter, /No background or locked-phone tracking/)
+  assert.match(winter, /no weather or forecast feed/i)
+  const ai = strip(pages.get('/products/ai').html)
+  assert.match(ai, /In development/)
+  assert.match(ai, /no AI model needed/i)
+  // Sites and Exchange stay off the public site until approved and verified (issue #3).
+  for (const [p, r] of pages) assert.ok(!/Groundwork (Sites|Exchange)\b/.test(strip(r.html)), `${p} must not advertise Sites or Exchange`)
+})
+
+test('old platform URLs redirect into the product family', async () => {
+  for (const [from, to] of [['/platform', '/products'], ['/winter', '/products/winter']]) {
+    const r = await get(from)
+    assert.equal(r.status, 301, from)
+    assert.ok((r.headers.get('location') || '').endsWith(to), `${from} → ${r.headers.get('location')}`)
+  }
 })

@@ -26,7 +26,7 @@ export type ClaimState = 'available' | 'limited' | 'in_development' | 'planned'
 
 export interface Claim {
   key: string
-  area: 'integrations' | 'finance' | 'operations' | 'field' | 'sales' | 'ai' | 'platform' | 'security' | 'onboarding'
+  area: 'integrations' | 'finance' | 'operations' | 'field' | 'sales' | 'ai' | 'platform' | 'security' | 'onboarding' | 'winter'
   name: string
   state: ClaimState
   /** Approved public wording. Must stay true for the state above. */
@@ -95,7 +95,7 @@ export const CLAIMS: Claim[] = [
     state: 'in_development',
     copy: 'A read-only QuickBooks Online connection is in development. Groundwork will never write to your books.',
     owner: 'Connect',
-    evidence: `${REPO}/pull/1071 (open, unmerged); CLAUDE.md hard rule 1 "No write path to QuickBooks"`,
+    evidence: `${REPO}/pull/1071 (merged 2026-12-15 as 692a69d, not activated: src/connect/routes.ts says no provider offers sign-in in production); CLAUDE.md hard rule 1 "No write path to QuickBooks"`,
     verified: '2026-12-15',
   },
   {
@@ -278,7 +278,7 @@ export const CLAIMS: Claim[] = [
     evidence: `${AT}/src/job-scope.ts:118-145 (owner, admin, office manager, sales rep, estimator, division manager, foreman, laborer, mechanic, view-only; no "dispatcher" role)` },
   { key: 'winter', area: 'platform', name: 'Winter operations', state: 'limited', owner: 'Winter', verified: '2026-12-15',
     copy: 'Snow and ice operations: seasonal contracts, season readiness, storm dispatch, service logs with approval, contract billing to draft invoices and season cost totals.',
-    prerequisites: 'Limited pilot, turned on per company. Not yet generally available.',
+    prerequisites: 'Limited pilot with one snow and ice operator, turned on per company. Not yet generally available.',
     evidence: `${AT}/migrations/0112_stormforge_foundation.sql:11 (enabled for one company); docs/stormforge/ROADMAP.md (2026-12-11)` },
   { key: 'winter_gps', area: 'field', name: 'Winter crew location', state: 'in_development', owner: 'Winter', verified: '2026-12-15',
     copy: 'Opt-in crew location during a shift, only while the browser is open in the foreground, kept as service evidence. No background or locked-phone tracking.',
@@ -363,6 +363,44 @@ export const CLAIMS: Claim[] = [
   { key: 'data_export', area: 'platform', name: 'Data export', state: 'available', owner: 'Core', verified: '2026-12-15',
     copy: 'Owners and admins can download a full backup of company data, plus CSV exports for pipeline, clients, time, payments, price list and assets.',
     evidence: `docs/quality/IMPORT-EXPORT.md "Taking everything out"; ${REPO}/issues/628` },
+  // ---- Groundwork Winter (snow & ice) — limited pilot -------------------------
+  // Source for every row: Groundwork-crm docs/stormforge/ROADMAP.md (status lines
+  // 2026-12-11), HANDOFF.md (2026-12-13), PRODUCTION-VERIFICATION.md. "Live" there
+  // means released and verified on the replica, not used by many crews: hence 'limited'.
+  { key: 'winter_contracts', area: 'winter', name: 'Snow agreements', state: 'limited', owner: 'Winter', verified: '2026-12-15',
+    copy: 'Seasonal and per-event snow agreements with per-service rules and minimums, versioned so past storms keep the terms that applied at the time.',
+    prerequisites: 'Part of the Winter pilot.',
+    evidence: `docs/stormforge/ROADMAP.md:21 ("Contract: Live"); docs/stormforge/README.md "Mandatory order"` },
+  { key: 'winter_readiness', area: 'winter', name: 'Season readiness', state: 'limited', owner: 'Winter', verified: '2026-12-15',
+    copy: 'Before the season, see which sites can’t be serviced yet and why, and track crews, equipment, inspections and renewals.',
+    prerequisites: 'Part of the Winter pilot.',
+    evidence: `docs/stormforge/ROADMAP.md items 1, 3, 4; Groundwork-crm #325, #811, #927, #930, #931, #946, #947` },
+  { key: 'winter_dispatch', area: 'winter', name: 'Storm dispatch', state: 'limited', owner: 'Winter', verified: '2026-12-15',
+    copy: 'Dispatch routes or single sites to crews and reassign them during a storm. New work reaches an open phone within about 20 seconds; there are no push notifications yet.',
+    prerequisites: 'Part of the Winter pilot.',
+    evidence: `docs/stormforge/ROADMAP.md:24 ("Dispatch: Live"); PILOT-RESULTS.md (97/97 API checks on replica); Groundwork-crm #735, #980` },
+  { key: 'winter_service_logs', area: 'winter', name: 'Service logs & approval', state: 'limited', owner: 'Winter', verified: '2026-12-15',
+    copy: 'Crews record each visit with Start and Done, salt used, notes and photos. The office reviews and approves every record before anything is billed.',
+    prerequisites: 'Part of the Winter pilot.',
+    evidence: `docs/stormforge/ROADMAP.md:25; PRODUCTION-VERIFICATION.md; Groundwork-crm #523, #624, #758` },
+  { key: 'winter_billing', area: 'winter', name: 'Contract billing', state: 'limited', owner: 'Winter', verified: '2026-12-15',
+    copy: 'Billing is calculated from the agreement and turned into draft invoices for review, with storm and season cost totals. Invoices are never sent automatically and payments are not collected.',
+    prerequisites: 'Part of the Winter pilot; cost totals need your labor rates.',
+    evidence: `docs/stormforge/ROADMAP.md:26-27; PRODUCTION-VERIFICATION.md:71-75 ("Stays off"); Groundwork-crm #915, #916, #925` },
+  { key: 'winter_offline', area: 'winter', name: 'Winter Field offline', state: 'limited', owner: 'Winter', verified: '2026-12-15',
+    copy: 'Winter Field keeps Start, Done, notes and photos on the phone when signal drops, and sends them when it comes back.',
+    prerequisites: 'Part of the Winter pilot. Runs in the phone’s browser; there is no app-store app.',
+    evidence: `src/stormforge/field-app.ts:150-165; docs/stormforge/PILOT-RESULTS.md (airplane-mode test on replica); Groundwork-crm #649` },
+  { key: 'winter_spanish', area: 'winter', name: 'English & Spanish', state: 'limited', owner: 'Winter', verified: '2026-12-15',
+    copy: 'Winter Field and Winter Command are available in English and Spanish.',
+    prerequisites: 'Winter only; the rest of Groundwork is in English.',
+    evidence: `docs/stormforge/GROUNDWORK-WINTER.md "Winter Field"; src/platform/apps.ts taglines (en, es)` },
+  { key: 'winter_weather', area: 'winter', name: 'Weather-triggered storms', state: 'planned', owner: 'Winter', verified: '2026-12-15',
+    copy: 'Storms are started by hand. There is no weather or forecast feed.',
+    evidence: `docs/stormforge/ROADMAP.md:23, 73-77 (no forecast source chosen)` },
+  { key: 'launcher', area: 'platform', name: 'One login, several workspaces', state: 'available', owner: 'Core', verified: '2026-12-15',
+    copy: 'One login opens the CRM, Finance and, where it is turned on, Winter. Each role only sees the workspaces it is allowed to use.',
+    evidence: `${AT}/src/platform/apps.ts:1-130; docs/ux/launcher/EVIDENCE.md` },
 ]
 
 export function claim(key: string): Claim {
