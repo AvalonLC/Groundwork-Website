@@ -7,6 +7,8 @@ interface LayoutProps {
   title: string
   description: string
   path: string
+  /** Prototype/preview pages: keep out of search and point canonical at the live page. */
+  noindex?: boolean
   // Optional extra JSON-LD object(s) a specific page wants to emit in
   // addition to the site-wide Organization + SoftwareApplication graph
   // below (e.g. FAQPage on /faq). Rendered as additional <script
@@ -59,7 +61,7 @@ const SOFTWARE_APPLICATION_LD = {
   description: 'A CRM and operations platform for landscape, home service and field service companies: pipeline, estimates, scheduling, work orders, time tracking and job costing in one system.',
 }
 
-export function Layout({ title, description, path, structuredData, children }: PropsWithChildren<LayoutProps>) {
+export function Layout({ title, description, path, structuredData, noindex, children }: PropsWithChildren<LayoutProps>) {
   const canonicalUrl = `${SITE_ORIGIN}${path}`
   const graph = [ORGANIZATION_LD, SOFTWARE_APPLICATION_LD, ...(structuredData ?? [])]
   const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
@@ -70,6 +72,7 @@ export function Layout({ title, description, path, structuredData, children }: P
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>{title}</title>
         <meta name="description" content={description} />
+        {noindex && <meta name="robots" content="noindex, nofollow" />}
         <link rel="canonical" href={canonicalUrl} />
         <link rel="icon" type="image/png" href="/static/assets/favicon.png" />
 

@@ -72,6 +72,14 @@ for (const [from, to] of Object.entries(REDIRECTS)) {
   else ok(`${from} → ${to}`)
 }
 
+// MKT-03/04 prototypes: reviewable on previews, never served on production.
+for (const path of ['/preview/home', '/preview/product/financial']) {
+  const r = await fetch(base + path, { redirect: 'manual' })
+  if (production && r.status !== 404) fail(`${path} must be 404 on production (got ${r.status})`)
+  else if (!production && r.status !== 200) fail(`${path} should be reviewable on a preview (got ${r.status})`)
+  else ok(`${path} ${production ? 'hidden' : 'reviewable'}`)
+}
+
 if (failures.length) {
   console.log(`\nSMOKE FAILED: ${failures.length} problem(s)`)
   process.exit(1)

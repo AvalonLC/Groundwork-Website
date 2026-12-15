@@ -4022,3 +4022,98 @@ body.demo-fullscreen-lock { overflow: hidden; }
 .workflow-card .eyebrow { display: block; }
 .form-hp { position: absolute !important; left: -10000px !important; width: 1px; height: 1px; overflow: hidden; }
 .claim-planned { background: #F1E4E1; color: #7A2E22; }
+
+/* ===========================================================
+   Website 2.0 prototypes (MKT-03/04): /preview/home, /preview/product/financial
+   =========================================================== */
+.v2-preview-ribbon { background: var(--gw-clay-100); color: #6B3420; text-align: center; font-size: 12.5px; font-weight: 600; letter-spacing: 0.04em; padding: 8px 16px; border-bottom: 1px solid var(--gw-line); }
+.v2-band { background: var(--gw-cream-100); border-top: 1px solid var(--gw-line); border-bottom: 1px solid var(--gw-line); }
+.v2-center { text-align: center; margin-top: 32px; }
+.v2-footnote { margin: 28px 0 0; font-size: 13.5px; color: var(--gw-ink-500); max-width: 80ch; }
+
+/* lead → estimate → job → invoice */
+.v2-flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: flow; }
+.v2-flow-step { position: relative; background: var(--gw-cream-100); border: 1px solid var(--gw-line); border-radius: var(--r-lg); padding: 22px; display: flex; flex-direction: column; }
+.v2-flow-step:not(:last-child)::after { content: ""; position: absolute; right: -15px; top: 34px; width: 10px; height: 10px; border-top: 2px solid var(--gw-line-strong); border-right: 2px solid var(--gw-line-strong); transform: rotate(45deg); }
+.v2-flow-head { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.v2-flow-num { font-family: var(--font-mono); font-size: 11px; color: var(--gw-ink-400); }
+.v2-flow-name { font-weight: 600; font-size: 14px; color: var(--gw-forest-700); margin-right: auto; }
+.v2-flow-snip { display: flex; flex-direction: column; gap: 2px; background: white; border: 1px solid var(--gw-cream-300); border-radius: var(--r-md); padding: 12px 14px; margin-bottom: 16px; box-shadow: var(--shadow-sm); }
+.v2-snip-label { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gw-ink-500); font-weight: 600; }
+.v2-snip-value { font-family: var(--font-serif); font-size: 20px; color: var(--gw-ink-900); }
+.v2-snip-sub { font-size: 12px; color: var(--gw-ink-500); }
+.v2-flow-step h3 { font-size: 18px; margin: 0 0 8px; }
+.v2-flow-step p { margin: 0; color: var(--gw-ink-500); font-size: 14.5px; line-height: 1.55; }
+
+/* roles */
+.v2-roles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.v2-role { display: flex; flex-direction: column; gap: 8px; background: white; border: 1px solid var(--gw-line); border-radius: var(--r-lg); padding: 20px; color: inherit; text-decoration: none; transition: box-shadow .15s, border-color .15s; }
+.v2-role:hover { border-color: var(--gw-line-strong); box-shadow: var(--shadow-md); }
+.v2-role-icon { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--gw-green-050); color: var(--gw-forest-700); }
+.v2-role strong { font-size: 16px; }
+.v2-role > span:not(.v2-role-icon):not(.v2-role-link) { font-size: 14px; color: var(--gw-ink-500); line-height: 1.5; flex: 1; }
+.v2-role-link { font-size: 13px; font-weight: 600; color: var(--gw-green-600); display: inline-flex; align-items: center; gap: 4px; }
+
+/* integrations / status cards */
+.v2-integrations { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.v2-int { background: var(--gw-cream-100); border: 1px solid var(--gw-line); border-radius: var(--r-md); padding: 18px 20px; }
+.v2-int-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+.v2-int-head strong { font-size: 15px; }
+.v2-int p { margin: 0; font-size: 14px; color: var(--gw-ink-500); line-height: 1.5; }
+.v2-int .v2-int-pre { margin-top: 8px; font-size: 13px; color: #6B4E16; }
+
+/* onboarding */
+.v2-onboard { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.v2-onboard li { display: flex; gap: 14px; align-items: flex-start; }
+.v2-onboard-n { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--gw-forest-800); color: white; display: grid; place-items: center; font-weight: 600; font-size: 14px; }
+.v2-onboard h3 { font-size: 16px; margin: 4px 0 6px; }
+.v2-onboard p { margin: 0; font-size: 14px; color: var(--gw-ink-500); line-height: 1.5; }
+
+/* trades */
+.v2-trades { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.v2-trade { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border: 1px solid var(--gw-line); border-radius: var(--r-md); background: var(--gw-cream-100); color: var(--gw-ink-900); text-decoration: none; font-size: 14.5px; font-weight: 500; }
+.v2-trade:hover { border-color: var(--gw-line-strong); background: white; }
+.v2-trade .icon-slot { color: var(--gw-forest-600); }
+.v2-trade-all { background: var(--gw-forest-800); color: white; border-color: var(--gw-forest-800); }
+.v2-trade-all:hover { background: var(--gw-forest-700); }
+.v2-trade-all .icon-slot { color: #B7CFC1; }
+
+/* trust + compare */
+.v2-trust, .v2-split-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.v2-trust-col, .v2-compare-col { background: white; border: 1px solid var(--gw-line); border-radius: var(--r-lg); padding: 24px 26px; }
+.v2-trust-col h3, .v2-compare-col h3 { display: flex; align-items: center; gap: 8px; font-size: 17px; margin: 0 0 14px; }
+.v2-trust-col h3 .icon-slot, .v2-compare-col h3 .icon-slot { color: var(--gw-forest-600); }
+.v2-trust-col ul, .v2-compare-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.v2-trust-col li { font-size: 14.5px; color: var(--gw-ink-700); line-height: 1.55; }
+.v2-compare-col li p { margin: 4px 0 0; font-size: 14px; color: var(--gw-ink-500); line-height: 1.5; }
+.v2-compare-col li + li { border-top: 1px solid var(--gw-cream-300); padding-top: 12px; }
+.v2-compare-out { background: var(--gw-cream-200); }
+.v2-legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--gw-cream-300); }
+
+/* finance mock + list */
+.v2-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.v2-checks li { position: relative; padding-left: 26px; color: var(--gw-ink-700); font-size: 15px; line-height: 1.55; }
+.v2-checks li::before { content: ""; position: absolute; left: 4px; top: 6px; width: 10px; height: 6px; border-left: 2px solid var(--gw-green-500); border-bottom: 2px solid var(--gw-green-500); transform: rotate(-45deg); }
+.v2-cost-row { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; padding: 8px 0; border-bottom: 1px solid var(--gw-cream-300); }
+.v2-cost-row span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.v2-cost-total { font-weight: 600; color: var(--gw-ink-900); }
+.v2-cost-margin { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; background: var(--gw-forest-800); color: white; border-radius: 6px; padding: 10px 12px; font-size: 12.5px; }
+.v2-cost-margin strong { font-size: 15px; }
+
+@media (max-width: 1100px) {
+  .v2-roles { grid-template-columns: repeat(3, 1fr); }
+  .v2-trades { grid-template-columns: repeat(4, 1fr); }
+  .v2-flow, .v2-onboard { grid-template-columns: repeat(2, 1fr); }
+  .v2-flow-step:not(:last-child)::after { display: none; }
+}
+@media (max-width: 720px) {
+  .v2-flow, .v2-onboard, .v2-integrations, .v2-trust, .v2-split-compare { grid-template-columns: 1fr; }
+  .v2-roles { grid-template-columns: 1fr; }
+  .v2-role { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 16px; }
+  .v2-role > span:not(.v2-role-icon):not(.v2-role-link) { flex-basis: 100%; }
+  .v2-trades { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .v2-trade { padding: 12px; font-size: 14px; }
+  .v2-trust-col, .v2-compare-col { padding: 20px; }
+  .v2-flow-step:not(:last-child)::after { display: block; right: auto; left: 50%; top: auto; bottom: -15px; transform: translateX(-50%) rotate(135deg); }
+}
+.v2-int-head .claim-badge { flex: none; white-space: nowrap; }

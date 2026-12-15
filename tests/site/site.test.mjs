@@ -144,3 +144,21 @@ test('chat answers 503 (not a crash) when no database is bound, as on previews',
   const r = await get('/api/chat', PROD, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sessionId: 'abcdefgh123', message: 'hi' }) })
   assert.equal(r.status, 503)
 })
+
+test('MKT-03/04 prototypes exist only on preview hosts, are noindex and stay truthful', async () => {
+  const PREVIEW = 'https://pr-1.groundwork-crm-marketing.pages.dev'
+  for (const p of ['/preview/home', '/preview/product/financial']) {
+    assert.equal((await get(p)).status, 404, `${p} must not be served on production`)
+    const r = await get(p, PREVIEW)
+    assert.equal(r.status, 200, `${p} on preview → ${r.status}`)
+    const html = await r.text()
+    assert.match(html, /<meta name="robots" content="noindex, nofollow"/)
+    assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, `${p}: one h1`)
+    const text = strip(html)
+    for (const b of banned) assert.ok(!new RegExp(b.pattern, 'i').test(text), `${p}: ${b.id}`)
+    assert.ok(!PATHS.includes(p), `${p} must not be in the sitemap`)
+  }
+  const home = strip(await (await get('/preview/home', PREVIEW)).text())
+  assert.ok(home.includes('Run your service business in one place.'))
+  assert.ok(home.includes('Manage customers, estimates, schedules, crews and job costs in one connected workspace. Keep the tools your business already relies on.'))
+})

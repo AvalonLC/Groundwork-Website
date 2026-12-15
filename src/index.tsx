@@ -41,6 +41,8 @@ import { SignupPage } from './pages/signup'
 import { LoginPage } from './pages/login'
 import { DownloadPage } from './pages/download'
 import { NotFoundPage } from './pages/not-found'
+import { HomeV2Page } from './pages/preview/home-v2'
+import { FinancialV2Page } from './pages/preview/financial-v2'
 import { BlogIndexPage } from './pages/blog/index'
 import { DiscoveryCallFrameworkPost } from './pages/blog/discovery-call-framework'
 import { DispatchBoardLeadershipToolPost } from './pages/blog/dispatch-board-leadership-tool'
@@ -391,6 +393,14 @@ ${urls.map((p) => `  <url><loc>${SITE_ORIGIN}${p}</loc></url>`).join('\n')}
 
   return c.text(body, 200, { 'Content-Type': 'application/xml' })
 })
+
+// MKT-03/04 prototypes for owner review (AvalonLC/Groundwork-Website#3). They
+// exist only on preview hosts, so merging this code never publishes them on
+// groundwork-crm.info. They replace the live pages only after owner approval.
+const previewOnly = (page: () => any) => (c: Context) =>
+  new URL(c.req.url).hostname === PRODUCTION_HOST ? c.notFound() : c.html(page())
+app.get('/preview/home', previewOnly(() => <HomeV2Page />))
+app.get('/preview/product/financial', previewOnly(() => <FinancialV2Page />))
 
 app.get('/', (c) => c.html(<HomePage />))
 app.get('/product', (c) => c.html(<ProductHubPage />))

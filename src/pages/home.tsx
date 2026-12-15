@@ -2,7 +2,8 @@ import { Layout } from '../components/Layout'
 import { Button } from '../components/Button'
 import { Icon } from '../components/Icon'
 import { CTABand, FAQItem, SectionHead, WorkflowCard } from '../components/Blocks'
-import { PM, PMCard, PMMain, PMSectionLabel, PMSidebar, PMSidebarSimple, PMStats, PMTask, PMTitleRow } from '../components/ProductMock'
+import { PMCard, PMMain, PMSidebarSimple, PMStats, PMTitleRow } from '../components/ProductMock'
+import { HeroWorkspaceMock } from '../components/HeroWorkspaceMock'
 
 export function HomePage() {
   return (
@@ -70,101 +71,7 @@ export function HomePage() {
 
           {/* Hero product mock — now a link straight into /explore, with a
               badge saying it is a sample workspace with fictional data. */}
-          <a href="/explore" class="hero-mock-link" aria-label="Open the interactive sample workspace">
-          <div class="hero-mock">
-            <span class="hero-mock-badge">
-              <Icon name="sparkle" size={13} />
-              Sample workspace · fictional data · click to explore
-            </span>
-            <div class="pm pm-lg">
-              <PMSidebar />
-              <PMMain>
-                <div class="pm-topbar">
-                  <div class="search">Search scripts, forms, stages, templates…</div>
-                  <span class="new-btn">+ New</span>
-                  <span style="opacity: 0.7;">Admin</span>
-                </div>
-                <PMTitleRow
-                  title="Today"
-                  sub="ALEX · TODAY · SAMPLE DATA"
-                  actions={
-                    <div style="display:flex; gap: 6px;">
-                      <span style="background: var(--gw-forest-800); color: white; padding: 5px 12px; border-radius: 5px; font-size: 11px; font-weight: 500;">
-                        + New Task
-                      </span>
-                      <span style="background: var(--gw-cream-100); border: 1px solid var(--gw-line); padding: 5px 12px; border-radius: 5px; font-size: 11px; color: var(--gw-ink-700);">
-                        + New Lead
-                      </span>
-                      <span style="background: var(--gw-cream-100); border: 1px solid var(--gw-line); padding: 5px 12px; border-radius: 5px; font-size: 11px; color: var(--gw-ink-700);">
-                        Pipeline
-                      </span>
-                    </div>
-                  }
-                />
-                <PMStats
-                  stats={[
-                    { label: 'Open', value: '6' },
-                    { label: 'Proposals', value: '4' },
-                    { label: 'Overdue', value: '2', variant: 'overdue' },
-                    { label: 'Sold', value: '3', variant: 'sold' },
-                  ]}
-                />
-                <PMCard heading="My Tasks" chip="2 overdue · Add Task">
-                  <PMSectionLabel label="Overdue (2)" />
-                  <PMTask
-                    title="Follow up with Maya Ellison"
-                    overdue
-                    tags={[
-                      { label: 'Follow-Up', variant: 'follow' },
-                      { label: '1 day overdue', variant: 'overdue' },
-                      { label: 'Maya Ellison', variant: 'name' },
-                    ]}
-                  />
-                  <PMTask
-                    title="Follow up with Jordan Pike"
-                    overdue
-                    tags={[
-                      { label: 'Follow-Up', variant: 'follow' },
-                      { label: '1 day overdue', variant: 'overdue' },
-                      { label: 'Jordan Pike', variant: 'name' },
-                    ]}
-                  />
-                  <PMSectionLabel label="Upcoming" upcoming />
-                  <PMTask
-                    title="Follow up with Rosa Delgado"
-                    done
-                    tags={[
-                      { label: 'Follow-Up', variant: 'follow' },
-                      { label: 'Rosa Delgado', variant: 'name' },
-                    ]}
-                  />
-                  <PMTask
-                    title="Follow up with Sam Whitaker"
-                    done
-                    tags={[
-                      { label: 'Follow-Up', variant: 'follow' },
-                      { label: 'Sam Whitaker', variant: 'name' },
-                    ]}
-                  />
-                  <PMTask
-                    title="Post Site Visit Email"
-                    tags={[
-                      { label: 'Email', variant: 'email' },
-                      { label: 'Maya Ellison', variant: 'name' },
-                    ]}
-                  />
-                  <PMTask
-                    title="Follow up with Owen Brightwater"
-                    tags={[
-                      { label: 'Follow-Up', variant: 'follow' },
-                      { label: 'Owen Brightwater', variant: 'name' },
-                    ]}
-                  />
-                </PMCard>
-              </PMMain>
-            </div>
-          </div>
-          </a>
+          <HeroWorkspaceMock />
         </div>
       </header>
 
@@ -470,7 +377,7 @@ export function HomePage() {
                         <div style="font-weight: 600; color: var(--gw-ink-900); font-size: 12.5px;">Jordan Pike</div>
                         <span class="tag tag-red">OVERDUE</span>
                       </div>
-                      <div style="font-size: 11px; color: var(--gw-ink-500); margin-top: 4px;">Landscape / lighting · Brookfield · Next: Jul 6</div>
+                      <div style="font-size: 11px; color: var(--gw-ink-500); margin-top: 4px;">Landscape / lighting · Brookfield · Next: Monday</div>
                     </div>
                   </PMCard>
                   <PMCard heading="Recently Updated" chip="6 items">
