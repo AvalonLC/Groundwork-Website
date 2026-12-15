@@ -84,13 +84,11 @@ export function AiAssistedNotAutomatedPost() {
           do that" conversations that make teams turn automation features off within a month of turning them on.
         </p>
 
-        <h2>How it's actually priced, and why that matters too</h2>
+        <h2>What's available today</h2>
         <p>
-          The rule-based suggestions and coach view work without an AI model. AI drafting, which is in
-          development, uses a company-wide monthly allowance (or your own AI provider key) rather than a
-          per-user charge, so adding a new office hire doesn't make it more expensive. That's a deliberate
-          choice too: we didn't want "AI" to become another per-seat line item that discourages a team from
-          actually using the thing that's supposed to help them.
+          The rule-based suggestions and coach view work today, without an AI model. AI drafting and chat are
+          in development: they are switched off for customer workspaces and are not sold, priced or included
+          in any plan. We'll say so on the <a href="/products/ai">Groundwork AI page</a> when that changes.
         </p>
 
         <h2>Where this goes next</h2>

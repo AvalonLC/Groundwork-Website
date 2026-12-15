@@ -23,6 +23,8 @@ import { SalesRepsPage } from './pages/roles/sales-reps'
 import { ForemenPage } from './pages/roles/foremen'
 import { LaborersPage } from './pages/roles/laborers'
 import { PricingPage } from './pages/pricing'
+import { PRICING_BUNDLE_JS } from './generated/pricing-bundle'
+import { PRICING_PUBLISHED } from './lib/pricing'
 import { CustomersPage } from './pages/customers'
 import { ResourcesPage } from './pages/resources'
 import { InteractiveDemoPage } from './pages/interactive-demo'
@@ -33,6 +35,7 @@ import { AcademyFinancialLiteracyPage } from './pages/academy/financial-literacy
 import { AcademyCrmGuidePage } from './pages/academy/crm-guide'
 import { FAQPage } from './pages/faq'
 import { SecurityPage } from './pages/security'
+import { PrivacyPage, TermsPage } from './pages/legal'
 import { AboutPage } from './pages/about'
 import { ContactPage } from './pages/contact'
 import { DemoPage } from './pages/demo'
@@ -206,7 +209,7 @@ app.post('/api/demo-request', async (c) => {
 
   if (!result.ok) {
     console.error('SendGrid demo-request error', result.status, result.error)
-    return c.json({ ok: false, error: 'Failed to send. Please try again or email tyler@groundwork-crm.com directly.' }, 502)
+    return c.json({ ok: false, error: 'Failed to send. Please try again or email contact@groundwork-crm.com directly.' }, 502)
   }
 
   return c.json({ ok: true })
@@ -256,7 +259,7 @@ app.post('/api/contact', async (c) => {
 
   if (!result.ok) {
     console.error('SendGrid contact error', result.status, result.error)
-    return c.json({ ok: false, error: 'Failed to send. Please try again or email tyler@groundwork-crm.com directly.' }, 502)
+    return c.json({ ok: false, error: 'Failed to send. Please try again or email contact@groundwork-crm.com directly.' }, 502)
   }
 
   return c.json({ ok: true })
@@ -307,7 +310,7 @@ app.post('/api/signup-request', async (c) => {
 
   if (!result.ok) {
     console.error('SendGrid signup-request error', result.status, result.error)
-    return c.json({ ok: false, error: 'Failed to send. Please try again or email tyler@groundwork-crm.com directly.' }, 502)
+    return c.json({ ok: false, error: 'Failed to send. Please try again or email contact@groundwork-crm.com directly.' }, 502)
   }
 
   return c.json({ ok: true })
@@ -354,7 +357,6 @@ app.get('/sitemap.xml', (c) => {
     '/product/mobile',
     '/product/platform',
     '/products',
-    '/products/winter',
     '/products/connect',
     '/products/ai',
     '/features',
@@ -385,6 +387,8 @@ app.get('/sitemap.xml', (c) => {
     '/academy/crm-guide',
     '/faq',
     '/security',
+    '/privacy',
+    '/terms',
     '/about',
     '/contact',
     '/demo',
@@ -402,12 +406,16 @@ ${urls.map((p) => `  <url><loc>${SITE_ORIGIN}${p}</loc></url>`).join('\n')}
 
 // Product family (MKT-02/04).
 app.get('/products', (c) => c.html(<ProductsPage />))
-app.get('/products/winter', (c) => c.html(<WinterPage />))
+// Snow & ice operations: private preview only. The name "Groundwork Winter" has
+// not completed trademark review (owner, 2026-12-15), so production answers
+// 404, previews are noindex, and nothing public links here.
+app.get('/products/winter', (c) =>
+  new URL(c.req.url).hostname === PRODUCTION_HOST ? c.notFound() : c.html(<WinterPage />)
+)
 app.get('/products/connect', (c) => c.html(<ConnectPage />))
 app.get('/products/ai', (c) => c.html(<AIPage />))
 // The old admin link pointed at /platform; the family overview is its home now.
 app.get('/platform', (c) => c.redirect('/products', 301))
-app.get('/winter', (c) => c.redirect('/products/winter', 301))
 
 app.get('/', (c) => c.html(<HomePage />))
 app.get('/product', (c) => c.html(<ProductHubPage />))
@@ -432,7 +440,17 @@ app.get('/roles/office-managers', (c) => c.html(<OfficeManagersPage />))
 app.get('/roles/sales-reps', (c) => c.html(<SalesRepsPage />))
 app.get('/roles/foremen', (c) => c.html(<ForemenPage />))
 app.get('/roles/laborers', (c) => c.html(<LaborersPage />))
-app.get('/pricing', (c) => c.html(<PricingPage />))
+// Draft pricing math for the test-mode calculator. Never served on production
+// while pricing is unpublished (owner direction 2026-12-15).
+app.get('/draft/pricing.js', (c) => {
+  if (new URL(c.req.url).hostname === PRODUCTION_HOST || PRICING_PUBLISHED) return c.notFound()
+  return c.body(PRICING_BUNDLE_JS, 200, {
+    'content-type': 'application/javascript; charset=utf-8',
+    'cache-control': 'no-store',
+    'x-robots-tag': 'noindex, nofollow',
+  })
+})
+app.get('/pricing', (c) => c.html(<PricingPage testMode={new URL(c.req.url).hostname !== PRODUCTION_HOST} />))
 app.get('/customers', (c) => c.html(<CustomersPage />))
 app.get('/resources', (c) => c.html(<ResourcesPage />))
 app.get('/blog', (c) => c.html(<BlogIndexPage />))
@@ -451,6 +469,8 @@ app.get('/academy/financial-literacy', (c) => c.html(<AcademyFinancialLiteracyPa
 app.get('/academy/crm-guide', (c) => c.html(<AcademyCrmGuidePage />))
 app.get('/faq', (c) => c.html(<FAQPage />))
 app.get('/security', (c) => c.html(<SecurityPage />))
+app.get('/privacy', (c) => c.html(<PrivacyPage />))
+app.get('/terms', (c) => c.html(<TermsPage />))
 app.get('/about', (c) => c.html(<AboutPage />))
 app.get('/contact', (c) => c.html(<ContactPage />))
 app.get('/demo', (c) => c.html(<DemoPage />))

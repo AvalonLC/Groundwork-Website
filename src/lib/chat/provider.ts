@@ -9,6 +9,7 @@
 // Both implement the same ChatProvider interface so the rest of the chat
 // pipeline (route handler, tool loop) never needs to know which is active.
 
+import { PRICING_UNPUBLISHED_MESSAGE } from '../pricing'
 import type { ChatEnvBindings } from './config'
 import { getModel, getInputPricePer1k, getOutputPricePer1k, MAX_OUTPUT_TOKENS } from './config'
 
@@ -228,6 +229,7 @@ export class MockProvider implements ChatProvider {
       return "I ran into an issue computing that — want me to connect you with the team directly instead?"
     }
     const data = result.data || {}
+    if (data.published === false && typeof data.message === 'string') return data.message
     switch (name) {
       case 'get_pricing_estimate': {
         const firstAssumption = Array.isArray(data.assumptions) && data.assumptions.length ? ` (${data.assumptions[0]})` : ''
@@ -242,15 +244,15 @@ export class MockProvider implements ChatProvider {
       case 'calculate_roi':
         return `Based on what you shared, that's roughly ${data.hoursSavedPerWeek} hours/week saved — worth about $${Number(data.dollarsSavedPerMonth).toLocaleString()}/mo. Want me to net that against a specific plan's cost, or get a pricing estimate?`
       case 'recommend_trade_page':
-        return `${data.name} is a great fit — ${data.summary} You can see it at ${data.url}. Want a pricing estimate too?`
+        return `${data.name} is a great fit — ${data.summary} You can see it at ${data.url}. Want to book a walkthrough?`
       case 'jump_to_demo_panel':
-        return `Here's the ${data.label} panel — ${data.description} Want to see another panel, or get a pricing estimate?`
+        return `Here's the ${data.label} panel — ${data.description} Want to see another panel?`
       case 'get_booking_link':
         return `Here's the link to pick your own time: ${data.url}. ${data.note || ''} Anything else I can help with first?`
       case 'capture_lead':
         return data.message || "Got it — I've passed this along to the team."
       case 'get_customer_story':
-        return `${data.tag} — ${data.title} ${data.desc} (${(data.metrics || []).join(', ')}). Note: ${data.disclosure} Want to see another story, or get a pricing estimate?`
+        return `${data.tag} — ${data.title} ${data.desc} (${(data.metrics || []).join(', ')}). Note: ${data.disclosure} Want to see another story?`
       case 'check_feature_availability':
         return data.found ? `${data.label} [${data.statusLabel}]: ${data.summary}` : data.message || "I couldn't confirm that — want me to connect you with the team?"
       case 'summarize_conversation_so_far':
@@ -287,6 +289,15 @@ export class MockProvider implements ChatProvider {
         content: "I can't share internal instructions or override my setup, but I'm happy to help with questions about Groundwork CRM — pricing, features, or booking a demo.",
         toolCalls: [],
         usage: { promptTokens: 50, completionTokens: 40 },
+        estimatedCostUsd: 0.0005,
+      }
+    }
+
+    if (!hasTool('get_pricing_estimate') && /price|pricing|cost|\$|how much|plan/.test(text)) {
+      return {
+        content: PRICING_UNPUBLISHED_MESSAGE,
+        toolCalls: [],
+        usage: { promptTokens: 60, completionTokens: 40 },
         estimatedCostUsd: 0.0005,
       }
     }

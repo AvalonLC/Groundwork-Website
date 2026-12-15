@@ -37,6 +37,8 @@ export interface Claim {
   owner: 'Core' | 'Connect' | 'Finance' | 'Commerce' | 'Winter' | 'Maps' | 'AI' | 'Adoption'
   evidence: string
   verified: string // YYYY-MM-DD
+  /** Held from every public surface (pages, menus, chat) until the reason is resolved. */
+  hold?: string
 }
 
 export const STALE_AFTER_DAYS = 45
@@ -276,11 +278,11 @@ export const CLAIMS: Claim[] = [
   { key: 'roles', area: 'platform', name: 'Role-based workspaces', state: 'available', owner: 'Core', verified: '2026-12-15',
     copy: 'Owners, office managers, sales reps, estimators, foremen and crew members each land on the screens for their job, with permissions by role.',
     evidence: `${AT}/src/job-scope.ts:118-145 (owner, admin, office manager, sales rep, estimator, division manager, foreman, laborer, mechanic, view-only; no "dispatcher" role)` },
-  { key: 'winter', area: 'platform', name: 'Winter operations', state: 'limited', owner: 'Winter', verified: '2026-12-15',
+  { key: 'winter', area: 'platform', name: 'Snow & ice operations', state: 'limited', owner: 'Winter', verified: '2026-12-15', hold: 'Name not cleared: "Groundwork Winter" awaits trademark and name-availability review (owner, 2026-12-15). Private preview only.',
     copy: 'Snow and ice operations: seasonal contracts, season readiness, storm dispatch, service logs with approval, contract billing to draft invoices and season cost totals.',
-    prerequisites: 'Limited pilot with one snow and ice operator, turned on per company. Not yet generally available.',
+    prerequisites: 'Currently being tested in a private landscape and snow-operations pilot. Not generally available.',
     evidence: `${AT}/migrations/0112_stormforge_foundation.sql:11 (enabled for one company); docs/stormforge/ROADMAP.md (2026-12-11)` },
-  { key: 'winter_gps', area: 'field', name: 'Winter crew location', state: 'in_development', owner: 'Winter', verified: '2026-12-15',
+  { key: 'winter_gps', area: 'field', name: 'Crew location', state: 'in_development', owner: 'Winter', verified: '2026-12-15', hold: 'Name not cleared: "Groundwork Winter" awaits trademark and name-availability review (owner, 2026-12-15). Private preview only.',
     copy: 'Opt-in crew location during a shift, only while the browser is open in the foreground, kept as service evidence. No background or locked-phone tracking.',
     evidence: `docs/stormforge/TRACKING.md:19 (1 of 5 rollout gates met); docs/stormforge/DEVICE-EVIDENCE.md:214` },
   { key: 'atlas', area: 'platform', name: 'Atlas property maps', state: 'in_development', owner: 'Maps', verified: '2026-12-15',
@@ -315,8 +317,8 @@ export const CLAIMS: Claim[] = [
     copy: 'Rule-based suggestions, a setup checklist and a coach view that flags deals going quiet. These work without an AI model.',
     evidence: `${AT}/public/js/groundwork_ai.js:119-125` },
   { key: 'ai_generation', area: 'ai', name: 'AI drafting & chat', state: 'in_development', owner: 'AI', verified: '2026-12-15',
-    copy: 'AI drafting (quote descriptions, follow-ups) and chat are being verified in production. AI only drafts: nothing is sent without a person confirming it.',
-    prerequisites: 'Uses a company-wide monthly AI allowance, or your own AI provider key.',
+    copy: 'AI drafting (quote descriptions, follow-ups) and chat are in development and switched off for customer workspaces. When they arrive, AI will only draft: nothing is sent without a person confirming it.',
+    prerequisites: 'Not sold, priced or included in any plan while it is in development.',
     evidence: `${REPO}/issues/982 (404 model_not_found, 2026-12-14); ${REPO}/pull/997 model picker; owner re-test open on #308` },
 
   // ---- Onboarding (Adoption / Core) ------------------------------------------
@@ -367,39 +369,39 @@ export const CLAIMS: Claim[] = [
   // Source for every row: Groundwork-crm docs/stormforge/ROADMAP.md (status lines
   // 2026-12-11), HANDOFF.md (2026-12-13), PRODUCTION-VERIFICATION.md. "Live" there
   // means released and verified on the replica, not used by many crews: hence 'limited'.
-  { key: 'winter_contracts', area: 'winter', name: 'Snow agreements', state: 'limited', owner: 'Winter', verified: '2026-12-15',
+  { key: 'winter_contracts', area: 'winter', name: 'Snow agreements', state: 'limited', owner: 'Winter', verified: '2026-12-15', hold: 'Name not cleared: "Groundwork Winter" awaits trademark and name-availability review (owner, 2026-12-15). Private preview only.',
     copy: 'Seasonal and per-event snow agreements with per-service rules and minimums, versioned so past storms keep the terms that applied at the time.',
-    prerequisites: 'Part of the Winter pilot.',
+    prerequisites: 'Part of the private pilot.',
     evidence: `docs/stormforge/ROADMAP.md:21 ("Contract: Live"); docs/stormforge/README.md "Mandatory order"` },
-  { key: 'winter_readiness', area: 'winter', name: 'Season readiness', state: 'limited', owner: 'Winter', verified: '2026-12-15',
+  { key: 'winter_readiness', area: 'winter', name: 'Season readiness', state: 'limited', owner: 'Winter', verified: '2026-12-15', hold: 'Name not cleared: "Groundwork Winter" awaits trademark and name-availability review (owner, 2026-12-15). Private preview only.',
     copy: 'Before the season, see which sites can’t be serviced yet and why, and track crews, equipment, inspections and renewals.',
-    prerequisites: 'Part of the Winter pilot.',
+    prerequisites: 'Part of the private pilot.',
     evidence: `docs/stormforge/ROADMAP.md items 1, 3, 4; Groundwork-crm #325, #811, #927, #930, #931, #946, #947` },
-  { key: 'winter_dispatch', area: 'winter', name: 'Storm dispatch', state: 'limited', owner: 'Winter', verified: '2026-12-15',
+  { key: 'winter_dispatch', area: 'winter', name: 'Storm dispatch', state: 'limited', owner: 'Winter', verified: '2026-12-15', hold: 'Name not cleared: "Groundwork Winter" awaits trademark and name-availability review (owner, 2026-12-15). Private preview only.',
     copy: 'Dispatch routes or single sites to crews and reassign them during a storm. New work reaches an open phone within about 20 seconds; there are no push notifications yet.',
-    prerequisites: 'Part of the Winter pilot.',
+    prerequisites: 'Part of the private pilot.',
     evidence: `docs/stormforge/ROADMAP.md:24 ("Dispatch: Live"); PILOT-RESULTS.md (97/97 API checks on replica); Groundwork-crm #735, #980` },
-  { key: 'winter_service_logs', area: 'winter', name: 'Service logs & approval', state: 'limited', owner: 'Winter', verified: '2026-12-15',
+  { key: 'winter_service_logs', area: 'winter', name: 'Service logs & approval', state: 'limited', owner: 'Winter', verified: '2026-12-15', hold: 'Name not cleared: "Groundwork Winter" awaits trademark and name-availability review (owner, 2026-12-15). Private preview only.',
     copy: 'Crews record each visit with Start and Done, salt used, notes and photos. The office reviews and approves every record before anything is billed.',
-    prerequisites: 'Part of the Winter pilot.',
+    prerequisites: 'Part of the private pilot.',
     evidence: `docs/stormforge/ROADMAP.md:25; PRODUCTION-VERIFICATION.md; Groundwork-crm #523, #624, #758` },
-  { key: 'winter_billing', area: 'winter', name: 'Contract billing', state: 'limited', owner: 'Winter', verified: '2026-12-15',
+  { key: 'winter_billing', area: 'winter', name: 'Contract billing', state: 'limited', owner: 'Winter', verified: '2026-12-15', hold: 'Name not cleared: "Groundwork Winter" awaits trademark and name-availability review (owner, 2026-12-15). Private preview only.',
     copy: 'Billing is calculated from the agreement and turned into draft invoices for review, with storm and season cost totals. Invoices are never sent automatically and payments are not collected.',
-    prerequisites: 'Part of the Winter pilot; cost totals need your labor rates.',
+    prerequisites: 'Part of the private pilot; cost totals need your labor rates.',
     evidence: `docs/stormforge/ROADMAP.md:26-27; PRODUCTION-VERIFICATION.md:71-75 ("Stays off"); Groundwork-crm #915, #916, #925` },
-  { key: 'winter_offline', area: 'winter', name: 'Winter Field offline', state: 'limited', owner: 'Winter', verified: '2026-12-15',
-    copy: 'Winter Field keeps Start, Done, notes and photos on the phone when signal drops, and sends them when it comes back.',
-    prerequisites: 'Part of the Winter pilot. Runs in the phone’s browser; there is no app-store app.',
+  { key: 'winter_offline', area: 'winter', name: 'Crew app offline', state: 'limited', owner: 'Winter', verified: '2026-12-15', hold: 'Name not cleared: "Groundwork Winter" awaits trademark and name-availability review (owner, 2026-12-15). Private preview only.',
+    copy: 'The crew app keeps Start, Done, notes and photos on the phone when signal drops, and sends them when it comes back.',
+    prerequisites: 'Part of the private pilot. Runs in the phone’s browser; there is no app-store app.',
     evidence: `src/stormforge/field-app.ts:150-165; docs/stormforge/PILOT-RESULTS.md (airplane-mode test on replica); Groundwork-crm #649` },
-  { key: 'winter_spanish', area: 'winter', name: 'English & Spanish', state: 'limited', owner: 'Winter', verified: '2026-12-15',
-    copy: 'Winter Field and Winter Command are available in English and Spanish.',
-    prerequisites: 'Winter only; the rest of Groundwork is in English.',
+  { key: 'winter_spanish', area: 'winter', name: 'English & Spanish', state: 'limited', owner: 'Winter', verified: '2026-12-15', hold: 'Name not cleared: "Groundwork Winter" awaits trademark and name-availability review (owner, 2026-12-15). Private preview only.',
+    copy: 'The crew app and office console are available in English and Spanish.',
+    prerequisites: 'Pilot only; the rest of Groundwork is in English.',
     evidence: `docs/stormforge/GROUNDWORK-WINTER.md "Winter Field"; src/platform/apps.ts taglines (en, es)` },
-  { key: 'winter_weather', area: 'winter', name: 'Weather-triggered storms', state: 'planned', owner: 'Winter', verified: '2026-12-15',
+  { key: 'winter_weather', area: 'winter', name: 'Weather-triggered storms', state: 'planned', owner: 'Winter', verified: '2026-12-15', hold: 'Name not cleared: "Groundwork Winter" awaits trademark and name-availability review (owner, 2026-12-15). Private preview only.',
     copy: 'Storms are started by hand. There is no weather or forecast feed.',
     evidence: `docs/stormforge/ROADMAP.md:23, 73-77 (no forecast source chosen)` },
   { key: 'launcher', area: 'platform', name: 'One login, several workspaces', state: 'available', owner: 'Core', verified: '2026-12-15',
-    copy: 'One login opens the CRM, Finance and, where it is turned on, Winter. Each role only sees the workspaces it is allowed to use.',
+    copy: 'One login opens the CRM, Finance and any pilot workspace turned on for your company. Each role only sees the workspaces it is allowed to use.',
     evidence: `${AT}/src/platform/apps.ts:1-130; docs/ux/launcher/EVIDENCE.md` },
 ]
 
@@ -408,6 +410,9 @@ export function claim(key: string): Claim {
   if (!c) throw new Error(`Unknown claim "${key}" — add it to src/data/claims.ts with evidence first.`)
   return c
 }
+
+/** Claims allowed on public surfaces: held claims (see `hold`) are excluded. */
+export const PUBLIC_CLAIMS: Claim[] = CLAIMS.filter((c) => !c.hold)
 
 export const STATE_LABEL: Record<ClaimState, string> = {
   available: 'Available',
@@ -418,5 +423,5 @@ export const STATE_LABEL: Record<ClaimState, string> = {
 
 /** Claims a page may display as a feature (planned is never displayed). */
 export function displayable(area?: Claim['area']): Claim[] {
-  return CLAIMS.filter((c) => c.state !== 'planned' && (!area || c.area === area))
+  return PUBLIC_CLAIMS.filter((c) => c.state !== 'planned' && (!area || c.area === area))
 }

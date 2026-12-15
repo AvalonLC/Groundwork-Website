@@ -11,8 +11,8 @@
 // truthfulness doesn't rest only on careful prompt wording.
 
 import { TRADES } from './trades'
-import { CALC_PLANS, AI_PACKAGES } from '../lib/pricing'
-import { CLAIMS, STATE_LABEL } from './claims'
+import { CALC_PLANS, AI_PACKAGES, PRICING_PUBLISHED, PRICING_UNPUBLISHED_MESSAGE } from '../lib/pricing'
+import { PUBLIC_CLAIMS as CLAIMS, STATE_LABEL } from './claims'
 import { FAQS as SITE_FAQS } from './faq'
 
 export type FeatureStatus = 'live' | 'demo_only' | 'roadmap'
@@ -108,10 +108,9 @@ export const PRODUCT_AI_FEATURE: KnowledgePillar = {
   key: 'product_ai',
   name: 'Groundwork AI (in-product)',
   status: 'live',
-  summary: 'Rule-based suggestions, setup checklist and a coach view that flags deals going quiet are available. AI text drafting and in-product chat are still being verified in production — say so; never claim they are proven live.',
+  summary: 'Rule-based suggestions, setup checklist and a coach view that flags deals going quiet are available. AI text drafting and in-product chat are in development, switched off for customer workspaces, and not sold, priced or included in any plan — say so; never claim they are available.',
   bullets: [
-    'Company-wide AI allowance included on every plan, billed once per company (not per user)',
-    'Optional add-on packages (Essentials/Plus/Max) for higher monthly action volume, or bring your own AI provider key',
+    'AI drafting and chat are in development and are not sold, priced or included in any plan today',
     'AI only drafts: nothing is sent without a person confirming it'
   ],
 }
@@ -178,7 +177,6 @@ export const ROUTE_ALLOWLIST: string[] = [
   '/product/mobile',
   '/product/platform',
   '/products',
-  '/products/winter',
   '/products/connect',
   '/products/ai',
   '/trades',
@@ -297,6 +295,12 @@ export const TRADE_SUMMARIES = TRADES.map((t) => ({
 }))
 
 export function buildPricingKnowledgeText(): string {
+  if (!PRICING_PUBLISHED) {
+    return [
+      'PRICING IS NOT PUBLISHED. Never state, estimate, compare or hint at any dollar amount, plan price, per-user rate, AI package price or savings figure.',
+      `If asked about price, say: ${PRICING_UNPUBLISHED_MESSAGE}`,
+    ].join('\n')
+  }
   const planLines = CALC_PLANS.map(
     (p) => `- ${p.name}${p.badge ? ` (${p.badge})` : ''}: $${p.basePrice}/mo base, includes ${p.includedUsers} user${p.includedUsers === 1 ? '' : 's'}, then $${p.perUserPrice}/mo per additional user`
   )

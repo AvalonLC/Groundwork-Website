@@ -24,7 +24,6 @@ export function SiteFooter() {
               <li><a href="/products">All products</a></li>
               <li><a href="/product">Groundwork CRM</a></li>
               <li><a href="/product/financial">Groundwork Finance</a></li>
-              <li><a href="/products/winter">Groundwork Winter</a></li>
               <li><a href="/products/connect">Groundwork Connect</a></li>
               <li><a href="/products/ai">Groundwork AI</a></li>
               <li><a href="/features">All features</a></li>
@@ -101,6 +100,8 @@ export function SiteFooter() {
           <div style="display: flex; gap: 20px;">
             <a href="/contact">Contact</a>
             <a href="/security">Security</a>
+            <a href="/privacy">Privacy</a>
+            <a href="/terms">Terms</a>
           </div>
         </div>
       </div>

@@ -5,7 +5,7 @@ import { CTABand, SectionHead } from '../components/Blocks'
 import { HeroWorkspaceMock } from '../components/HeroWorkspaceMock'
 import { claim, displayable, STATE_LABEL, type Claim } from '../data/claims'
 import { TRADES } from '../data/trades'
-import { PRODUCTS, productStatus } from '../data/products'
+import { PUBLIC_PRODUCTS as PRODUCTS, productStatus } from '../data/products'
 
 // Homepage (MKT-03, AvalonLC/Groundwork-Website#3), approved from the preview
 // samples. Every product statement comes from src/data/claims.ts, and the

@@ -9,6 +9,8 @@ interface LayoutProps {
   path: string
   /** Prototype/preview pages: keep out of search and point canonical at the live page. */
   noindex?: boolean
+  /** Preview hosts only: load the draft pricing math for the test-mode calculator. */
+  pricingDraft?: boolean
   // Optional extra JSON-LD object(s) a specific page wants to emit in
   // addition to the site-wide Organization + SoftwareApplication graph
   // below (e.g. FAQPage on /faq). Rendered as additional <script
@@ -61,7 +63,7 @@ const SOFTWARE_APPLICATION_LD = {
   description: 'A CRM and operations platform for landscape, home service and field service companies: pipeline, estimates, scheduling, work orders, time tracking and job costing in one system.',
 }
 
-export function Layout({ title, description, path, structuredData, noindex, children }: PropsWithChildren<LayoutProps>) {
+export function Layout({ title, description, path, structuredData, noindex, pricingDraft, children }: PropsWithChildren<LayoutProps>) {
   const canonicalUrl = `${SITE_ORIGIN}${path}`
   const graph = [ORGANIZATION_LD, SOFTWARE_APPLICATION_LD, ...(structuredData ?? [])]
   const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
@@ -118,11 +120,10 @@ export function Layout({ title, description, path, structuredData, noindex, chil
         {children}
         <SiteFooter />
         <ChatWidget path={path} />
-        {/* Pricing math — compiled from src/lib/pricing.ts (see that file's
-            header comment). Loaded before site.js so bindPricingCalculator()
-            and Groundwork AI's chat widget can both read window.GroundworkPricing
-            without recomputing the formula themselves. */}
-        <script src="/static/pricing.js"></script>
+        {/* Draft pricing math, compiled from src/lib/pricing.ts. Only the
+            test-mode calculator on preview hosts loads it; /draft/pricing.js
+            is a 404 on production while pricing is unpublished. */}
+        {pricingDraft && <script src="/draft/pricing.js"></script>}
         <script src="/static/site.js"></script>
         <script src="/static/chat-widget.js"></script>
       </body>

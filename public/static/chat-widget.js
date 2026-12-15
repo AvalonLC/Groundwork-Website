@@ -58,34 +58,32 @@
   // "no vector search / hand-maintained knowledge" posture as the rest of
   // Groundwork AI) — client-side only, no extra network call, no effect on
   // the tool loop or budget.
+  // Pricing is unpublished (owner direction 2026-12-15): no chip or welcome
+  // offers a price estimate, plan comparison or savings figure.
   var PAGE_CONTEXT = [
-    { prefix: '/pricing', welcome: "Hi — I'm Groundwork AI. Looking at pricing? I can estimate a real total for your team, or compare two plans side by side.", chips: ['Compare Growth vs Pro', 'Estimate pricing for my team', 'Is there a free trial?'] },
-    { prefix: '/trades/', welcome: "Hi — I'm Groundwork AI. I can tell you how Groundwork fits this trade, or get you a pricing estimate.", chips: ['How does this fit my trade?', 'What does it cost?', 'Talk to the team'] },
+    { prefix: '/pricing', welcome: "Hi — I'm Groundwork AI. Pricing isn't published yet: it's set with you on a walkthrough call. I can tell you what the call covers or help you book one.", chips: ['What happens on the call?', 'Is there a free trial?', 'Talk to the team'] },
+    { prefix: '/trades/', welcome: "Hi — I'm Groundwork AI. I can tell you how Groundwork fits this trade.", chips: ['How does this fit my trade?', 'What can I see in the demo?', 'Talk to the team'] },
     { prefix: '/trades', welcome: "Hi — I'm Groundwork AI. Tell me your trade and I'll point you to the right page.", chips: ['I run a landscaping company', 'I run an HVAC company', 'See all trades'] },
     { prefix: '/explore', welcome: "Hi — I'm Groundwork AI. This is our interactive sample workspace — ask me what any panel is showing, or where to look first.", chips: ['What am I looking at?', 'Show me the dispatch board', 'Is this real customer data?'] },
-    { prefix: '/demo', welcome: "Hi — I'm Groundwork AI. Ready to pick a time? I can hand you the real booking calendar, or answer questions first.", chips: ['What happens on the call?', 'I have questions first', 'Estimate pricing for my team'] },
-    { prefix: '/roles', welcome: "Hi — I'm Groundwork AI. I can explain how Groundwork works for a specific role — owner, office manager, sales rep, foreman, or laborer.", chips: ['What does the owner see?', 'What does field crew see?', 'Estimate pricing for my team'] },
-    { prefix: '/product', welcome: "Hi — I'm Groundwork AI. Ask me about any part of the platform, or I can get you a pricing estimate.", chips: ['What does this feature do?', 'Estimate pricing for my team', 'How long does setup take?'] },
-    { prefix: '/features', welcome: "Hi — I'm Groundwork AI. Ask about any feature, or see how much time it could save your team.", chips: ['Estimate my time savings', 'Estimate pricing for my team', 'How does this compare to what I use now?'] },
+    { prefix: '/demo', welcome: "Hi — I'm Groundwork AI. Ready to pick a time? I can hand you the real booking calendar, or answer questions first.", chips: ['What happens on the call?', 'I have questions first', 'Talk to the team'] },
+    { prefix: '/roles', welcome: "Hi — I'm Groundwork AI. I can explain how Groundwork works for a specific role — owner, office manager, sales rep, foreman, or laborer.", chips: ['What does the owner see?', 'What does field crew see?', 'Talk to the team'] },
+    { prefix: '/product', welcome: "Hi — I'm Groundwork AI. Ask me about any part of the platform, including what's available today and what's still in development.", chips: ['What does this feature do?', 'Is this available today?', 'How long does setup take?'] },
+    { prefix: '/features', welcome: "Hi — I'm Groundwork AI. Ask about any feature and whether it's available today.", chips: ['Is this available today?', 'Does it work with QuickBooks?', 'How does this compare to what I use now?'] },
   ]
-  var DEFAULT_CHIPS = ['Estimate pricing for my team', 'What trades do you support?', 'Talk to the team']
+  var DEFAULT_CHIPS = ['What can Groundwork do today?', 'What trades do you support?', 'Talk to the team']
 
   // Follow-up quick-reply suggestions shown AFTER an assistant reply that
   // used a given tool — keyed by tool name so the chips stay relevant to
-  // what just happened (e.g. after a pricing estimate, offer to compare
-  // plans or talk to the team) instead of only ever appearing once on a
-  // fresh conversation. Hand-curated, same posture as PAGE_CONTEXT above.
+  // what just happened instead of only ever appearing once on a fresh
+  // conversation. Hand-curated, same posture as PAGE_CONTEXT above.
   var FOLLOWUP_CHIPS = {
-    get_pricing_estimate: ['Compare to another plan', 'Estimate my time savings', 'Talk to the team'],
-    compare_plans: ['Estimate pricing for my team', 'Talk to the team'],
-    calculate_roi: ['Estimate pricing for my team', 'Compare plans'],
-    recommend_trade_page: ['Estimate pricing for my team', 'Talk to the team'],
-    jump_to_demo_panel: ['Show me another panel', 'Estimate pricing for my team'],
-    get_booking_link: ['Estimate pricing for my team', 'I have more questions first'],
+    recommend_trade_page: ['What can I see in the demo?', 'Talk to the team'],
+    jump_to_demo_panel: ['Show me another panel', 'Talk to the team'],
+    get_booking_link: ['I have more questions first', 'What happens on the call?'],
     capture_lead: ['What happens next?', 'Talk to the team'],
-    get_customer_story: ['Estimate pricing for my team', 'Talk to the team'],
-    check_feature_availability: ['Estimate pricing for my team', 'Show me a customer story'],
-    summarize_conversation_so_far: ['Estimate pricing for my team', 'Talk to the team'],
+    get_customer_story: ['Show me the sample workspace', 'Talk to the team'],
+    check_feature_availability: ['Is anything else in development?', 'Talk to the team'],
+    summarize_conversation_so_far: ['Book a walkthrough', 'Talk to the team'],
   }
 
   // Smarter chip suggestions tied to conversation depth: once a visitor has
@@ -229,6 +227,7 @@
     function renderToolResultCard(name, result) {
       if (!result || result.ok === false) return // errors are summarized by the assistant's own text, not a card
       var data = result.data || {}
+      if (data && data.published === false) return // pricing unpublished: never render a price card
       if (name === 'get_pricing_estimate') {
         var totalLine = data.isCustomAi
           ? '$' + (data.basePrice + data.additionalUsersCost).toLocaleString() + ' + AI (contact sales)'
@@ -447,11 +446,11 @@
           var json = await res.json()
           if (typingEl.parentNode) typingEl.remove()
           if (json.degraded) {
-            appendBubble('ai', json.error || "Groundwork AI is temporarily unavailable. You can still book a demo or email tyler@groundwork-crm.com directly.")
+            appendBubble('ai', json.error || "Groundwork AI is temporarily unavailable. You can still book a demo or email contact@groundwork-crm.com directly.")
             appendCardHtml(
               '<div class="gw-chat-card-title">Keep going without the chat</div>' +
               '<a class="gw-chat-card-link" href="' + escapeHtml(json.bookingUrl || '/demo') + '">Book a demo</a>' +
-              '<div class="gw-chat-card-line" style="margin-top:8px;"><span>Or email <a href="mailto:' + escapeHtml(json.email || 'tyler@groundwork-crm.com') + '">' + escapeHtml(json.email || 'tyler@groundwork-crm.com') + '</a></span></div>'
+              '<div class="gw-chat-card-line" style="margin-top:8px;"><span>Or email <a href="mailto:' + escapeHtml(json.email || 'contact@groundwork-crm.com') + '">' + escapeHtml(json.email || 'contact@groundwork-crm.com') + '</a></span></div>'
             )
           } else {
             appendBubble('error', json.error || 'Something went wrong — please try again.')
@@ -461,7 +460,7 @@
 
         if (!res.ok || !res.body) {
           if (typingEl.parentNode) typingEl.remove()
-          appendBubble('error', "Groundwork AI hit an error. You can still book a demo or email tyler@groundwork-crm.com directly.")
+          appendBubble('error', "Groundwork AI hit an error. You can still book a demo or email contact@groundwork-crm.com directly.")
           return
         }
 
@@ -539,7 +538,7 @@
         }
       } catch (err) {
         if (typingEl.parentNode) typingEl.remove()
-        appendBubble('error', "Couldn't reach Groundwork AI — check your connection and try again, or email tyler@groundwork-crm.com.")
+        appendBubble('error', "Couldn't reach Groundwork AI — check your connection and try again, or email contact@groundwork-crm.com.")
       } finally {
         if (typingEl.parentNode) typingEl.remove()
         isStreaming = false

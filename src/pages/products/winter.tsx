@@ -29,18 +29,23 @@ const ROUTES = [
 export function WinterPage() {
   const winter = claim('winter')
   const features = CLAIMS.filter((c) => c.area === 'winter' && c.state !== 'planned')
+  // The claims are held from public surfaces; this page renders only on preview hosts.
   const limits = [claim('winter_gps'), claim('winter_weather')]
 
   return (
     <Layout
-      title="Groundwork Winter: snow and ice operations (pilot)"
-      description="Snow agreements, storm dispatch, crew service logs and contract billing for snow and ice operations. Groundwork Winter is in a limited pilot."
+      title="Snow & Ice Operations (private preview) | Groundwork"
+      description="Snow agreements, storm dispatch, crew service logs and contract billing for snow and ice operations. Currently being tested in a private pilot."
       path="/products/winter"
+      noindex
     >
+      <div class="v2-preview-ribbon" role="note">
+        Private preview · working name, not a final product name · not published on groundwork-crm.info
+      </div>
       <section class="winter-hero">
         <div class="wrap winter-hero-grid">
           <div>
-            <span class="eyebrow winter-eyebrow">Groundwork Winter · pilot</span>
+            <span class="eyebrow winter-eyebrow">Snow &amp; Ice Operations · private pilot</span>
             <h1>
               Command the <em>season.</em>
             </h1>
@@ -64,9 +69,9 @@ export function WinterPage() {
             </div>
           </div>
 
-          <div class="winter-mock" aria-label="Sample Winter Command screen with fictional data">
+          <div class="winter-mock" aria-label="Sample office console screen with fictional data">
             <div class="winter-mock-head">
-              <span>Winter Command</span>
+              <span>Office console</span>
               <span class="winter-live">Storm active · sample data</span>
             </div>
             <div class="winter-counters">
@@ -100,13 +105,13 @@ export function WinterPage() {
         <div class="wrap">
           <SectionHead
             eyebrow="Two apps, one season"
-            title="Winter Command for the office. Winter Field for the crews."
-            lede="The office plans, dispatches, reviews and bills from Winter Command on a desktop or tablet. Crew leaders work from Winter Field in their phone’s browser."
+            title="An office console for planning. A crew app for the field."
+            lede="The office plans, dispatches, reviews and bills from a desktop or tablet. Crew leaders work from their phone’s browser."
           />
           <div class="v2-trust">
             <div class="v2-trust-col">
               <h3>
-                <Icon name="chart-bar" size={18} /> Winter Command
+                <Icon name="chart-bar" size={18} /> Office console
               </h3>
               <ul>
                 <li>Storm status and six counters, from assigned to ready to bill.</li>
@@ -117,7 +122,7 @@ export function WinterPage() {
             </div>
             <div class="v2-trust-col">
               <h3>
-                <Icon name="smartphone" size={18} /> Winter Field
+                <Icon name="smartphone" size={18} /> Crew app
               </h3>
               <ul>
                 <li>Today’s route and site details on the phone.</li>
@@ -145,7 +150,7 @@ export function WinterPage() {
                   <StatusBadge state="limited" label="Pilot" />
                 </div>
                 <p>{c.copy}</p>
-                {c.prerequisites && c.prerequisites !== 'Part of the Winter pilot.' && (
+                {c.prerequisites && c.prerequisites !== 'Part of the private pilot.' && (
                   <p class="v2-int-pre">{c.prerequisites}</p>
                 )}
               </div>
@@ -158,8 +163,8 @@ export function WinterPage() {
         <div class="wrap">
           <SectionHead
             eyebrow="Limits, stated plainly"
-            title="What Winter does not do yet."
-            lede="Location, weather and phone apps are where snow software usually overpromises. Here is exactly where Winter stands."
+            title="What it does not do yet."
+            lede="Location, weather and phone apps are where snow software usually overpromises. Here is exactly where it stands."
           />
           <div class="v2-integrations">
             {limits.map((c) => (
@@ -176,23 +181,23 @@ export function WinterPage() {
                 <strong>Phone apps</strong>
                 <StatusBadge state="in_development" label="In development" />
               </div>
-              <p>Winter Field runs in the phone’s browser. A phone app is being built and tested; it is not published.</p>
+              <p>The crew app runs in the phone’s browser. A phone app is being built and tested; it is not published.</p>
             </div>
             <div class="v2-int">
               <div class="v2-int-head">
                 <strong>Payments</strong>
                 <StatusBadge state="in_development" label="In development" />
               </div>
-              <p>Winter produces draft invoices for your review. It does not collect payments. {claim('online_payments').copy}</p>
+              <p>It produces draft invoices for your review. It does not collect payments. {claim('online_payments').copy}</p>
             </div>
           </div>
         </div>
       </section>
 
       <CTABand
-        eyebrow="Groundwork Winter"
+        eyebrow="Snow & ice operations"
         title={<>Run snow and ice on Groundwork <em>next season?</em></>}
-        description="Winter is in a limited pilot. Tell us about your sites, crews and agreements, and we'll tell you honestly whether the pilot fits."
+        description="Currently being tested in a private landscape and snow-operations pilot. Tell us about your sites, crews and agreements, and we'll tell you honestly whether it fits."
         primaryHref="/contact"
         primaryLabel="Ask about the pilot"
         secondaryHref="/product"

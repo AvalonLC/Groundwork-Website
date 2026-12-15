@@ -23,8 +23,8 @@ const banned = JSON.parse(readFileSync(join(here, '..', 'tests', 'claims', 'bann
 const ROUTES = [
   '/', '/product', '/product/platform', '/product/sales', '/product/financial', '/product/operations',
   '/product/mobile', '/features', '/trades', '/trades/landscaping', '/roles/owners', '/pricing',
-  '/customers', '/faq', '/security', '/about', '/contact', '/demo', '/explore', '/login', '/download',
-  '/products', '/products/winter', '/products/connect', '/products/ai',
+  '/customers', '/faq', '/security', '/privacy', '/terms', '/about', '/contact', '/demo', '/explore', '/login', '/download',
+  '/products', '/products/connect', '/products/ai',
   '/robots.txt', '/sitemap.xml',
 ]
 const REDIRECTS = { '/case-studies': '/customers', '/book-demo': '/demo', '/solutions': '/trades', '/platform': '/products' }
@@ -98,6 +98,14 @@ for (const [from, to] of Object.entries(REDIRECTS)) {
   else ok(`${from} → ${to}`)
 }
 
+
+// Held pages (owner hold, issue #3): never served on production.
+for (const path of ['/products/winter']) {
+  const r = await fetch(base + path, { redirect: 'manual', cache: 'no-store' })
+  if (production && r.status !== 404) fail(`${path} is held and must be 404 on production (got ${r.status})`)
+  else if (!production && !/noindex/i.test(r.headers.get('x-robots-tag') || '')) fail(`${path} preview must be noindex`)
+  else ok(`${path} ${production ? 'held (404)' : 'private preview (noindex)'}`)
+}
 
 if (failures.length) {
   console.log(`\nSMOKE FAILED: ${failures.length} problem(s)`)

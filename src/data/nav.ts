@@ -1,7 +1,7 @@
 // Site navigation IA — ported 1:1 from the design handoff's chrome.js NAV
 // constant. Drives both the desktop dropdown nav and the mobile menu.
 // Products lists the Groundwork product family (MKT-02) from src/data/products.ts.
-import { PRODUCTS } from './products'
+import { PUBLIC_PRODUCTS as PRODUCTS } from './products'
 
 export interface NavLinkItem {
   label: string

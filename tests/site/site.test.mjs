@@ -122,11 +122,74 @@ test('login page never asks for a password on the marketing domain', () => {
   assert.ok(h.includes('href="https://groundwork-crm.com"'))
 })
 
-test('pricing calculator is server-rendered with real totals, never "$0" totals', () => {
+test('pricing is unpublished on production: no prices, no calculator, no draft bundle', async () => {
   const h = pages.get('/pricing').html
+  assert.ok(!h.includes('data-pricing-calc'), 'calculator rendered on production')
+  assert.ok(!h.includes('/draft/pricing.js'), 'draft pricing bundle referenced on production')
+  assert.match(strip(h), /pricing isn.t published yet/i)
+  assert.ok(h.includes('mailto:contact@groundwork-crm.com'))
+  const draft = await get('/draft/pricing.js')
+  assert.equal(draft.status, 404)
+  // No plan price, per-user rate or AI package price on any public page.
+  // (Sample-data amounts such as "$340/visit" in product mocks are fine.)
+  const price = /\$\s?\d[\d,]*(\.\d+)?\s*(\/|per\s)\s*(mo|month|user|seat)\b/i
+  const problems = []
+  for (const [p, r] of pages) if (price.test(strip(r.html))) problems.push(`${p}: ${strip(r.html).match(price)[0]}`)
+  for (const [p, r] of pages) if (/data-pricing-calc|\/static\/pricing\.js|\/draft\/pricing\.js/.test(r.html)) problems.push(`${p}: pricing script`)
+  assert.deepEqual(problems, [])
+})
+
+test('preview pricing shows the draft calculator in test mode, with real totals', async () => {
+  const PREVIEW = 'https://pr-4.groundwork-crm-marketing.pages.dev'
+  const r = await get('/pricing', PREVIEW)
+  const h = await r.text()
+  assert.match(strip(h), /Test mode/)
+  assert.match(strip(h), /not an offer/i)
+  assert.ok(h.includes('<script src="/draft/pricing.js"></script>'))
   const totals = [...h.matchAll(/data-calc-total[^>]*>([^<]*)</g)].map((m) => m[1])
   assert.equal(totals.length, 3)
   for (const t of totals) assert.notEqual(t, '$0')
+  assert.ok(!/AI (package|allowance)|actions\/mo|data-calc-ai/i.test(h), 'AI allowance in the draft calculator')
+  const js = await get('/draft/pricing.js', PREVIEW)
+  assert.equal(js.status, 200)
+  assert.match(js.headers.get('content-type'), /javascript/)
+  assert.match(await js.text(), /GroundworkPricing/)
+})
+
+test('only the approved contact addresses are published', async () => {
+  const allowed = new Set(['contact', 'support', 'security', 'billing'])
+  const problems = []
+  const check = (where, text) => {
+    for (const m of text.matchAll(/([a-z0-9._-]+)@groundwork-crm\.(com|info)/gi)) if (!allowed.has(m[1].toLowerCase())) problems.push(`${where}: ${m[0]}`)
+  }
+  for (const [p, r] of pages) check(p, r.html)
+  for (const f of ['site.js', 'chat-widget.js']) check(f, readFileSync(new URL(`../../public/static/${f}`, import.meta.url), 'utf8'))
+  assert.deepEqual(problems, [])
+  const contact = strip(pages.get('/contact').html)
+  for (const a of allowed) assert.ok(contact.includes(`${a}@groundwork-crm.com`), `/contact is missing ${a}@`)
+})
+
+test('privacy and terms are linked from every page and make no unverified promises', () => {
+  for (const [p, r] of pages) {
+    assert.ok(r.html.includes('href="/privacy"'), `${p}: no privacy link`)
+    assert.ok(r.html.includes('href="/terms"'), `${p}: no terms link`)
+  }
+  for (const p of ['/privacy', '/terms']) {
+    const t = strip(pages.get(p).html)
+    assert.match(t, /under legal review/i)
+    assert.ok(!/SOC ?2|ISO ?27001|HIPAA|GDPR[- ]compliant|99\.\d+ ?%|uptime|AES-?256|deleted (within|after) \d+/i.test(t), `${p}: unverified claim`)
+  }
+  const privacy = strip(pages.get('/privacy').html)
+  assert.match(privacy, /does not set cookies/)
+  assert.match(privacy, /OpenAI/)
+  assert.match(privacy, /SendGrid/)
+})
+
+test('site assistant widget offers no price estimates or savings figures', () => {
+  const js = readFileSync(new URL('../../public/static/chat-widget.js', import.meta.url), 'utf8')
+  const ctx = js.slice(js.indexOf('var PAGE_CONTEXT'), js.indexOf('// Smarter chip suggestions'))
+  assert.ok(ctx.length > 200)
+  assert.ok(!/estimate (pricing|my|a real)|pricing estimate|time savings|save your team|compare (growth|plans|two plans)/i.test(ctx), 'pricing/savings chip or welcome')
 })
 
 test('forms: honeypot drops silently; preview host never sends; production without key fails safely', async () => {
@@ -149,26 +212,35 @@ test('homepage carries the approved MKT-03 headline and the product family', () 
   const home = strip(pages.get('/').html)
   assert.ok(home.includes('Run your service business in one place.'))
   assert.ok(home.includes('Manage customers, estimates, schedules, crews and job costs in one connected workspace. Keep the tools your business already relies on.'))
-  for (const name of ['Groundwork CRM', 'Groundwork Finance', 'Groundwork Winter', 'Groundwork Connect', 'Groundwork AI']) {
+  for (const name of ['Groundwork CRM', 'Groundwork Finance', 'Groundwork Connect', 'Groundwork AI']) {
     assert.ok(home.includes(name), `homepage lists ${name}`)
   }
 })
 
-test('product pages state their status; Winter says pilot and names its location limits', () => {
-  for (const p of ['/products', '/products/winter', '/products/connect', '/products/ai']) assert.ok(PATHS.includes(p), `${p} in sitemap`)
-  const winter = strip(pages.get('/products/winter').html)
-  assert.match(winter, /Limited pilot/)
-  assert.match(winter, /No background or locked-phone tracking/)
-  assert.match(winter, /no weather or forecast feed/i)
+test('product pages state their status; held products stay private', async () => {
+  for (const p of ['/products', '/products/connect', '/products/ai']) assert.ok(PATHS.includes(p), `${p} in sitemap`)
   const ai = strip(pages.get('/products/ai').html)
   assert.match(ai, /In development/)
   assert.match(ai, /no AI model needed/i)
   // Sites and Exchange stay off the public site until approved and verified (issue #3).
   for (const [p, r] of pages) assert.ok(!/Groundwork (Sites|Exchange)\b/.test(strip(r.html)), `${p} must not advertise Sites or Exchange`)
+  // "Groundwork Winter" has not cleared trademark review: no public page names or links it.
+  for (const [p, r] of pages) {
+    assert.ok(!/Winter/.test(strip(r.html)) || p.startsWith('/trades/'), `${p} must not mention Winter`)
+    assert.ok(!r.html.includes('/products/winter'), `${p} must not link the held Winter preview`)
+  }
+  assert.ok(!PATHS.includes('/products/winter'), 'held page must not be in the sitemap')
+  assert.equal((await get('/products/winter')).status, 404, 'held page is 404 on production')
+  const preview = await get('/products/winter', 'https://pr-1.groundwork-crm-marketing.pages.dev')
+  assert.equal(preview.status, 200)
+  const html = await preview.text()
+  assert.match(html, /<meta name="robots" content="noindex, nofollow"/)
+  assert.ok(!/Groundwork Winter/.test(strip(html)), 'preview uses the working name only')
+  assert.match(strip(html), /Currently being tested in a private landscape and snow-operations pilot/)
 })
 
 test('old platform URLs redirect into the product family', async () => {
-  for (const [from, to] of [['/platform', '/products'], ['/winter', '/products/winter']]) {
+  for (const [from, to] of [['/platform', '/products']]) {
     const r = await get(from)
     assert.equal(r.status, 301, from)
     assert.ok((r.headers.get('location') || '').endsWith(to), `${from} → ${r.headers.get('location')}`)

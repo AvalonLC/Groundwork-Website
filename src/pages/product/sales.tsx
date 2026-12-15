@@ -196,7 +196,7 @@ export function SalesPage() {
                 { num: '→', title: 'Services & Pricing', body: 'Your own price book of services, materials and labor, built in the app or imported from a spreadsheet.' },
                 { num: '→', title: 'Sales Academy', body: 'Short sales lessons and quizzes inside the product. Progress is saved in the browser for now.' },
                 { num: '→', title: 'Suggestions & coach', body: 'Rule-based suggestions and a coach view that flags deals going quiet. No AI model needed.' },
-                { num: '→', title: 'AI drafting (in development)', body: 'Drafting quote descriptions and follow-ups is being verified in production. AI only drafts: nothing is sent until a person confirms it.' },
+                { num: '→', title: 'AI drafting (in development)', body: 'Drafting quote descriptions and follow-ups is in development and is not sold or included in any plan. It will only draft: nothing is sent until a person confirms it.' },
               ]}
             />
           </SplitContent>

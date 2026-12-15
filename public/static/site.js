@@ -147,7 +147,7 @@
             if (errorBox) {
               errorBox.textContent =
                 (err && err.message) ||
-                'Something went wrong. Please try again or email tyler@groundwork-crm.com directly.'
+                'Something went wrong. Please try again or email contact@groundwork-crm.com directly.'
               errorBox.style.display = 'block'
             }
           })

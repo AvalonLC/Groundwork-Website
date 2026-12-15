@@ -11,7 +11,7 @@
 // defined. site.js's recalc() and Groundwork AI's get_pricing_estimate tool
 // both consume the same module (see src/lib/pricing.ts header comment for
 // how site.js gets a compiled copy of the math itself, not just the data).
-import { CALC_PLANS, AI_PACKAGES, calculatePricing } from '../lib/pricing'
+import { CALC_PLANS, calculatePricing } from '../lib/pricing'
 
 // Default team size shown before any interaction. Must match the input's
 // initial value below. The totals are server-rendered from the same math as
@@ -25,13 +25,16 @@ function initial(planKey: string) {
   return r
 }
 
+// Test mode only (owner direction, 2026-12-15): the route renders this on
+// preview hosts, never on production, until pricing is approved. AI is not
+// part of any purchasable allowance while AI drafting is in development.
 export function PricingCalculator() {
   return (
     <div class="pricing-calc" data-pricing-calc>
       <div class="pricing-calc-head">
-        <span class="eyebrow">Estimate your price</span>
-        <h3>What would your team actually pay?</h3>
-        <p>Core includes 1 user, Growth includes 5, Pro includes 10. Enter your total team size and see a real monthly number per plan.</p>
+        <span class="eyebrow">Test mode · draft figures</span>
+        <h3>Draft pricing calculator</h3>
+        <p>Unpublished draft figures for internal review only. Not an offer, not approved and not shown on groundwork-crm.info.</p>
       </div>
 
       <div class="pricing-calc-inputs">
@@ -58,20 +61,6 @@ export function PricingCalculator() {
         negotiate. Customer-portal and other external logins are free and never count toward this number.
       </div>
 
-      <label class="calc-field calc-field-ai">
-        <div class="calc-label">
-          Add company-wide AI
-          <span>One allowance for the whole company — not billed per user</span>
-        </div>
-        <select data-calc-ai-select class="calc-ai-select">
-          {AI_PACKAGES.map((pkg) => (
-            <option value={pkg.key} data-price={pkg.price === null ? '' : pkg.price} data-line-label={pkg.lineLabel} selected={pkg.key === 'included'}>
-              {pkg.optionText}
-            </option>
-          ))}
-        </select>
-      </label>
-
       <div class="pricing-calc-results">
         {CALC_PLANS.map((p) => {
           const init = initial(p.key)
@@ -95,10 +84,6 @@ export function PricingCalculator() {
                 <span>Additional users</span>
                 <span data-calc-users-line>${init.additionalUsersCost}/mo</span>
               </div>
-              <div class="calc-line calc-line-ai" data-calc-ai-line-row>
-                <span data-calc-ai-line-label>Included AI</span>
-                <span data-calc-ai-line>$0/mo</span>
-              </div>
             </div>
 
             <div class="calc-total">
@@ -108,7 +93,7 @@ export function PricingCalculator() {
             </div>
             <div class="calc-note" data-calc-note></div>
             <a href="/demo" class="calc-cta">
-              Get this as a real quote →
+              Talk to us →
             </a>
           </div>
           )

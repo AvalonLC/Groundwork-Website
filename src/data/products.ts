@@ -15,6 +15,8 @@ export interface Product {
   href: string
   icon: string
   claimKey: string
+  /** Held from public surfaces (see the claim's `hold`). Shown only on preview hosts. */
+  held?: boolean
   /** Display status. Defaults to the claim's state. */
   status?: ClaimState
   statusLabel?: string
@@ -41,8 +43,12 @@ export const PRODUCTS: Product[] = [
   },
   {
     key: 'winter',
-    name: 'Groundwork Winter',
-    short: 'Snow and ice operations · pilot',
+    // Working name only: "Groundwork Winter" has not completed trademark and
+    // name-availability review, so the page is a private preview (404 on
+    // production, noindex everywhere) and the product is off every public list.
+    name: 'Snow & Ice Operations',
+    short: 'Working name · private preview',
+    held: true,
     tagline: 'Snow agreements, storm dispatch, crew service logs and contract billing for snow and ice operations.',
     href: '/products/winter',
     icon: 'truck',
@@ -63,8 +69,8 @@ export const PRODUCTS: Product[] = [
   {
     key: 'ai',
     name: 'Groundwork AI',
-    short: 'Suggestions, coach and drafting',
-    tagline: 'Suggestions and a coach built from your own records today. AI drafting is being verified in production.',
+    short: 'Suggestions and coach',
+    tagline: 'Suggestions and a coach built from your own records today. AI drafting and chat are in development.',
     href: '/products/ai',
     icon: 'sparkle',
     claimKey: 'ai_rules',
@@ -81,6 +87,9 @@ export const PRODUCTS: Product[] = [
     claimKey: 'atlas',
   },
 ]
+
+/** Products shown on public surfaces (menus, /products, homepage, footer). */
+export const PUBLIC_PRODUCTS: Product[] = PRODUCTS.filter((p) => !p.held)
 
 export function productStatus(p: Product): { state: ClaimState; label: string; claim: Claim } {
   const c = claim(p.claimKey)

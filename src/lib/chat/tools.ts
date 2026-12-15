@@ -9,7 +9,7 @@
 import type { ToolDefinition } from './provider'
 import type { ChatEnvBindings } from './config'
 import { LEAD_FIELD_MAX_LENGTHS, MAX_CHAT_EMAILS_PER_DAY } from './config'
-import { calculatePricing, comparePlans, calculateRoi, CALC_PLANS, AI_PACKAGES } from '../pricing'
+import { calculatePricing, comparePlans, calculateRoi, CALC_PLANS, AI_PACKAGES, PRICING_PUBLISHED, PRICING_UNPUBLISHED_MESSAGE } from '../pricing'
 import { TRADES, getTradeBySlug } from '../../data/trades'
 import { DEMO_PANELS, isAllowedUrl, findFeatureByQuery } from '../../data/ai-knowledge'
 import { sendMail, esc } from '../sendgrid'
@@ -29,7 +29,7 @@ const NOTIFY_FROM = 'notifications@groundwork-crm.com'
 
 // --- Tool definitions sent to the model --------------------------------
 
-export const TOOL_DEFINITIONS: ToolDefinition[] = [
+const ALL_TOOL_DEFINITIONS: ToolDefinition[] = [
   {
     type: 'function',
     function: {
@@ -195,6 +195,15 @@ export const TOOL_DEFINITIONS: ToolDefinition[] = [
   },
 ]
 
+// Pricing and ROI tools state dollar figures and savings, which have no
+// approved source yet (PRICING_PUBLISHED). Withhold them from the model.
+const PRICE_TOOLS = new Set(['get_pricing_estimate', 'compare_plans', 'calculate_roi'])
+export const TOOL_DEFINITIONS: ToolDefinition[] = PRICING_PUBLISHED
+  ? ALL_TOOL_DEFINITIONS
+  : ALL_TOOL_DEFINITIONS.filter((t) => !PRICE_TOOLS.has(t.function.name))
+
+const UNPUBLISHED: ToolResult = { ok: true, data: { published: false, message: PRICING_UNPUBLISHED_MESSAGE } }
+
 // --- Validation helpers ---------------------------------------------------
 
 export class ToolValidationError extends Error {}
@@ -245,11 +254,11 @@ export async function executeTool(name: string, rawArgs: string, ctx: ToolExecut
     const args = parseJsonArgs(rawArgs)
     switch (name) {
       case 'get_pricing_estimate':
-        return execGetPricingEstimate(args)
+        return PRICING_PUBLISHED ? execGetPricingEstimate(args) : UNPUBLISHED
       case 'compare_plans':
-        return execComparePlans(args)
+        return PRICING_PUBLISHED ? execComparePlans(args) : UNPUBLISHED
       case 'calculate_roi':
-        return execCalculateRoi(args)
+        return PRICING_PUBLISHED ? execCalculateRoi(args) : UNPUBLISHED
       case 'recommend_trade_page':
         return execRecommendTradePage(args)
       case 'jump_to_demo_panel':
@@ -477,7 +486,7 @@ async function execCaptureLead(args: Record<string, unknown>, ctx: ToolExecution
       notified: notifyResult.ok,
       message: notifyResult.ok
         ? "Got it — I've sent your info to the team. They'll reach out to find a time that works. This isn't a confirmed appointment yet; if you'd rather lock in an exact time yourself right now, I can give you the direct scheduling link."
-        : "Got it — I've saved your info. Our notification system hit a snag sending it to the team just now, but your request is safely recorded and will still reach them; you can also email tyler@groundwork-crm.com directly if you don't hear back soon. This isn't a confirmed appointment yet — if you'd like to lock in an exact time yourself, I can share the direct scheduling link.",
+        : "Got it — I've saved your info. Our notification system hit a snag sending it to the team just now, but your request is safely recorded and will still reach them; you can also email contact@groundwork-crm.com directly if you don't hear back soon. This isn't a confirmed appointment yet — if you'd like to lock in an exact time yourself, I can share the direct scheduling link.",
     },
   }
 }

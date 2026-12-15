@@ -14,8 +14,9 @@
 //  2. Click opens a FULL-SCREEN panel (width ~= viewport width, not a
 //     desktop slide-over), aria-expanded flips to "true", focus moves to input
 //  3. Contextual per-page welcome + quick-reply chips render for a fresh session
-//  4. Sending a message streams tokens into an assistant bubble and renders
-//     a tool-result card (pricing estimate)
+//  4. Sending a pricing question streams an assistant reply that says pricing
+//     isn't published, with no dollar figures and no price card (pricing is
+//     unpublished, owner direction 2026-12-15)
 //  5. Focus trap: Tab from the last focusable element cycles back to the first
 //  6. Escape closes the panel and returns focus to the launcher
 
@@ -79,13 +80,13 @@ async function main() {
   await step('contextual welcome message + quick-reply chips render for a fresh /pricing session', async () => {
     const welcome = page.locator('[data-gw-chat-welcome]')
     const text = await welcome.textContent()
-    assert.match(text || '', /pricing/i, 'the /pricing page welcome message should mention pricing')
+    assert.match(text || '', /pricing isn.t published/i, 'the /pricing welcome must say pricing is unpublished')
     const chips = page.locator('.gw-chat-quickreply-chip')
     const chipCount = await chips.count()
     assert.ok(chipCount >= 1, 'at least one quick-reply chip should render on a fresh session')
   })
 
-  await step('sending a message streams an assistant reply and renders a tool-result card', async () => {
+  await step('a pricing question gets the unpublished-pricing reply, with no price card', async () => {
     const input = page.locator('#gw-chat-input')
     await input.fill('What would pricing look like for a 5 person crew?')
     await page.locator('[data-gw-chat-form]').evaluate((form) => form.requestSubmit())
@@ -99,10 +100,9 @@ async function main() {
     const lastBubbleText = await aiBubbles.last().textContent()
     assert.ok(lastBubbleText && lastBubbleText.trim().length > 0, 'assistant reply bubble should have text')
 
-    // A pricing tool-result card should have rendered from the SSE tool_result event.
-    await page.waitForSelector('.gw-chat-card .gw-chat-card-total', { timeout: 5000 })
-    const cardTitle = await page.locator('.gw-chat-card-title').first().textContent()
-    assert.match(cardTitle || '', /plan estimate/i, 'a pricing estimate card should render')
+    assert.match(lastBubbleText, /pricing isn.t published/i, 'pricing must be described as unpublished')
+    assert.ok(!/\$\s?\d/.test(lastBubbleText), 'no dollar figures while pricing is unpublished')
+    assert.equal(await page.locator('.gw-chat-card .gw-chat-card-total').count(), 0, 'no price card')
   })
 
   await step('focus trap: Tab from the last focusable element cycles back to the first', async () => {

@@ -195,31 +195,6 @@ export function BentoCard({
   return <div class={cls}>{content}</div>
 }
 
-export function TestimonialCard({
-  quote,
-  initials,
-  name,
-  role,
-}: {
-  quote: string
-  initials: string
-  name: string
-  role: string
-}) {
-  return (
-    <div class="tm-card">
-      <div class="quote">{quote}</div>
-      <div class="tm-author">
-        <div class="tm-avatar">{initials}</div>
-        <div class="who">
-          <div class="name">{name}</div>
-          <div class="role">{role}</div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
 // Workflow example — replaces the old illustrative testimonials (MKT-01). It
 // describes what a role does in the product, never a quote attributed to a
 // person. Real customer quotes need written permission and an evidence link
@@ -249,7 +224,7 @@ export function FormSafety() {
         </label>
       </div>
       <p class="form-consent" style="font-size: 12px; color: var(--gw-ink-500); margin: 0;">
-        We email these details to the Groundwork team so we can reply to you. They aren’t added to a mailing list.
+        We email these details to the Groundwork team so we can reply to you. They aren’t added to a mailing list. See our <a href="/privacy">privacy notice</a>.
       </p>
     </>
   )

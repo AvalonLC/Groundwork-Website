@@ -10,6 +10,30 @@ import { claim } from '../../data/claims'
 // limits"). Rule-based suggestions and the coach work today without an AI
 // model. Generated text and chat are in development until production
 // generation is verified (Groundwork-crm #982).
+// Owner direction 2026-12-15: every capability is listed as Available now,
+// Private preview or In development. Drafting and chat are not production
+// ready: they are not sold, priced or included in any plan.
+
+const STATUS_COLUMNS = [
+  {
+    state: 'available' as const,
+    label: 'Available now',
+    items: ['Needs-attention suggestions', 'Coach view for managers', 'Setup checklist for owners and admins'],
+    note: 'Rule-based. Works from your own records without an AI model.',
+  },
+  {
+    state: 'limited' as const,
+    label: 'Private preview',
+    items: [] as string[],
+    note: 'No Groundwork AI feature is in private preview right now.',
+  },
+  {
+    state: 'in_development' as const,
+    label: 'In development',
+    items: ['AI drafting (follow-ups, scopes, descriptions)', 'Ask about your pipeline (chat)'],
+    note: 'Not production-ready. Switched off for customer workspaces. Not sold, priced or included in any plan.',
+  },
+]
 
 const SUGGESTIONS = [
   { kind: 'Overdue follow-up', who: 'Maya Ellison', detail: 'Patio refresh · due 2 days ago' },
@@ -48,10 +72,36 @@ export function AIPage() {
         </div>
       </section>
 
+      <section class="section" style="padding-top: 24px;" aria-labelledby="ai-status-head">
+        <div class="wrap">
+          <h2 id="ai-status-head" class="eyebrow" style="font-size: 13px; margin: 0 0 16px;">
+            Status of every Groundwork AI capability
+          </h2>
+          <div class="v2-integrations">
+            {STATUS_COLUMNS.map((col) => (
+              <div class="v2-int">
+                <div class="v2-int-head">
+                  <strong>{col.label}</strong>
+                  <StatusBadge state={col.state} label={col.label} />
+                </div>
+                {col.items.length ? (
+                  <ul class="v2-checks" style="margin: 8px 0;">
+                    {col.items.map((i) => (
+                      <li>{i}</li>
+                    ))}
+                  </ul>
+                ) : null}
+                <p class="v2-int-pre">{col.note}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section class="section" style="padding-top: 24px;">
         <div class="wrap split">
           <div>
-            <span class="eyebrow">Available today</span>
+            <span class="eyebrow">Available now</span>
             <h2 style="margin-top: 20px;">Suggestions and a coach, no AI model needed.</h2>
             <p class="lede" style="margin-bottom: 24px;">{rules.copy}</p>
             <ul class="v2-checks">
@@ -84,8 +134,8 @@ export function AIPage() {
         <div class="wrap">
           <SectionHead
             eyebrow="In development"
-            title="Drafting and chat, once they’re verified."
-            lede="These features are built. We'll mark them available only once they work reliably for customers in production."
+            title="Drafting and chat are not available yet."
+            lede="These features are being built and tested. They are switched off for customer workspaces, so they don't read or process your records, and they are not sold, priced or included in any plan. We'll mark them available only once they work reliably in production."
           />
           <div class="v2-integrations">
             <div class="v2-int">
@@ -116,7 +166,7 @@ export function AIPage() {
           />
           <ul class="v2-onboard v2-onboard-3">
             {[
-              { icon: 'user', title: 'A person confirms', body: 'AI can draft text. Nothing goes to a customer until someone on your team reviews and sends it.' },
+              { icon: 'user', title: 'A person confirms', body: 'Groundwork AI never sends anything to a customer on its own. When drafting arrives, someone on your team reviews and sends every draft.' },
               { icon: 'lock', title: 'Your data, your company', body: 'AI features only read your own company’s records.' },
               { icon: 'eye', title: 'Honest about failures', body: 'When a check fails or AI is off for your company, Groundwork says so instead of guessing.' },
             ].map((r) => (
@@ -132,8 +182,8 @@ export function AIPage() {
             ))}
           </ul>
           <p class="v2-footnote">
-            Plans include a company-wide monthly AI allowance for drafting, shown on the{' '}
-            <a href="/pricing">pricing page</a>. Suggestions and the coach don’t use the allowance.
+            Groundwork AI has no separate price. AI drafting and chat are not part of any plan while they are in
+            development. Questions? <a href="/contact">Contact us</a>.
           </p>
         </div>
       </section>

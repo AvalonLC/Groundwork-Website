@@ -33,8 +33,8 @@ export const FAQS: { q: string; a: string; link?: { href: string; label: string 
   },
   {
     q: 'How is Groundwork priced?',
-    a: 'A monthly plan (Core, Growth, Pro or Enterprise) that includes a number of internal users, plus a flat rate for each additional user. Groundwork AI is a company-wide monthly allowance, not billed per user. Client-portal logins don’t count as users.',
-    link: { href: '/pricing', label: 'See pricing' },
+    a: 'Pricing isn’t published yet. We’re onboarding early customers one at a time, and pricing is set with you on a walkthrough call. AI drafting is in development and isn’t sold or included in any plan.',
+    link: { href: '/contact', label: 'Contact us about pricing' },
   },
   {
     q: 'Can I try Groundwork before committing?',

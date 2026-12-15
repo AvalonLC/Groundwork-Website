@@ -36,6 +36,20 @@ export const CALC_PLANS: CalcPlan[] = [
   { key: 'pro', name: 'Pro', basePrice: 459, includedUsers: 10, perUserPrice: 25 },
 ]
 
+/**
+ * Public pricing switch (owner direction, 2026-12-15). The figures in this
+ * file have no approved canonical source and conflict with the product's own
+ * catalog (see docs/pricing-decision.md), so nothing may show them publicly:
+ * the pricing page shows no numbers on production, the calculator renders only
+ * on preview hosts in test mode, and the chat assistant's pricing and ROI tools
+ * are switched off. Flip to true only once the owner approves a pricing source.
+ */
+export const PRICING_PUBLISHED = false
+
+/** What every public surface says instead of a price while PRICING_PUBLISHED is false. */
+export const PRICING_UNPUBLISHED_MESSAGE =
+  'Groundwork pricing isn’t published yet. We’re onboarding early customers one at a time, and pricing is set with you on a walkthrough call. Contact us at contact@groundwork-crm.com or book a walkthrough.'
+
 // Company-wide AI add-on, priced flat per company (never multiplied by user
 // count). "Included" is the $0 default that every plan already ships with;
 // the rest are optional packages layered on top.

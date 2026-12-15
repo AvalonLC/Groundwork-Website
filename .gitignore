@@ -42,3 +42,4 @@ mobile-audit/**/*.json
 
 # Cloudflare / wrangler local state
 .wrangler/
+src/generated/

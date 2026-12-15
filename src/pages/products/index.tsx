@@ -2,7 +2,7 @@ import { Layout } from '../../components/Layout'
 import { Button } from '../../components/Button'
 import { Icon } from '../../components/Icon'
 import { CTABand, SectionHead, StatusBadge } from '../../components/Blocks'
-import { PRODUCTS, productStatus } from '../../data/products'
+import { PUBLIC_PRODUCTS as PRODUCTS, productStatus } from '../../data/products'
 import { claim } from '../../data/claims'
 
 // /products: the Groundwork product family (MKT-02). Status comes from the
@@ -13,7 +13,7 @@ export function ProductsPage() {
   return (
     <Layout
       title="Products | Groundwork"
-      description="The Groundwork product family: CRM, Finance, Winter, Connect, AI and Atlas, with the status of each one stated plainly."
+      description="The Groundwork product family: CRM, Finance, Connect, AI and Atlas, with the status of each one stated plainly."
       path="/products"
     >
       <section class="section subpage-hero">
@@ -91,7 +91,7 @@ export function ProductsPage() {
                 <strong>One set of records</strong>
                 <StatusBadge state="available" label="Available" />
               </div>
-              <p>A client, property or job created in one product is the same record everywhere else. Winter uses the CRM’s clients and properties.</p>
+              <p>A client, property or job created in one product is the same record everywhere else.</p>
             </div>
             <div class="v2-int">
               <div class="v2-int-head">
@@ -110,7 +110,7 @@ export function ProductsPage() {
             <span class="eyebrow">Groundwork Atlas</span>
             <h2 style="margin-top: 20px;">Property maps, in development.</h2>
             <p class="lede">
-              {atlas.copy} The first piece, property service boundaries, is used inside the Winter pilot today.
+              {atlas.copy}
             </p>
           </div>
           <div class="v2-int" style="align-self: center;">
@@ -128,7 +128,7 @@ export function ProductsPage() {
       <CTABand
         eyebrow="Book a walkthrough"
         title={<>Start with the product you <em>need now.</em></>}
-        description="Most teams start with the CRM and one workflow, then add Finance or Winter when they're ready. We'll help you pick the first step."
+        description="Most teams start with the CRM and one workflow, then add Finance and the rest when they're ready. We'll help you pick the first step."
         primaryLabel="Book a walkthrough"
         secondaryHref="/explore"
         secondaryLabel="Explore the demo"
