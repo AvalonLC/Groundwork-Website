@@ -33,20 +33,45 @@ const failures = []
 const fail = (m) => { failures.push(m); console.log(`  ✗ ${m}`) }
 const ok = (m) => console.log(`  ✓ ${m}`)
 
+// Cloudflare rolls a new deployment out across its edge over a short window,
+// so one request can reach the new deployment while the next still reaches the
+// old one. Require the marker on several consecutive reads before checking
+// routes, and re-read a route that fails before reporting it (each retry
+// re-checks the marker, so a stale edge is never mistaken for a broken page).
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+async function markerSha() {
+  try {
+    const r = await fetch(`${base}/version.json`, { cache: 'no-store' })
+    return (await r.json()).sha
+  } catch {
+    return ''
+  }
+}
+
 async function waitForSha() {
   if (!expectedSha) return
-  const deadline = Date.now() + 180_000
+  const deadline = Date.now() + 240_000
   let last = ''
+  let streak = 0
   while (Date.now() < deadline) {
-    try {
-      const r = await fetch(`${base}/version.json`, { cache: 'no-store' })
-      const j = await r.json()
-      last = j.sha
-      if (j.sha === expectedSha) return ok(`release marker reports ${expectedSha.slice(0, 7)}`)
-    } catch {}
-    await new Promise((r) => setTimeout(r, 10_000))
+    last = await markerSha()
+    streak = last === expectedSha ? streak + 1 : 0
+    if (streak >= 3) return ok(`release marker reports ${expectedSha.slice(0, 7)} on 3 consecutive reads`)
+    await sleep(streak ? 5_000 : 10_000)
   }
-  fail(`release marker never reported ${expectedSha} (last saw ${last || 'nothing'})`)
+  fail(`release marker never reported ${expectedSha} consistently (last saw ${last || 'nothing'})`)
+}
+
+async function fetchSettled(path) {
+  let r
+  for (let attempt = 0; attempt < 4; attempt++) {
+    r = await fetch(base + path, { redirect: 'manual', cache: 'no-store' })
+    if (r.status < 400) return r
+    if (!expectedSha) return r
+    console.log(`  … ${path} returned ${r.status}; marker ${(await markerSha()).slice(0, 7)}; retrying`)
+    await sleep(10_000)
+  }
+  return r
 }
 
 function stripTags(html) {
@@ -55,7 +80,7 @@ function stripTags(html) {
 
 await waitForSha()
 for (const path of ROUTES) {
-  const r = await fetch(base + path, { redirect: 'manual' })
+  const r = await fetchSettled(path)
   if (r.status !== 200) { fail(`${path} returned ${r.status}`); continue }
   const robots = r.headers.get('x-robots-tag') || ''
   if (production && /noindex/i.test(robots)) fail(`${path} is noindex on production`)
@@ -67,7 +92,7 @@ for (const path of ROUTES) {
   else ok(path)
 }
 for (const [from, to] of Object.entries(REDIRECTS)) {
-  const r = await fetch(base + from, { redirect: 'manual' })
+  const r = await fetchSettled(from)
   const loc = r.headers.get('location') || ''
   if (r.status !== 301 || !loc.includes(to)) fail(`${from} should 301 to ${to} (got ${r.status} ${loc})`)
   else ok(`${from} → ${to}`)
