@@ -285,3 +285,65 @@ test('malformed JSON bodies are rejected with 400', async () => {
   const r = await get('/api/contact', PROD, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{"broken' })
   assert.equal(r.status, 400)
 })
+
+// ---- Founding Customer funnel (owner direction 2026-12-15, Phase 2) ----
+
+test('founding page: every application field is labelled, required ones are marked, and no price is shown', () => {
+  const h = pages.get('/founding-customers').html
+  const fields = ['firstName', 'lastName', 'email', 'phone', 'company', 'website', 'trade', 'serviceArea', 'officeEmployees', 'fieldEmployees', 'currentSoftware', 'problem', 'timeframe', 'demoInterest']
+  for (const f of fields) {
+    assert.ok(new RegExp(`<label[^>]+for="fc-${f}"`).test(h), `label for ${f}`)
+    assert.ok(new RegExp(`id="fc-${f}"[^>]*aria-describedby="[^"]*fc-${f}-error|aria-describedby="[^"]*fc-${f}-error"[^>]*id="fc-${f}"`).test(h), `${f} described by its error`)
+  }
+  assert.ok(h.includes('name="consentPrivacy"') && h.includes('name="consentContact"'))
+  assert.ok(h.includes('name="website_url"'), 'honeypot present')
+  assert.ok(/first 20 service-business customers/.test(strip(h)))
+  assert.ok(!/\$\s?\d/.test(strip(h)), 'no dollar figures')
+  assert.ok(!/countdown|spots left|places left|hurry|ends (soon|in)|limited time/i.test(strip(h)), 'no false urgency')
+  assert.ok(h.includes('href="/privacy#founding"'), 'links the privacy notice section')
+})
+
+test('founding entry points: homepage, footer and pricing, with product nav, demo, login and contact intact', () => {
+  const home = pages.get('/').html
+  assert.ok(home.includes('href="/founding-customers"'))
+  for (const href of ['/products', '/demo', '/login', '/contact']) assert.ok(home.includes(`href="${href}"`), href)
+  assert.ok(!/waitlist|wait list|join the list/i.test(strip(home)))
+  assert.ok(pages.get('/pricing').html.includes('Founding access — apply for pricing'))
+  assert.ok(pages.get('/about').html.includes('href="/founding-customers"'), 'footer link on every page')
+})
+
+test('analytics: nothing loads and no banner config is emitted without IDs; funnel.js is versioned', () => {
+  for (const [p, r] of pages) {
+    assert.ok(!r.html.includes('gw-analytics'), `${p}: analytics meta without IDs`)
+    assert.ok(!/googletagmanager|connect\.facebook\.net|fbevents/.test(r.html), `${p}: third-party tag`)
+    assert.ok(!/googletagmanager|facebook/.test(r.headers.get('content-security-policy') || ''), `${p}: CSP widened without IDs`)
+  }
+  assert.ok(/\/static\/funnel\.js\?v=[0-9a-z]+/.test(pages.get('/').html))
+})
+
+test('analytics: configured IDs add the meta and widen the CSP for exactly those hosts', async () => {
+  const r = await worker.fetch(new Request(PROD + '/founding-customers'), { GA4_MEASUREMENT_ID: 'G-TEST1234' }, ctx)
+  const h = await r.text()
+  assert.ok(h.includes(`<meta name="gw-analytics" content='{"ga4":"G-TEST1234"}'>`))
+  const csp = r.headers.get('content-security-policy')
+  assert.ok(csp.includes('https://www.googletagmanager.com') && !csp.includes('facebook'))
+  assert.ok(!h.includes('googletagmanager.com/gtag'), 'the tag itself is loaded by funnel.js only after consent')
+})
+
+test('founding application API: preview never delivers; production without CRM or DB fails safely without echo', async () => {
+  const body = JSON.stringify({
+    applicationId: '0b6f4f1e-1c1e-4b7a-9a43-6a0d3c2b1a10', firstName: 'Sam', lastName: 'Lee', email: 'sam@acme.example', phone: '555 201 3344',
+    company: 'Acme Lawn', trade: 'Landscaping', serviceArea: 'Westside', officeEmployees: '1-2', fieldEmployees: '3-5', currentSoftware: 'Paper',
+    problem: 'Scheduling', migrationData: ['Nothing yet'], timeframe: 'Just exploring', demoInterest: 'Maybe later', consentPrivacy: true, consentContact: true,
+    startedAt: Date.now() - 10000,
+  })
+  const init = { method: 'POST', headers: { 'content-type': 'application/json' }, body }
+  const pv = await get('/api/founding-application', 'https://pr-9.groundwork-crm-marketing.pages.dev', init)
+  assert.equal((await pv.json()).preview, true)
+  const prod = await get('/api/founding-application', PROD, init)
+  assert.equal(prod.status, 503)
+  const t = await prod.text()
+  assert.ok(!/sam|acme|3344/i.test(t))
+  const retry = await get('/api/founding-application/retry-held', PROD, { method: 'POST' })
+  assert.equal(retry.status, 401)
+})

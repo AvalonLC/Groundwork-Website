@@ -70,6 +70,7 @@ export function SiteFooter() {
             <h5 style="margin-top: 24px;">Get started</h5>
             <ul>
               <li><a href="/demo">Book a demo</a></li>
+              <li><a href="/founding-customers">Founding customers</a></li>
               <li><a href="/start">Start here</a></li>
               <li><a href="/signup">Sign up</a></li>
               <li><a href="/login">Log in</a></li>
@@ -102,6 +103,7 @@ export function SiteFooter() {
             <a href="/security">Security</a>
             <a href="/privacy">Privacy</a>
             <a href="/terms">Terms</a>
+            <button type="button" class="footer-link-btn" data-consent-open hidden>Analytics choices</button>
           </div>
         </div>
       </div>
