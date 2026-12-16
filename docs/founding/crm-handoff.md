@@ -20,10 +20,17 @@ Groundwork-crm `origin/main` at `6df8772f` (2026-12-15). This session did not ch
 
 ## 2. Owner configuration (no code)
 
-1. **Token.** In Groundwork's own CRM workspace (`groundwork_platform`), create a Commerce integration and
-   issue a `gwi_` token with scope `commerce:lead`. The intake requires a Commerce entitlement and store
-   for that workspace. Put the token in the website's Cloudflare Pages secrets as `GW_CRM_INTAKE_TOKEN`
-   and the URL (`https://groundwork-crm.com/api/commerce/contact`) as `GW_CRM_INTAKE_URL`.
+1. **Token (blocked on Core, 2026-12-16).** The token must belong to Groundwork's own CRM workspace
+   (`groundwork_platform`), with scope `commerce:lead`, a Commerce entitlement and a store. It cannot be
+   minted safely yet: `groundwork_platform` is a protected anchor that is not in the tenant list, and the
+   Website Integration screen works in whichever tenant is current. Core is landing a
+   platform-owner-only setup and credential flow first
+   ([Groundwork-crm#1144](https://github.com/AvalonLC/Groundwork-crm/issues/1144)).
+   **Never use, copy or rotate another tenant's website credential (for example Avalon's) for this
+   funnel**: the intake takes the tenant from the token, so a wrong token files applications in that
+   tenant's CRM. Once the flow exists, put the token in the website's Cloudflare Pages secrets as
+   `GW_CRM_INTAKE_TOKEN` and the URL (`https://groundwork-crm.com/api/commerce/contact`) as
+   `GW_CRM_INTAKE_URL`, production environment only.
 2. **Pipeline stages.** In the CRM's settings (`PUT /api/pipeline-stages`, admin or office manager), set
    the workspace's stages to the nine below, in this order. New applications land in the first.
 

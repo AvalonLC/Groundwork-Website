@@ -7,7 +7,9 @@
    does not apply migrations. Without the table, a CRM outage returns a 503 asking the visitor to retry
    or email contact@; nothing is silently lost.
 2. **CRM connection.** Follow `crm-handoff.md` §2 and set the Pages secrets `GW_CRM_INTAKE_URL` and
-   `GW_CRM_INTAKE_TOKEN` for the production environment only. Do not set them for previews.
+   `GW_CRM_INTAKE_TOKEN` for the production environment only. Do not set them for previews. The token
+   must come from Groundwork's own workspace through the platform-owner flow (Groundwork-crm#1144),
+   never from another tenant's Website Integration screen.
 3. **Admin token.** Set `FOUNDING_ADMIN_TOKEN` (32+ random characters) to allow manual retries.
 4. **Comms stay in test mode** (`FOUNDING_COMMS_MODE` unset) until the representative journey in the
    delivery report has been reviewed. In test mode the applicant confirmation is delivered to

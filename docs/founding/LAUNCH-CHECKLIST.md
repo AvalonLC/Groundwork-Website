@@ -8,7 +8,7 @@ until that representative journey is reviewed." Every step below is off by defau
 | 1 | Review the representative journey (`journey.md`) and the screenshots in `docs/design/website-2/founding/` | Owner | — |
 | 2 | Merge Website 2.0 (PR #4), then this PR, through the normal review and release process | Owner | Not merged |
 | 3 | Apply `migrations/0003_founding_held_submissions.sql` to production D1 (`npm run db:migrate:prod`) | Owner / release | Not applied |
-| 4 | In Groundwork's own CRM workspace: Commerce entitlement + store, `gwi_` token with `commerce:lead` | Owner (Core lane) | Not issued |
+| 4 | In Groundwork's own CRM workspace (`groundwork_platform`): Commerce entitlement + store, `gwi_` token with `commerce:lead`, through the platform-owner flow from Groundwork-crm#1144. Never reuse another tenant's credential | Core lane, then owner | Blocked on Groundwork-crm#1144 |
 | 5 | Set the nine pipeline stages and the Tyler follow-up rule (`crm-handoff.md` §2) | Owner | Not set |
 | 6 | Set `GW_CRM_INTAKE_URL`, `GW_CRM_INTAKE_TOKEN`, `FOUNDING_ADMIN_TOKEN` for production only | Owner | Unset → applications held + alerted |
 | 7 | Submit one real test application on production; confirm the prospect, the task, the owner email and the `[TEST]` confirmation | Tyler | — |
