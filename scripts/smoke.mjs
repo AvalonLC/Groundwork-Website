@@ -62,10 +62,18 @@ async function waitForSha() {
   fail(`release marker never reported ${expectedSha} consistently (last saw ${last || 'nothing'})`)
 }
 
+const requestOptions = {
+  redirect: 'manual',
+  cache: 'no-store',
+  // Cloudflare can briefly serve a cached page from the previous deployment
+  // after version.json has moved. Force revalidation during the release gate.
+  headers: { 'cache-control': 'no-cache' },
+}
+
 async function fetchSettled(path) {
   let r
   for (let attempt = 0; attempt < 4; attempt++) {
-    r = await fetch(base + path, { redirect: 'manual', cache: 'no-store' })
+    r = await fetch(base + path, requestOptions)
     if (r.status < 400) return r
     if (!expectedSha) return r
     console.log(`  … ${path} returned ${r.status}; marker ${(await markerSha()).slice(0, 7)}; retrying`)
@@ -78,19 +86,37 @@ function stripTags(html) {
   return html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ')
 }
 
-await waitForSha()
-for (const path of ROUTES) {
-  const r = await fetchSettled(path)
-  if (r.status !== 200) { fail(`${path} returned ${r.status}`); continue }
+async function inspectRoute(path) {
+  const r = await fetch(base + path, requestOptions)
+  if (r.status !== 200) return `${path} returned ${r.status}`
+
   const robots = r.headers.get('x-robots-tag') || ''
-  if (production && /noindex/i.test(robots)) fail(`${path} is noindex on production`)
-  if (!production && !/noindex/i.test(robots)) fail(`${path} is indexable on a non-production host`)
-  if (path.endsWith('.txt') || path.endsWith('.xml')) { ok(path); continue }
+  if (production && /noindex/i.test(robots)) return `${path} is noindex on production`
+  if (!production && !/noindex/i.test(robots)) return `${path} is indexable on a non-production host`
+  if (path.endsWith('.txt') || path.endsWith('.xml')) return ''
+
   const text = stripTags(await r.text())
   const hits = banned.filter((b) => new RegExp(b.pattern, 'i').test(text))
-  if (hits.length) fail(`${path} contains banned claim(s): ${hits.map((h) => h.id).join(', ')}`)
-  else ok(path)
+  return hits.length ? `${path} contains banned claim(s): ${hits.map((h) => h.id).join(', ')}` : ''
 }
+
+async function checkRouteSettled(path) {
+  let problem = ''
+  for (let attempt = 0; attempt < 6; attempt++) {
+    problem = await inspectRoute(path)
+    if (!problem) return ok(path)
+    if (!expectedSha || attempt === 5) break
+
+    const current = await markerSha()
+    console.log(`  … ${problem}; marker ${current.slice(0, 7) || 'missing'}; revalidating route`)
+    await sleep(10_000)
+  }
+  fail(problem)
+}
+
+await waitForSha()
+for (const path of ROUTES) await checkRouteSettled(path)
+
 for (const [from, to] of Object.entries(REDIRECTS)) {
   const r = await fetchSettled(from)
   const loc = r.headers.get('location') || ''
