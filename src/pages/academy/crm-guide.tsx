@@ -11,8 +11,8 @@ export function AcademyCrmGuidePage() {
     >
       <AcademyHero
         eyebrow="Groundwork Academy · CRM Guide"
-        title={<>From zero to&nbsp;<em style="font-style: italic; color: var(--gw-forest-700);">productive, on day one.</em></>}
-        lede="Seven walkthroughs covering every major section of Groundwork — assigned to every new hire regardless of role, because everyone works inside the same five workspaces."
+        title={<>From zero to&nbsp;<em style="font-style: italic; color: var(--gw-forest-700);">finding your way around.</em></>}
+        lede="Seven walkthroughs covering every major section of Groundwork — useful for every new hire regardless of role, because everyone works inside the same five workspaces."
         meta="7 modules · navigation · workflows · best practices"
       />
 
@@ -35,11 +35,11 @@ export function AcademyCrmGuidePage() {
             </Lesson>
             <Lesson n={4} title="Estimates → Invoices → Payments" type="Walkthrough" duration="7 min">
               The full financial thread of a job, start to finish: how an approved estimate becomes an invoice, how
-              deposits and progress billing get applied, and how a payment closes the loop. This is the same thread
+              the invoice is emailed, and how a check or cash payment is recorded against it. This is the same thread
               Financial Literacy covers from the numbers side — this module covers it from the clicks side.
             </Lesson>
             <Lesson n={5} title="Work Orders & Scheduling" type="Walkthrough" duration="6 min">
-              How a won job turns into a work order, gets scheduled on the dispatch board, and gets assigned to a
+              How a won job turns into a work order, gets scheduled on the schedule board, and gets assigned to a
               crew — plus what to do when a schedule changes at the last minute, which it always does.
             </Lesson>
             <Lesson n={6} title="Tasks & Command Center" type="Walkthrough" duration="5 min">
@@ -47,8 +47,8 @@ export function AcademyCrmGuidePage() {
               surfaces what actually needs attention today instead of a stale to-do list nobody opens.
             </Lesson>
             <Lesson n={7} title="Reports & Data Reads" type="Walkthrough" duration="5 min">
-              A tour of the reports every role checks regularly — Business Pulse, Financial Snapshot, Money Loop,
-              and Operations Snapshot — and which one answers which question, so new hires know where to look
+              A tour of the Command Center dashboards for pipeline, operations and business performance, and job
+              costing, and which one answers which question, so new hires know where to look
               instead of asking a manager first.
             </Lesson>
           </div>
@@ -58,12 +58,12 @@ export function AcademyCrmGuidePage() {
       <section class="section" style="background: var(--gw-cream-100); border-top: 1px solid var(--gw-line); border-bottom: 1px solid var(--gw-line);">
         <div class="wrap">
           <div style="max-width: 720px; margin-bottom: 24px;">
-            <span class="eyebrow">Assigned to everyone</span>
+            <span class="eyebrow">For everyone</span>
             <h2 style="margin-top: 20px;">The one track every new hire gets, regardless of role.</h2>
             <p class="lede">
-              Sales Academy and Estimating 101 are role-specific. The CRM Guide isn't — it's the shared foundation
-              every new hire completes in their first week, so a new estimator, a new office admin, and a new crew
-              lead all start from the same working knowledge of where things live.
+              Sales Academy and Estimating 101 are role-specific. The CRM Guide isn't — it's a shared foundation
+              for every new hire, so a new estimator, a new office admin, and a new crew lead all start from the
+              same working knowledge of where things live.
             </p>
           </div>
         </div>
@@ -80,8 +80,8 @@ export function AcademyCrmGuidePage() {
       />
 
       <CTABand
-        title={<>Get a new hire productive in&nbsp;<em>their first week.</em></>}
-        description="A specialist will show you the CRM Guide and how new-hire onboarding actually works inside Groundwork."
+        title={<>Help a new hire find their&nbsp;<em>footing.</em></>}
+        description="Book a walkthrough call, or click through the sample workspace at /explore first."
         secondaryHref="/start"
         secondaryLabel="Start here"
       />

@@ -1,5 +1,7 @@
 import { Hono } from 'hono'
 import { secureHeaders } from 'hono/secure-headers'
+import type { Context } from 'hono'
+import { checkAndIncrementRateLimit } from './lib/chat/db'
 import { HomePage } from './pages/home'
 import { ProductHubPage } from './pages/product/hub'
 import { MyDayPage } from './pages/product/my-day'
@@ -21,8 +23,9 @@ import { SalesRepsPage } from './pages/roles/sales-reps'
 import { ForemenPage } from './pages/roles/foremen'
 import { LaborersPage } from './pages/roles/laborers'
 import { PricingPage } from './pages/pricing'
+import { PRICING_BUNDLE_JS } from './generated/pricing-bundle'
+import { PRICING_PUBLISHED } from './lib/pricing'
 import { CustomersPage } from './pages/customers'
-import { CaseStudiesPage } from './pages/case-studies'
 import { ResourcesPage } from './pages/resources'
 import { InteractiveDemoPage } from './pages/interactive-demo'
 import { AcademyHubPage } from './pages/academy/hub'
@@ -32,6 +35,7 @@ import { AcademyFinancialLiteracyPage } from './pages/academy/financial-literacy
 import { AcademyCrmGuidePage } from './pages/academy/crm-guide'
 import { FAQPage } from './pages/faq'
 import { SecurityPage } from './pages/security'
+import { PrivacyPage, TermsPage } from './pages/legal'
 import { AboutPage } from './pages/about'
 import { ContactPage } from './pages/contact'
 import { DemoPage } from './pages/demo'
@@ -40,6 +44,10 @@ import { SignupPage } from './pages/signup'
 import { LoginPage } from './pages/login'
 import { DownloadPage } from './pages/download'
 import { NotFoundPage } from './pages/not-found'
+import { ProductsPage } from './pages/products/index'
+import { WinterPage } from './pages/products/winter'
+import { ConnectPage } from './pages/products/connect'
+import { AIPage } from './pages/products/ai'
 import { BlogIndexPage } from './pages/blog/index'
 import { DiscoveryCallFrameworkPost } from './pages/blog/discovery-call-framework'
 import { DispatchBoardLeadershipToolPost } from './pages/blog/dispatch-board-leadership-tool'
@@ -56,6 +64,26 @@ import type { ChatEnvBindings } from './lib/chat/config'
 type AppBindings = Bindings & ChatEnvBindings
 
 const app = new Hono<{ Bindings: AppBindings }>()
+
+// Canonical host + preview protection (MKT-09/MKT-10).
+// - www.groundwork-crm.info 301s to the apex, keeping path + query.
+// - Any host other than the production apex (pages.dev aliases, preview
+//   branch deploys like <branch>.groundwork-crm-marketing.pages.dev, local
+//   dev) gets X-Robots-Tag: noindex so previews never compete in search.
+// Exported for tests.
+export const PRODUCTION_HOST = 'groundwork-crm.info'
+app.use('*', async (c, next) => {
+  const url = new URL(c.req.url)
+  if (url.hostname === `www.${PRODUCTION_HOST}`) {
+    url.hostname = PRODUCTION_HOST
+    url.protocol = 'https:'
+    return c.redirect(url.toString(), 301)
+  }
+  await next()
+  if (url.hostname !== PRODUCTION_HOST) {
+    c.header('X-Robots-Tag', 'noindex, nofollow')
+  }
+})
 
 // Security headers — applied to every response. CSP allowlist is deliberately
 // narrow and hand-matched to this site's actual external resources (checked
@@ -105,6 +133,50 @@ const NOTIFY_FROM = 'notifications@groundwork-crm.com'
 // Both forms post JSON here. We validate required fields, then relay to SendGrid
 // (server-side only — the API key is a Cloudflare secret, never exposed to the browser).
 
+// Shared protections for the three lead forms (MKT-07):
+//  1. Honeypot: a visually hidden "website" field humans never fill. Bots
+//     that do get a normal-looking success and nothing is sent.
+//  2. Per-IP rate limit (5 submissions / 10 min) when the D1 binding exists.
+//  3. Preview/non-production hosts never send real email: they return a
+//     synthetic success flagged preview:true, so previews and synthetic test
+//     submissions can't reach the real inbox.
+// Returns a Response to short-circuit with, or null to continue.
+const FORM_RATE_LIMIT = { max: 5, windowMs: 10 * 60 * 1000 }
+// Server-side validation shared by the three lead forms (MKT-07): field
+// types, email format and lengths. Error messages never echo the input.
+const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/
+function invalidLead(data: Record<string, unknown>, longField?: string): string | null {
+  for (const [k, v] of Object.entries(data)) {
+    if (v !== undefined && v !== null && typeof v !== 'string') return 'Invalid field type'
+    if (typeof v === 'string' && v.length > (k === longField ? 5000 : 200)) return 'A field is too long'
+  }
+  if (!EMAIL_RE.test(String(data.email ?? '').trim())) return 'Please enter a valid email address'
+  return null
+}
+const oneLine = (v: string) => v.replace(/[\r\n]+/g, ' ').slice(0, 120)
+
+async function guardForm(c: Context, data: Record<string, unknown>, form: string): Promise<Response | null> {
+  if (typeof data.website === 'string' && data.website.trim() !== '') {
+    return c.json({ ok: true })
+  }
+  const env = c.env as { DB?: D1Database }
+  if (env.DB) {
+    const ip = c.req.header('CF-Connecting-IP') || 'unknown'
+    try {
+      const limit = await checkAndIncrementRateLimit(env.DB, `form:${form}:${ip}`, FORM_RATE_LIMIT.max, FORM_RATE_LIMIT.windowMs)
+      if (!limit.allowed) {
+        return c.json({ ok: false, error: 'Too many submissions. Please wait a few minutes or email us directly.' }, 429)
+      }
+    } catch {
+      // Fail open: a rate-limit storage problem must never drop a real lead.
+    }
+  }
+  if (new URL(c.req.url).hostname !== PRODUCTION_HOST) {
+    return c.json({ ok: true, preview: true })
+  }
+  return null
+}
+
 app.post('/api/demo-request', async (c) => {
   const { env } = c
   let data: Record<string, unknown>
@@ -124,6 +196,8 @@ app.post('/api/demo-request', async (c) => {
   if (!firstName || !lastName || !email || !company || !trade || !teamSize) {
     return c.json({ ok: false, error: 'Missing required fields' }, 400)
   }
+  const invalid = invalidLead(data)
+  if (invalid) return c.json({ ok: false, error: invalid }, 400)
 
   const text = [
     `New demo request from the marketing site.`,
@@ -135,19 +209,22 @@ app.post('/api/demo-request', async (c) => {
     `Team size: ${teamSize}`,
   ].join('\n')
 
+  const guarded = await guardForm(c, data, 'demo')
+  if (guarded) return guarded
+
   const result = await sendMail({
     apiKey: env.SENDGRID_API_KEY,
     to: NOTIFY_TO,
     from: NOTIFY_FROM,
     fromName: 'Groundwork Website',
     replyTo: email,
-    subject: `New demo request — ${company}`,
+    subject: `New demo request — ${oneLine(company)}`,
     text,
   })
 
   if (!result.ok) {
-    console.error('SendGrid demo-request error', result.status, result.error)
-    return c.json({ ok: false, error: 'Failed to send. Please try again or email tyler@groundwork-crm.com directly.' }, 502)
+    console.error('SendGrid demo-request error', result.status) // status only: the provider error can echo addresses
+    return c.json({ ok: false, error: 'Failed to send. Please try again or email contact@groundwork-crm.com directly.' }, 502)
   }
 
   return c.json({ ok: true })
@@ -170,6 +247,8 @@ app.post('/api/contact', async (c) => {
   if (!name || !email || !topic || !message) {
     return c.json({ ok: false, error: 'Missing required fields' }, 400)
   }
+  const invalid = invalidLead(data, 'message')
+  if (invalid) return c.json({ ok: false, error: invalid }, 400)
 
   const text = [
     `New contact form message from the marketing site.`,
@@ -182,19 +261,22 @@ app.post('/api/contact', async (c) => {
     message,
   ].join('\n')
 
+  const guarded = await guardForm(c, data, 'contact')
+  if (guarded) return guarded
+
   const result = await sendMail({
     apiKey: env.SENDGRID_API_KEY,
     to: NOTIFY_TO,
     from: NOTIFY_FROM,
     fromName: 'Groundwork Website',
     replyTo: email,
-    subject: `New contact form message — ${name} (${topic})`,
+    subject: `New contact form message — ${oneLine(name)} (${oneLine(topic)})`,
     text,
   })
 
   if (!result.ok) {
-    console.error('SendGrid contact error', result.status, result.error)
-    return c.json({ ok: false, error: 'Failed to send. Please try again or email tyler@groundwork-crm.com directly.' }, 502)
+    console.error('SendGrid contact error', result.status)
+    return c.json({ ok: false, error: 'Failed to send. Please try again or email contact@groundwork-crm.com directly.' }, 502)
   }
 
   return c.json({ ok: true })
@@ -219,6 +301,8 @@ app.post('/api/signup-request', async (c) => {
   if (!firstName || !lastName || !email || !company || !role) {
     return c.json({ ok: false, error: 'Missing required fields' }, 400)
   }
+  const invalid = invalidLead(data, 'notes')
+  if (invalid) return c.json({ ok: false, error: invalid }, 400)
 
   const text = [
     `New pilot access request from the marketing site.`,
@@ -230,19 +314,22 @@ app.post('/api/signup-request', async (c) => {
     ...(notes ? ['', 'Notes:', notes] : []),
   ].join('\n')
 
+  const guarded = await guardForm(c, data, 'signup')
+  if (guarded) return guarded
+
   const result = await sendMail({
     apiKey: env.SENDGRID_API_KEY,
     to: NOTIFY_TO,
     from: NOTIFY_FROM,
     fromName: 'Groundwork Website',
     replyTo: email,
-    subject: `New pilot access request — ${company}`,
+    subject: `New pilot access request — ${oneLine(company)}`,
     text,
   })
 
   if (!result.ok) {
-    console.error('SendGrid signup-request error', result.status, result.error)
-    return c.json({ ok: false, error: 'Failed to send. Please try again or email tyler@groundwork-crm.com directly.' }, 502)
+    console.error('SendGrid signup-request error', result.status)
+    return c.json({ ok: false, error: 'Failed to send. Please try again or email contact@groundwork-crm.com directly.' }, 502)
   }
 
   return c.json({ ok: true })
@@ -261,6 +348,13 @@ app.post('/api/signup-request', async (c) => {
 // the real-product redirect endpoints (/app, /workspace), and old /solutions
 // redirect paths — none of those are pages search engines should index.
 const SITE_ORIGIN = 'https://groundwork-crm.info'
+
+// Release marker (MKT-10). Used by deploy.yml's post-deploy smoke check and by
+// anyone verifying which commit is live. No secrets, no request data.
+app.get('/version.json', (c) => {
+  c.header('Cache-Control', 'no-store')
+  return c.json({ sha: typeof __BUILD_SHA__ === 'string' ? __BUILD_SHA__ : 'unknown', built: typeof __BUILD_TIME__ === 'string' ? __BUILD_TIME__ : 'unknown' })
+})
 
 app.get('/robots.txt', (c) =>
   c.text(
@@ -281,6 +375,9 @@ app.get('/sitemap.xml', (c) => {
     '/product/admin',
     '/product/mobile',
     '/product/platform',
+    '/products',
+    '/products/connect',
+    '/products/ai',
     '/features',
     '/trades',
     '/multi-crew-ops',
@@ -292,7 +389,6 @@ app.get('/sitemap.xml', (c) => {
     '/roles/laborers',
     '/pricing',
     '/customers',
-    '/case-studies',
     '/resources',
     '/blog',
     '/blog/discovery-call-framework',
@@ -310,6 +406,8 @@ app.get('/sitemap.xml', (c) => {
     '/academy/crm-guide',
     '/faq',
     '/security',
+    '/privacy',
+    '/terms',
     '/about',
     '/contact',
     '/demo',
@@ -324,6 +422,19 @@ ${urls.map((p) => `  <url><loc>${SITE_ORIGIN}${p}</loc></url>`).join('\n')}
 
   return c.text(body, 200, { 'Content-Type': 'application/xml' })
 })
+
+// Product family (MKT-02/04).
+app.get('/products', (c) => c.html(<ProductsPage />))
+// Snow & ice operations: private preview only. The name "Groundwork Winter" has
+// not completed trademark review (owner, 2026-12-15), so production answers
+// 404, previews are noindex, and nothing public links here.
+app.get('/products/winter', (c) =>
+  new URL(c.req.url).hostname === PRODUCTION_HOST ? c.notFound() : c.html(<WinterPage />)
+)
+app.get('/products/connect', (c) => c.html(<ConnectPage />))
+app.get('/products/ai', (c) => c.html(<AIPage />))
+// The old admin link pointed at /platform; the family overview is its home now.
+app.get('/platform', (c) => c.redirect('/products', 301))
 
 app.get('/', (c) => c.html(<HomePage />))
 app.get('/product', (c) => c.html(<ProductHubPage />))
@@ -348,9 +459,18 @@ app.get('/roles/office-managers', (c) => c.html(<OfficeManagersPage />))
 app.get('/roles/sales-reps', (c) => c.html(<SalesRepsPage />))
 app.get('/roles/foremen', (c) => c.html(<ForemenPage />))
 app.get('/roles/laborers', (c) => c.html(<LaborersPage />))
-app.get('/pricing', (c) => c.html(<PricingPage />))
+// Draft pricing math for the test-mode calculator. Never served on production
+// while pricing is unpublished (owner direction 2026-12-15).
+app.get('/draft/pricing.js', (c) => {
+  if (new URL(c.req.url).hostname === PRODUCTION_HOST || PRICING_PUBLISHED) return c.notFound()
+  return c.body(PRICING_BUNDLE_JS, 200, {
+    'content-type': 'application/javascript; charset=utf-8',
+    'cache-control': 'no-store',
+    'x-robots-tag': 'noindex, nofollow',
+  })
+})
+app.get('/pricing', (c) => c.html(<PricingPage testMode={new URL(c.req.url).hostname !== PRODUCTION_HOST} />))
 app.get('/customers', (c) => c.html(<CustomersPage />))
-app.get('/case-studies', (c) => c.html(<CaseStudiesPage />))
 app.get('/resources', (c) => c.html(<ResourcesPage />))
 app.get('/blog', (c) => c.html(<BlogIndexPage />))
 app.get('/blog/discovery-call-framework', (c) => c.html(<DiscoveryCallFrameworkPost />))
@@ -368,6 +488,8 @@ app.get('/academy/financial-literacy', (c) => c.html(<AcademyFinancialLiteracyPa
 app.get('/academy/crm-guide', (c) => c.html(<AcademyCrmGuidePage />))
 app.get('/faq', (c) => c.html(<FAQPage />))
 app.get('/security', (c) => c.html(<SecurityPage />))
+app.get('/privacy', (c) => c.html(<PrivacyPage />))
+app.get('/terms', (c) => c.html(<TermsPage />))
 app.get('/about', (c) => c.html(<AboutPage />))
 app.get('/contact', (c) => c.html(<ContactPage />))
 app.get('/demo', (c) => c.html(<DemoPage />))
@@ -378,6 +500,8 @@ app.get('/download', (c) => c.html(<DownloadPage />))
 
 // Redirect rules from the design handoff
 app.get('/book-demo', (c) => c.redirect('/demo', 301))
+// MKT-01: the fictional case studies were removed; keep the URL working.
+app.get('/case-studies', (c) => c.redirect('/customers#stories', 301))
 app.get('/info', (c) => c.redirect('/', 301))
 
 // Redirects from the old /solutions structure (renamed to /trades — see
@@ -411,5 +535,16 @@ app.route('/', adminRoutes)
 // bookmarks, broken external links). Still returns a real 404 status so
 // crawlers/monitoring treat it correctly — only the body is upgraded.
 app.notFound((c) => c.html(<NotFoundPage />, 404))
+
+// Unexpected errors: a plain, noindex 500 with no stack trace or request data.
+// Only the error name and path are logged (never the body, which may hold PII).
+app.onError((err, c) => {
+  console.error('unhandled', err?.name ?? 'Error', new URL(c.req.url).pathname)
+  if (c.req.path.startsWith('/api/')) return c.json({ ok: false, error: 'Something went wrong. Please try again.' }, 500)
+  return c.html(
+    '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><title>Something went wrong — Groundwork CRM</title><link rel="stylesheet" href="/static/styles.css"></head><body><main id="main" style="max-width:640px;margin:80px auto;padding:0 24px"><h1>Something went wrong.</h1><p>Please try again in a moment, or go back to the <a href="/">home page</a>. If it keeps happening, email <a href="mailto:support@groundwork-crm.com">support@groundwork-crm.com</a>.</p></main></body></html>',
+    500
+  )
+})
 
 export default app

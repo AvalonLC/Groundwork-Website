@@ -1,0 +1,287 @@
+// Whole-site route / link / claim / metadata tests (MKT-09, MKT-11).
+// Runs against the BUILT Worker (dist/_worker.js) in-process — no server,
+// no network. Run `npm run build` first (npm run test:site does both).
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+
+const worker = (await import('../../dist/_worker.js')).default
+const banned = JSON.parse(readFileSync(new URL('../claims/banned.json', import.meta.url), 'utf8'))
+const PROD = 'https://groundwork-crm.info'
+const env = {} // no DB, no SendGrid: forms must not send, chat must 503
+const ctx = { waitUntil() {}, passThroughOnException() {} }
+
+async function get(path, origin = PROD, init = {}) {
+  return worker.fetch(new Request(origin + path, { redirect: 'manual', ...init }), env, ctx)
+}
+const strip = (html) =>
+  html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ')
+
+const sitemap = await (await get('/sitemap.xml')).text()
+const PATHS = [...sitemap.matchAll(/<loc>https:\/\/groundwork-crm\.info([^<]*)<\/loc>/g)].map((m) => m[1] || '/')
+const EXTRA = ['/login', '/start', '/signup', '/download']
+const pages = new Map()
+for (const p of [...PATHS, ...EXTRA]) {
+  const r = await get(p)
+  pages.set(p, { status: r.status, headers: r.headers, html: await r.text() })
+}
+
+test('sitemap lists a reasonable set of pages', () => {
+  assert.ok(PATHS.length >= 40, `only ${PATHS.length} paths in sitemap`)
+  assert.ok(!PATHS.includes('/case-studies'), 'redirected URL must not be in the sitemap')
+})
+
+test('every sitemap and utility route returns 200', () => {
+  for (const [p, r] of pages) assert.equal(r.status, 200, `${p} → ${r.status}`)
+})
+
+test('no page contains a banned (unverified) claim', () => {
+  const problems = []
+  for (const [p, r] of pages) {
+    const text = strip(r.html)
+    for (const b of banned) if (new RegExp(b.pattern, 'i').test(text)) problems.push(`${p}: ${b.id} — ${b.why}`)
+  }
+  assert.deepEqual(problems, [])
+})
+
+test('every page has a title, description, canonical and exactly one h1', () => {
+  const problems = []
+  for (const [p, r] of pages) {
+    const h = r.html
+    if (!/<title>[^<]{5,}<\/title>/.test(h)) problems.push(`${p}: missing title`)
+    if (!/<meta name="description" content="[^"]{20,}"/.test(h)) problems.push(`${p}: missing description`)
+    if (!h.includes(`<link rel="canonical" href="${PROD}${p === '/' ? '/' : p}"`)) problems.push(`${p}: canonical`)
+    const h1s = (h.match(/<h1[\s>]/g) || []).length
+    if (h1s !== 1) problems.push(`${p}: ${h1s} h1 elements`)
+    for (const img of h.match(/<img\b[^>]*>/g) || []) if (!/\salt=/.test(img)) problems.push(`${p}: img without alt`)
+  }
+  assert.deepEqual(problems, [])
+})
+
+test('every internal link resolves (200 or 301 to a 200)', async () => {
+  const targets = new Set()
+  for (const [, r] of pages)
+    for (const m of r.html.matchAll(/href="(\/[^"#?]*)/g)) if (!m[1].startsWith('/static/')) targets.add(m[1])
+  const broken = []
+  for (const t of targets) {
+    let r = await get(t)
+    if (r.status === 301) {
+      const loc = new URL(r.headers.get('location'), PROD)
+      if (loc.origin !== PROD) continue // product handoff (groundwork-crm.com)
+      r = await get(loc.pathname)
+    }
+    if (r.status !== 200) broken.push(`${t} → ${r.status}`)
+  }
+  assert.deepEqual(broken, [])
+})
+
+test('no dead "#" links in navigation, footer or CTAs', () => {
+  const problems = []
+  for (const [p, r] of pages) if (/<a[^>]+href="#"/.test(r.html)) problems.push(p)
+  assert.deepEqual(problems, [])
+})
+
+test('structured data has no ratings, reviews or offers', () => {
+  for (const [p, r] of pages) {
+    for (const m of r.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      const json = m[1]
+      assert.doesNotThrow(() => JSON.parse(json), `${p}: invalid JSON-LD`)
+      assert.ok(!/aggregateRating|"review"|"offers"/i.test(json), `${p}: rating/review/offer in JSON-LD`)
+    }
+  }
+})
+
+test('legacy URLs keep working via 301', async () => {
+  for (const [from, to] of [['/case-studies', '/customers'], ['/book-demo', '/demo'], ['/solutions', '/trades'], ['/solutions/landscaping', '/trades/landscaping']]) {
+    const r = await get(from)
+    assert.equal(r.status, 301, from)
+    assert.ok(r.headers.get('location').includes(to), `${from} → ${r.headers.get('location')}`)
+  }
+})
+
+test('www redirects to the apex over https; previews are noindex; production is indexable', async () => {
+  const w = await get('/pricing?x=1', 'https://www.groundwork-crm.info')
+  assert.equal(w.status, 301)
+  assert.equal(w.headers.get('location'), 'https://groundwork-crm.info/pricing?x=1')
+  const prev = await get('/', 'https://pr-12.groundwork-crm-marketing.pages.dev')
+  assert.match(prev.headers.get('x-robots-tag') || '', /noindex/)
+  assert.equal(pages.get('/').headers.get('x-robots-tag'), null)
+})
+
+test('release marker is served without caching', async () => {
+  const r = await get('/version.json')
+  assert.equal(r.status, 200)
+  const j = await r.json()
+  assert.ok(typeof j.sha === 'string' && j.sha.length > 0)
+  assert.match(r.headers.get('cache-control') || '', /no-store/)
+})
+
+test('login page never asks for a password on the marketing domain', () => {
+  const h = pages.get('/login').html
+  assert.ok(!/type="password"/.test(h), 'password field on marketing site')
+  assert.ok(h.includes('href="https://groundwork-crm.com"'))
+})
+
+test('pricing is unpublished on production: no prices, no calculator, no draft bundle', async () => {
+  const h = pages.get('/pricing').html
+  assert.ok(!h.includes('data-pricing-calc'), 'calculator rendered on production')
+  assert.ok(!h.includes('/draft/pricing.js'), 'draft pricing bundle referenced on production')
+  assert.match(strip(h), /pricing isn.t published yet/i)
+  assert.ok(h.includes('mailto:contact@groundwork-crm.com'))
+  const draft = await get('/draft/pricing.js')
+  assert.equal(draft.status, 404)
+  // No plan price, per-user rate or AI package price on any public page.
+  // (Sample-data amounts such as "$340/visit" in product mocks are fine.)
+  const price = /\$\s?\d[\d,]*(\.\d+)?\s*(\/|per\s)\s*(mo|month|user|seat)\b/i
+  const problems = []
+  for (const [p, r] of pages) if (price.test(strip(r.html))) problems.push(`${p}: ${strip(r.html).match(price)[0]}`)
+  for (const [p, r] of pages) if (/data-pricing-calc|\/static\/pricing\.js|\/draft\/pricing\.js/.test(r.html)) problems.push(`${p}: pricing script`)
+  assert.deepEqual(problems, [])
+})
+
+test('preview pricing shows the draft calculator in test mode, with real totals', async () => {
+  const PREVIEW = 'https://pr-4.groundwork-crm-marketing.pages.dev'
+  const r = await get('/pricing', PREVIEW)
+  const h = await r.text()
+  assert.match(strip(h), /Test mode/)
+  assert.match(strip(h), /not an offer/i)
+  assert.match(h, /<script src="\/draft\/pricing\.js\?v=[^"]+"><\/script>/)
+  const totals = [...h.matchAll(/data-calc-total[^>]*>([^<]*)</g)].map((m) => m[1])
+  assert.equal(totals.length, 3)
+  for (const t of totals) assert.notEqual(t, '$0')
+  assert.ok(!/AI (package|allowance)|actions\/mo|data-calc-ai/i.test(h), 'AI allowance in the draft calculator')
+  const js = await get('/draft/pricing.js', PREVIEW)
+  assert.equal(js.status, 200)
+  assert.match(js.headers.get('content-type'), /javascript/)
+  assert.match(await js.text(), /GroundworkPricing/)
+})
+
+test('only the approved contact addresses are published', async () => {
+  const allowed = new Set(['contact', 'support', 'security', 'billing'])
+  const problems = []
+  const check = (where, text) => {
+    for (const m of text.matchAll(/([a-z0-9._-]+)@groundwork-crm\.(com|info)/gi)) if (!allowed.has(m[1].toLowerCase())) problems.push(`${where}: ${m[0]}`)
+  }
+  for (const [p, r] of pages) check(p, r.html)
+  for (const f of ['site.js', 'chat-widget.js']) check(f, readFileSync(new URL(`../../public/static/${f}`, import.meta.url), 'utf8'))
+  assert.deepEqual(problems, [])
+  const contact = strip(pages.get('/contact').html)
+  for (const a of allowed) assert.ok(contact.includes(`${a}@groundwork-crm.com`), `/contact is missing ${a}@`)
+})
+
+test('privacy and terms are linked from every page and make no unverified promises', () => {
+  for (const [p, r] of pages) {
+    assert.ok(r.html.includes('href="/privacy"'), `${p}: no privacy link`)
+    assert.ok(r.html.includes('href="/terms"'), `${p}: no terms link`)
+  }
+  for (const p of ['/privacy', '/terms']) {
+    const t = strip(pages.get(p).html)
+    assert.match(t, /under legal review/i)
+    assert.ok(!/SOC ?2|ISO ?27001|HIPAA|GDPR[- ]compliant|99\.\d+ ?%|uptime|AES-?256|deleted (within|after) \d+/i.test(t), `${p}: unverified claim`)
+  }
+  const privacy = strip(pages.get('/privacy').html)
+  assert.match(privacy, /does not set cookies/)
+  assert.match(privacy, /Cloudflare Web Analytics/)
+  assert.match(privacy, /OpenAI/)
+  assert.match(privacy, /SendGrid/)
+})
+
+test('site assistant widget offers no price estimates or savings figures', () => {
+  const js = readFileSync(new URL('../../public/static/chat-widget.js', import.meta.url), 'utf8')
+  const ctx = js.slice(js.indexOf('var PAGE_CONTEXT'), js.indexOf('// Smarter chip suggestions'))
+  assert.ok(ctx.length > 200)
+  assert.ok(!/estimate (pricing|my|a real)|pricing estimate|time savings|save your team|compare (growth|plans|two plans)/i.test(ctx), 'pricing/savings chip or welcome')
+})
+
+test('forms: server validation rejects bad email, wrong types and oversize fields without echoing input', async () => {
+  const headers = { 'content-type': 'application/json' }
+  const base = { name: 'Synthetic Test', email: 'qa@example.invalid', topic: 'Other', message: 'synthetic' }
+  const cases = [
+    { ...base, email: 'not-an-email' },
+    { ...base, email: { $gt: '' } },
+    { ...base, name: 'x'.repeat(201) },
+    { ...base, message: 'x'.repeat(5001) },
+  ]
+  for (const body of cases) {
+    const r = await get('/api/contact', PROD, { method: 'POST', headers, body: JSON.stringify(body) })
+    assert.equal(r.status, 400, JSON.stringify(body).slice(0, 60))
+    const j = await r.json()
+    assert.equal(j.ok, false)
+    assert.ok(!JSON.stringify(j).includes('not-an-email') && !JSON.stringify(j).includes('xxxx'), 'error echoes input')
+  }
+  const demo = await get('/api/demo-request', PROD, { method: 'POST', headers, body: JSON.stringify({ firstName: 'A', lastName: 'B', email: 'bad', company: 'C', trade: 'T', teamSize: '1-5' }) })
+  assert.equal(demo.status, 400)
+  const signup = await get('/api/signup-request', PROD, { method: 'POST', headers, body: JSON.stringify({ firstName: 'A', lastName: 'B', email: 'bad', company: 'C', role: 'Owner' }) })
+  assert.equal(signup.status, 400)
+})
+
+test('404 page is noindex and returns 404', async () => {
+  const r = await get('/definitely-not-a-page')
+  assert.equal(r.status, 404)
+  assert.match(await r.text(), /<meta name="robots" content="noindex/)
+})
+
+test('forms: honeypot drops silently; preview host never sends; production without key fails safely', async () => {
+  const body = JSON.stringify({ name: 'Synthetic Test', email: 'qa@example.invalid', topic: 'Other', message: 'synthetic' })
+  const headers = { 'content-type': 'application/json' }
+  const hp = await get('/api/contact', PROD, { method: 'POST', headers, body: JSON.stringify({ ...JSON.parse(body), website: 'http://spam' }) })
+  assert.deepEqual(await hp.json(), { ok: true })
+  const prev = await get('/api/contact', 'https://pr-1.groundwork-crm-marketing.pages.dev', { method: 'POST', headers, body })
+  assert.deepEqual(await prev.json(), { ok: true, preview: true })
+  const missing = await get('/api/contact', PROD, { method: 'POST', headers, body: JSON.stringify({ email: 'x@example.invalid' }) })
+  assert.equal(missing.status, 400)
+})
+
+test('chat answers 503 (not a crash) when no database is bound, as on previews', async () => {
+  const r = await get('/api/chat', PROD, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sessionId: 'abcdefgh123', message: 'hi' }) })
+  assert.equal(r.status, 503)
+})
+
+test('homepage carries the approved MKT-03 headline and the product family', () => {
+  const home = strip(pages.get('/').html)
+  assert.ok(home.includes('Run your service business in one place.'))
+  assert.ok(home.includes('Manage customers, estimates, schedules, crews and job costs in one connected workspace. Keep the tools your business already relies on.'))
+  for (const name of ['Groundwork CRM', 'Groundwork Finance', 'Groundwork Connect', 'Groundwork AI']) {
+    assert.ok(home.includes(name), `homepage lists ${name}`)
+  }
+})
+
+test('product pages state their status; held products stay private', async () => {
+  for (const p of ['/products', '/products/connect', '/products/ai']) assert.ok(PATHS.includes(p), `${p} in sitemap`)
+  const ai = strip(pages.get('/products/ai').html)
+  assert.match(ai, /In development/)
+  assert.match(ai, /no AI model needed/i)
+  // Sites and Exchange stay off the public site until approved and verified (issue #3).
+  for (const [p, r] of pages) assert.ok(!/Groundwork (Sites|Exchange)\b/.test(strip(r.html)), `${p} must not advertise Sites or Exchange`)
+  // "Groundwork Winter" has not cleared trademark review: no public page names or links it.
+  for (const [p, r] of pages) {
+    assert.ok(!/Winter/.test(strip(r.html)) || p.startsWith('/trades/'), `${p} must not mention Winter`)
+    assert.ok(!r.html.includes('/products/winter'), `${p} must not link the held Winter preview`)
+  }
+  assert.ok(!PATHS.includes('/products/winter'), 'held page must not be in the sitemap')
+  assert.equal((await get('/products/winter')).status, 404, 'held page is 404 on production')
+  const preview = await get('/products/winter', 'https://pr-1.groundwork-crm-marketing.pages.dev')
+  assert.equal(preview.status, 200)
+  const html = await preview.text()
+  assert.match(html, /<meta name="robots" content="noindex, nofollow"/)
+  assert.ok(!/Groundwork Winter/.test(strip(html)), 'preview uses the working name only')
+  assert.match(strip(html), /Currently being tested in a private landscape and snow-operations pilot/)
+})
+
+test('old platform URLs redirect into the product family', async () => {
+  for (const [from, to] of [['/platform', '/products']]) {
+    const r = await get(from)
+    assert.equal(r.status, 301, from)
+    assert.ok((r.headers.get('location') || '').endsWith(to), `${from} → ${r.headers.get('location')}`)
+  }
+})
+
+test('CSS and JS URLs carry the build version (no old/new asset mixing during rollout)', () => {
+  const h = pages.get('/').html
+  for (const a of ['/static/styles.css', '/static/site.js', '/static/chat-widget.js']) assert.match(h, new RegExp(a.replace(/\./g, '\\.') + '\\?v=[A-Za-z0-9]+'), a)
+})
+
+test('malformed JSON bodies are rejected with 400', async () => {
+  const r = await get('/api/contact', PROD, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{"broken' })
+  assert.equal(r.status, 400)
+})

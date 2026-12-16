@@ -17,8 +17,7 @@ export function BlogIndexPage() {
           </h1>
           <p class="lede">
             Writing about running service businesses well — process, people, systems, and the software that
-            supports the work. Written by the team that built Groundwork, most of whom ran crews before they
-            wrote a line of it.
+            supports the work. Written by the Groundwork team.
           </p>
         </div>
       </section>
@@ -44,7 +43,7 @@ export function BlogIndexPage() {
 
       <CTABand
         title={<>Prefer to see the software in&nbsp;action?</>}
-        description="A specialist will show you how Groundwork solves the problems this writing is talking about."
+        description="Book a walkthrough call, or click through the sample workspace first."
         secondaryHref="/start"
         secondaryLabel="Start here"
       />

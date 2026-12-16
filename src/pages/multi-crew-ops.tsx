@@ -6,7 +6,7 @@ import { SubpageHero, CTABand, SplitList, RelatedCards } from '../components/Blo
 // /solutions/multi-crew-teams) to its own top-level route.
 export function MultiCrewOpsPage() {
   const reps = [
-    { name: 'Tyler', value: '6', tag: '2 od', tagColor: 'var(--gw-red-500)' },
+    { name: 'Alex', value: '6', tag: '2 od', tagColor: 'var(--gw-red-500)' },
     { name: 'Marcus', value: '21', tag: '3 od', tagColor: 'var(--gw-red-500)' },
     { name: 'Angela', value: '14', tag: 'clean', tagColor: 'var(--gw-green-500)' },
     { name: 'Rita', value: '8', tag: '1 od', tagColor: 'var(--gw-red-500)' },
@@ -16,15 +16,15 @@ export function MultiCrewOpsPage() {
 
   return (
     <Layout
-      title="Multi-crew &amp; multi-location ops — Groundwork CRM"
-      description="Multi-role, multi-location teams — Groundwork's role-based structure was designed for exactly this."
+      title="Multi-crew ops — Groundwork CRM"
+      description="Multi-role, multi-crew teams — Groundwork's role-based workspaces give each person the screens for their job."
       path="/multi-crew-ops"
     >
       <SubpageHero
         eyebrow="Multi-crew &amp; ops at scale"
         title={<>Every seat sees their layer of the same&nbsp;<em style="font-style: italic; color: var(--gw-forest-700);">reality.</em></>}
-        lede="When you have office managers coordinating sales reps who feed foremen who lead laborers — Groundwork's role-based structure was designed for this. Everyone sees their layer. No one sees more or less than they should."
-        primaryLabel="Book an ops-scale demo"
+        lede="When you have office managers coordinating sales reps who feed foremen who lead laborers — Groundwork's role-based workspaces were designed for this. Each person lands on the screens for their job, with permissions enforced on the server."
+        primaryLabel="Book a walkthrough"
         secondaryHref="/features"
         secondaryLabel="See all features"
       />
@@ -36,23 +36,23 @@ export function MultiCrewOpsPage() {
             <h2 style="margin-top: 20px;">The controls you need when the org chart gets deep.</h2>
             <p class="lede">
               Once you're past 15 people and 3 crews, coordination cost dominates. Groundwork gives managers the
-              levers to run a real operation — team views, region roll-ups, approval queues, and audit.
+              basics to run a real operation: role permissions, a lane per crew, team follow-ups and an activity history.
             </p>
             <SplitList
               items={[
-                { num: '→', title: 'Screen-level permissions', body: 'Five default roles across office, sales, and field.' },
-                { num: '→', title: 'Team View', body: "Every rep's day, every crew's status — one screen." },
-                { num: '→', title: 'Multi-location filtering', body: 'Filter by region, branch, or crew home base.' },
-                { num: '→', title: 'Business Pulse with regional roll-up', body: 'Owner sees the whole. Region GMs see theirs.' },
-                { num: '→', title: 'Approval queue', body: 'Estimates, change orders, and refunds gated by approver.' },
-                { num: '→', title: 'Audit log', body: 'Compliance-grade record of every change.' },
+                { num: '→', title: 'Role permissions', body: 'Owners, office managers, sales reps, estimators, foremen and crew members, enforced on the server.' },
+                { num: '→', title: 'A lane per crew', body: 'The schedule board shows every crew\u2019s week, with drag-and-drop and capacity.' },
+                { num: '→', title: 'Team follow-ups', body: 'See each rep\u2019s due and overdue tasks, and a coach view that flags deals going quiet.' },
+                { num: '→', title: 'Batch timesheet approval', body: 'Crews clock in against the job; the office approves timesheets in batches.' },
+                { num: '→', title: 'End-of-day reports', body: 'Your own questions, answered by each crew before clock-out.' },
+                { num: '→', title: 'Activity history', body: 'Key changes such as estimate edits and permission changes are recorded.' },
               ]}
             />
           </div>
           <div class="pm" style="grid-template-columns: 1fr; box-shadow: var(--shadow-lg); min-height: 460px;">
-            <main class="pm-main">
+            <div class="pm-main" role="group" aria-label="Sample workspace preview, fictional data" tabindex={0}>
               <div class="pm-title-row">
-                <div class="pm-title">Team View <small>THIS WEEK · 6 REPS · 3 CREWS · 2 LOCATIONS</small></div>
+                <div class="pm-title">Team View <small>THIS WEEK · 6 REPS · 3 CREWS · SAMPLE DATA</small></div>
               </div>
               <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-bottom: 12px;">
                 {reps.map((r) => (
@@ -77,13 +77,14 @@ export function MultiCrewOpsPage() {
                 </div>
               </div>
               <div style="background: var(--gw-cream-200); border-radius: 8px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
-                <div style="font-size: 12.5px; font-weight: 600;">By region</div>
+                <div style="font-size: 12.5px; font-weight: 600;">Timesheets to approve</div>
                 <div style="display: flex; gap: 12px; font-size: 11px;">
-                  <span><strong>Northern VA</strong> · $312k · 62%</span>
-                  <span><strong>DC Metro</strong> · $170k · 38%</span>
+                  <span><strong>Crew A</strong> · 4</span>
+                  <span><strong>Crew B</strong> · 3</span>
+                  <span><strong>Crew C</strong> · 5</span>
                 </div>
               </div>
-            </main>
+            </div>
           </div>
         </div>
       </section>
@@ -91,7 +92,7 @@ export function MultiCrewOpsPage() {
       <RelatedCards
         items={[
           { href: '/trades', title: 'All trades', desc: 'See other trades we serve.' },
-          { href: '/product/admin', title: 'Admin', desc: 'The permission model, in detail.' },
+          { href: '/product/admin', title: 'Admin', desc: 'Roles and permissions, in detail.' },
           { href: '/roles', title: 'All roles', desc: 'Every seat, explained.' },
           { href: '/product/platform', title: 'Platform architecture', desc: 'How the pieces connect.' },
         ]}
@@ -100,7 +101,7 @@ export function MultiCrewOpsPage() {
       <CTABand
         eyebrow="Book a demo"
         title={<>Bring your org chart. We'll map it into&nbsp;Groundwork.</>}
-        description="A specialist will build your access matrix live in the demo."
+        description="On a walkthrough call we’ll go through which roles your team needs and what each one sees."
         primaryLabel="Book a demo"
         secondaryHref="/start"
         secondaryLabel="Start here"

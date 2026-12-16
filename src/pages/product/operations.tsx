@@ -23,20 +23,20 @@ export function OperationsPage() {
           <SplitContent
             eyebrow="Schedule & Dispatch"
             title="The whole week, one screen."
-            lede="Groundwork's scheduler shows crews across the week with drag-to-reschedule, capacity conflicts flagged inline, and one-click dispatch to Field Mode. No more calling foremen at 6am to tell them where to go."
+            lede="Groundwork's schedule board gives each crew a lane for the week. Drag jobs between days and crews, see each crew's capacity, and crews see their assigned work in Field Mode. Fewer 6am calls to tell foremen where to go."
           >
             <SplitList
               items={[
-                { num: '→', title: 'Calendar + crew view', body: "See every crew's week. Reschedule with a drag." },
-                { num: '→', title: 'Recurring services', body: 'Weekly, bi-weekly, monthly, and seasonal services on autopilot.' },
-                { num: '→', title: 'Dispatch to Field Mode', body: 'Foreman gets the route on their phone the moment you assign it.' },
-                { num: '→', title: 'Capacity conflicts', body: 'Overbook detection, weather delays, and travel time factored in.' },
+                { num: '→', title: 'Crew-by-crew week', body: "See each crew's week. Reschedule with a drag." },
+                { num: '→', title: 'Dispatch by crew', body: "See the day's jobs grouped by crew and assign work to the right people." },
+                { num: '→', title: 'Assigned work in Field Mode', body: 'Crews see their assigned work orders in Field Mode on their phone.' },
+                { num: '→', title: 'Crew capacity', body: 'Capacity from crew size and productive hours, plus a warning when equipment is booked on two jobs the same day.' },
               ]}
             />
           </SplitContent>
           <MockFrameWithLink panel="dispatch" label="Try the dispatch board yourself">
             <PMMain>
-              <PMTitleRow title="Dispatch Board" sub="WEEK OF JULY 7" />
+              <PMTitleRow title="Dispatch Board" sub="THIS WEEK · SAMPLE DATA" />
               <PMStats
                 stats={[
                   { label: 'Scheduled', value: '18' },
@@ -49,9 +49,9 @@ export function OperationsPage() {
                 <div class="pm-card">
                   <div class="pm-card-h">Crews <span class="chip">Today's dispatched jobs</span></div>
                   {[
-                    { crew: 'Crew A', label: 'Knesley · Pool Coping', status: '● On site 07:12', color: 'var(--gw-green-500)' },
-                    { crew: 'Crew B', label: 'Recurring maint. · 6 stops', status: '● En route', color: 'var(--gw-amber-500)' },
-                    { crew: 'Crew C', label: 'Patel · Hardscape', status: '● On site 07:45', color: 'var(--gw-green-500)' },
+                    { crew: 'Crew A', label: 'Ellison · Pool Coping', status: '● In progress', color: 'var(--gw-green-500)' },
+                    { crew: 'Crew B', label: 'Recurring maint. · 6 stops', status: '● Scheduled', color: '#946212' },
+                    { crew: 'Crew C', label: 'Patel · Hardscape', status: '● In progress', color: 'var(--gw-green-500)' },
                   ].map((row, i) => (
                     <div style={`display: flex; justify-content: space-between; padding: 8px 0; font-size: 12px;${i < 2 ? ' border-bottom: 1px solid var(--gw-cream-300);' : ''}`}>
                       <span><strong>{row.crew}</strong><br /><span style="color: var(--gw-ink-500); font-size: 11px;">{row.label}</span></span>
@@ -62,9 +62,9 @@ export function OperationsPage() {
                 <div class="pm-card">
                   <div class="pm-card-h">Activity Feed</div>
                   {[
-                    { text: 'Crew A checked in · Knesley', time: '07:12' },
-                    { text: 'Crew C checked in · Patel', time: '07:45' },
-                    { text: 'Crew B en route · Maint. stop 2 of 6', time: '08:10' },
+                    { text: 'Crew A clocked in · Ellison', time: '07:12' },
+                    { text: 'Crew C clocked in · Patel', time: '07:45' },
+                    { text: 'Crew B completed · Maint. stop 2 of 6', time: '08:10' },
                   ].map((row, i) => (
                     <div style={`padding: 8px 0; font-size: 11.5px; color: var(--gw-ink-700);${i < 2 ? ' border-bottom: 1px solid var(--gw-cream-300);' : ''}`}>
                       {row.text}
@@ -82,11 +82,11 @@ export function OperationsPage() {
         <div class="wrap split">
           <MockFrameWithLink panel="workorders" label="Try work orders yourself">
             <PMMain>
-              <PMTitleRow title="Work Order #WO-2264" sub="KNESLEY · POOL COPING · CREW A" />
+              <PMTitleRow title="Work Order #WO-2264" sub="ELLISON · POOL COPING · SAMPLE DATA" />
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
                 <div style="background: var(--gw-cream-200); border-radius: 8px; padding: 12px;">
                   <div style="font-size: 10px; letter-spacing: 0.1em; color: var(--gw-ink-500); text-transform: uppercase; font-weight: 600; margin-bottom: 4px;">Scheduled</div>
-                  <div style="font-size: 13px; font-weight: 600;">Mon Jul 7 – Tue Jul 8</div>
+                  <div style="font-size: 13px; font-weight: 600;">Mon – Tue</div>
                 </div>
                 <div style="background: var(--gw-cream-200); border-radius: 8px; padding: 12px;">
                   <div style="font-size: 10px; letter-spacing: 0.1em; color: var(--gw-ink-500); text-transform: uppercase; font-weight: 600; margin-bottom: 4px;">Crew</div>
@@ -106,11 +106,11 @@ export function OperationsPage() {
           <SplitContent
             eyebrow="Work Orders"
             title="Every job has a paper trail."
-            lede="Work orders carry the sales scope, materials list, safety checklist, and time budget into the field, so nothing gets left to memory once a crew is on-site."
+            lede="Work orders carry the scope, checklist and notes into the field, for one day or several, so less is left to memory once a crew is on site. Crews don't see prices or margins."
           >
             <SplitList
               items={[
-                { num: '→', title: 'Work Orders', body: 'Scope, materials, checklist, budget — all in one document.' },
+                { num: '→', title: 'Work Orders', body: 'Scope, checklist, crew notes and before-and-after photos in one place.' },
               ]}
             />
           </SplitContent>
@@ -121,20 +121,20 @@ export function OperationsPage() {
         <div class="wrap split">
           <MockFrameWithLink panel="recurring" label="Try Recurring Services yourself">
             <PMMain>
-              <PMTitleRow title="Recurring Services" sub="MAINTENANCE CONTRACTS" />
+              <PMTitleRow title="Recurring Services" sub="SERVICE PLANS · SAMPLE DATA" />
               <PMStatRow
                 columns={3}
                 stats={[
                   { label: 'Active Contracts', value: '6' },
                   { label: 'Recurring Revenue / mo', value: '$18.4k', variant: 'sold' },
-                  { label: 'Flagged for Review', value: '1', variant: 'overdue' },
+                  { label: 'Visits This Week', value: '14' },
                 ]}
               />
-              <PMCard heading="Contracts on Autopilot" chip="Auto-invoices on completion">
+              <PMCard heading="Service Plans" chip="Draft invoice per visit">
                 {[
-                  { name: 'Bi-Weekly Maintenance', sub: 'N. Knesley · Crew B', status: 'Active', variant: 'rapport' },
+                  { name: 'Bi-Weekly Maintenance', sub: 'M. Ellison · Crew B', status: 'Active', variant: 'rapport' },
                   { name: 'Weekly Route 1', sub: '6 stops · Crew B', status: 'Active', variant: 'rapport' },
-                  { name: 'Maint. Contract', sub: 'L. Ozawa · Crew A', status: 'Needs Review', variant: 'red' },
+                  { name: 'Maint. Contract', sub: 'L. Ozawa · Crew A', status: 'Paused', variant: 'follow' },
                 ].map((c, i) => (
                   <div style={`display: flex; justify-content: space-between; align-items: center; padding: 8px 0;${i < 2 ? ' border-bottom: 1px solid var(--gw-cream-300);' : ''}`}>
                     <div>
@@ -149,14 +149,14 @@ export function OperationsPage() {
           </MockFrameWithLink>
           <SplitContent
             eyebrow="Recurring Services"
-            title="Set once. Runs on autopilot."
-            lede="Weekly, bi-weekly, monthly, and seasonal maintenance contracts stay on the schedule without a human re-entering them every cycle. Each visit auto-invoices the morning after completion — and Groundwork flags a contract for review if the numbers don't match its rate card."
+            title="Maintenance plans, visit by visit."
+            lede="Recurring service plans hold each client's maintenance work. Schedule each visit, assign the crew, capture photos, and create a draft invoice for the visit for the office to review and send."
           >
             <SplitList
               items={[
-                { num: '→', title: 'Any Cadence', body: 'Weekly, bi-weekly, monthly, quarterly, or seasonal.' },
-                { num: '→', title: 'Auto-Invoicing', body: 'Bills itself the morning after the visit is complete.' },
-                { num: '→', title: 'Anomaly Flags', body: "Catches a contract whose invoice doesn't match its rate card." },
+                { num: '→', title: 'Service Plans', body: 'Set up the plans you sell, then add clients to them.' },
+                { num: '→', title: 'Draft Invoice per Visit', body: 'Each visit can become a draft invoice for the office to check and send.' },
+                { num: '→', title: 'Visit Photos', body: 'Crews add photos to each visit from their phone.' },
               ]}
             />
           </SplitContent>
@@ -167,7 +167,7 @@ export function OperationsPage() {
         <div class="wrap split">
           <MockFrameWithLink panel="assets" label="Try Assets yourself">
             <PMMain>
-              <PMTitleRow title="Assets & Equipment" sub="FLEET & TOOLS" />
+              <PMTitleRow title="Assets & Equipment" sub="FLEET & TOOLS · SAMPLE DATA" />
               <PMStats
                 stats={[
                   { label: 'Total Assets', value: '42' },
@@ -195,14 +195,14 @@ export function OperationsPage() {
           </MockFrameWithLink>
           <SplitContent
             eyebrow="Assets & Maintenance"
-            title="Every truck, tool, and trailer — accounted for."
-            lede="Groundwork tracks equipment the way a fleet manager would, not just a spreadsheet with serial numbers. Service intervals, assignment history, and cost per asset, all tied back to the jobs that used them."
+            title="Trucks, tools and trailers, accounted for."
+            lede="Groundwork tracks equipment the way a fleet manager would, not just a spreadsheet with serial numbers. Meter hours, maintenance schedules and service logs sit alongside the jobs each machine works on."
           >
             <SplitList
               items={[
-                { num: '→', title: 'Service Intervals', body: 'Get flagged before a mower blows a belt mid-route.' },
-                { num: '→', title: 'Assignment History', body: 'See which crew has which asset, and for how long.' },
-                { num: '→', title: 'Cost Tracking', body: 'Fuel, repairs, and depreciation rolled up per asset.' },
+                { num: '→', title: 'Maintenance Schedules', body: 'See what is due for service before a mower blows a belt mid-route.' },
+                { num: '→', title: 'Double-Booking Warnings', body: 'See when a machine is booked on two jobs the same day.' },
+                { num: '→', title: 'Meter Readings & Logs', body: 'Hours and service records kept per machine.' },
               ]}
             />
           </SplitContent>
@@ -213,32 +213,31 @@ export function OperationsPage() {
         <div class="wrap split">
           <SplitContent
             eyebrow="Inventory & Tools"
-            title="Know what's on which truck."
-            lede="Power tools get tracked like mini-assets, service status and all. Consumable stock — mulch, fittings, chemicals — gets a reorder point, so a crew never finds out they're out of fittings mid-job."
+            title="Know what tools and stock you have."
+            lede="Power tools are tracked like small assets, service status and all. Consumable stock, such as mulch, fittings and chemicals, is tracked alongside your equipment so you can see what is on hand."
           >
             <SplitList
               items={[
-                { num: '→', title: 'Tool Tracking', body: 'Which crew has which tool, and whether it needs service.' },
-                { num: '→', title: 'Reorder Points', body: 'Flags stock before it runs out, not after.' },
-                { num: '→', title: 'Purchase Orders', body: 'Raise a PO straight from a flagged, low-stock item.' },
+                { num: '→', title: 'Tool Tracking', body: 'Your tools, and whether they need service.' },
+                { num: '→', title: 'Consumable Stock', body: 'Keep a count of what is on hand.' },
               ]}
             />
           </SplitContent>
           <MockFrameWithLink panel="inventory" label="Try Inventory & Tools yourself">
             <PMMain>
-              <PMTitleRow title="Inventory & Tools" sub="TOOLS & CONSUMABLE STOCK" />
+              <PMTitleRow title="Inventory & Tools" sub="TOOLS & STOCK · SAMPLE DATA" />
               <PMStatRow
                 columns={3}
                 stats={[
                   { label: 'Tools Needing Service', value: '2', variant: 'overdue' },
-                  { label: 'Stock Below Reorder', value: '2', variant: 'overdue' },
-                  { label: 'Open Purchase Orders', value: '1' },
+                  { label: 'Tools Tracked', value: '18' },
+                  { label: 'Stock Items', value: '24' },
                 ]}
               />
-              <PMCard heading="Consumable Stock" chip="Below reorder flagged in red">
+              <PMCard heading="Consumable Stock" chip="On hand">
                 {[
-                  { name: 'Pre-Emergent Herbicide', sub: '2.5-gal jugs · 3 on hand', status: 'Reorder Now', variant: 'red' },
-                  { name: 'Irrigation Fittings Kit', sub: '¾" PVC · 5 on hand', status: 'Reorder Now', variant: 'red' },
+                  { name: 'Pre-Emergent Herbicide', sub: '2.5-gal jugs · 3 on hand', status: 'In Stock', variant: 'rapport' },
+                  { name: 'Irrigation Fittings Kit', sub: '¾" PVC · 5 on hand', status: 'In Stock', variant: 'rapport' },
                   { name: 'Mulch (Dyed Brown)', sub: '18 cu yd on hand', status: 'In Stock', variant: 'rapport' },
                 ].map((s, i) => (
                   <div style={`display: flex; justify-content: space-between; align-items: center; padding: 8px 0;${i < 2 ? ' border-bottom: 1px solid var(--gw-cream-300);' : ''}`}>
@@ -260,19 +259,19 @@ export function OperationsPage() {
           <SplitContent
             eyebrow="Time Tracker"
             title="Clock in from the truck. Approve from the office."
-            lede="Crews clock in and out per job, right from Field Mode — no separate timesheet app, no re-typing hours at the end of the week. The office reviews and approves before anything hits payroll or job costing."
+            lede="Crews clock in and out against the job, with breaks, right from Field Mode: no separate timesheet app, no re-typing hours at the end of the week. The office reviews and approves timesheets in batches."
           >
             <SplitList
               items={[
-                { num: '→', title: 'One-Tap Clock In/Out', body: 'Time is tied to the job, not just the day.' },
-                { num: '→', title: 'Timesheet Review', body: 'Office approves hours before they reach payroll.' },
-                { num: '→', title: 'Rolls into Job Costing', body: 'Labor hours feed straight into real job margins.' },
+                { num: '→', title: 'Clock In/Out by Job', body: 'Time is tied to the job, not just the day, with breaks.' },
+                { num: '→', title: 'Timesheet Review', body: 'The office approves hours in batches. Keep your payroll provider for pay runs.' },
+                { num: '→', title: 'Feeds Job Costing', body: 'Posted hours feed job costing and overhead coverage.' },
               ]}
             />
           </SplitContent>
           <MockFrameWithLink panel="timetracker" label="Try Time Tracker yourself">
             <PMMain>
-              <PMTitleRow title="Time Tracker" sub="TODAY · JUL 8" />
+              <PMTitleRow title="Time Tracker" sub="TODAY · SAMPLE DATA" />
               <PMStats
                 stats={[
                   { label: 'Clocked In', value: '6', variant: 'sold' },
@@ -280,9 +279,9 @@ export function OperationsPage() {
                   { label: 'Pending Approval', value: '2', variant: 'overdue' },
                 ]}
               />
-              <PMCard heading="On The Clock" chip="Live">
+              <PMCard heading="On The Clock" chip="Sample data">
                 {[
-                  { name: 'N. Knesley · Crew A', job: 'Pool Coping', time: '4h 12m' },
+                  { name: 'M. Ellison · Crew A', job: 'Pool Coping', time: '4h 12m' },
                   { name: 'D. Patel · Crew C', job: 'Hardscape', time: '3h 48m' },
                   { name: 'J. Ozawa · Crew B', job: 'Recurring maint. · stop 3', time: '1h 05m' },
                 ].map((r, i) => (
@@ -304,21 +303,20 @@ export function OperationsPage() {
         <div class="wrap split">
           <SplitContent
             eyebrow="After Action Reports"
-            title="A real end-of-day report — not a text to the office."
-            lede="Every crew closes the day with a short, configurable After Action Report before they can clock out. Build your own question set once; the office reviews a clean feed instead of chasing down what actually happened."
+            title="A real end-of-day report, not a text to the office."
+            lede="Crews close the day with a short After Action Report, which you can require before clock-out. Build your own question set once; the office reviews submitted reports instead of chasing down what happened."
           >
             <SplitList
               items={[
-                { num: '→', title: 'Required before clock-out', body: "Foremen can't close the day without filing the report." },
-                { num: '→', title: 'Configurable question builder', body: 'Yes/No, text, rating, checklist, and dropdown question types.' },
-                { num: '→', title: 'Office review queue', body: 'AAR Reviews surfaces every submitted report for the office to check off.' },
-                { num: '→', title: 'Rolls up to Field Reports', body: 'Aggregated view across crews, jobs, and dates for pattern-spotting.' },
+                { num: '→', title: 'Required before clock-out', body: 'Turn it on and crews file the report before they clock out.' },
+                { num: '→', title: 'Configurable question builder', body: 'Yes/No, text, rating, checklist and pick-list question types.' },
+                { num: '→', title: 'Office review', body: 'Managers review submitted reports and flag the ones that need follow-up.' },
               ]}
             />
           </SplitContent>
           <MockFrameWithLink panel="aar" label="Try AAR Reviews yourself" minHeight={340}>
             <PMMain>
-              <PMTitleRow title="AAR Template Builder" sub="END-OF-DAY QUESTION SET" />
+              <PMTitleRow title="AAR Template Builder" sub="END-OF-DAY QUESTION SET · SAMPLE" />
               <div style="display: flex; flex-direction: column; gap: 8px;">
                 {[
                   { n: 1, q: 'Was the job completed as scoped?', type: 'Yes / No', required: true },
@@ -344,16 +342,16 @@ export function OperationsPage() {
 
       <RelatedCards
         items={[
-          { href: '/product/my-day', title: 'My Day', desc: "Where crews see today's stops." },
-          { href: '/product/mobile', title: 'Field Mode', desc: 'Dispatch flows into rugged mobile view.' },
-          { href: '/product/admin', title: 'Admin', desc: 'Approval queues and audit for ops changes.' },
+          { href: '/product/my-day', title: 'My Day', desc: 'Where each role starts the day.' },
+          { href: '/product/mobile', title: 'Field Mode', desc: 'Assigned work on the crew\'s phone.' },
+          { href: '/product/admin', title: 'Admin', desc: 'Roles, permissions and activity history.' },
           { href: '/roles/foremen', title: 'For foremen', desc: 'The workspace built for field leaders.' },
         ]}
       />
 
       <CTABand
-        title={<>Load next week's schedule into <em>Groundwork.</em></>}
-        description="A specialist will import your crews and jobs and walk through dispatch — live."
+        title={<>See next week's schedule in <em>Groundwork.</em></>}
+        description="Bring your crew list and a typical week, and we will walk through scheduling and dispatch with you."
         secondaryHref="/start"
         secondaryLabel="Start here"
       />

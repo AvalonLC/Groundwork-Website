@@ -15,43 +15,17 @@ export function SiteFooter() {
               <span class="brand-mark"></span> Groundwork
             </div>
             <div class="footer-lede">
-              The operating system for service businesses. Sales, ops, financials, and daily execution — in one
-              place.
-            </div>
-            <div style="display: flex; gap: 10px;">
-              <a
-                href="#"
-                aria-label="X"
-                style="width: 34px; height: 34px; border-radius: 8px; background: rgba(255,255,255,0.06); display: grid; place-items: center; color: #B7CFC1;"
-              >
-                𝕏
-              </a>
-              <a
-                href="#"
-                aria-label="LinkedIn"
-                style="width: 34px; height: 34px; border-radius: 8px; background: rgba(255,255,255,0.06); display: grid; place-items: center; color: #B7CFC1;"
-              >
-                in
-              </a>
-              <a
-                href="#"
-                aria-label="YouTube"
-                style="width: 34px; height: 34px; border-radius: 8px; background: rgba(255,255,255,0.06); display: grid; place-items: center; color: #B7CFC1;"
-              >
-                yt
-              </a>
+              Software for service businesses: one platform for customers, estimates, schedules, crews and job costs.
             </div>
           </div>
           <details class="footer-col" open>
-            <summary>Product</summary>
+            <summary>Products</summary>
             <ul>
-              <li><a href="/product">Overview</a></li>
-              <li><a href="/product/my-day">My Day</a></li>
-              <li><a href="/product/sales">Sales</a></li>
-              <li><a href="/product/financial">Financial</a></li>
-              <li><a href="/product/operations">Operations</a></li>
-              <li><a href="/product/admin">Admin &amp; permissions</a></li>
-              <li><a href="/product/mobile">Mobile &amp; Field Mode</a></li>
+              <li><a href="/products">All products</a></li>
+              <li><a href="/product">Groundwork CRM</a></li>
+              <li><a href="/product/financial">Groundwork Finance</a></li>
+              <li><a href="/products/connect">Groundwork Connect</a></li>
+              <li><a href="/products/ai">Groundwork AI</a></li>
               <li><a href="/features">All features</a></li>
             </ul>
           </details>
@@ -89,10 +63,8 @@ export function SiteFooter() {
             <summary>Company</summary>
             <ul>
               <li><a href="/about">About</a></li>
-              <li><a href="/customers">Customers</a></li>
-              <li><a href="/case-studies">Case studies</a></li>
+              <li><a href="/customers">Use cases</a></li>
               <li><a href="/security">Security</a></li>
-              <li><a href="#">Careers</a></li>
               <li><a href="/contact">Contact</a></li>
             </ul>
             <h5 style="margin-top: 24px;">Get started</h5>
@@ -110,9 +82,7 @@ export function SiteFooter() {
               <li><a href="/resources#academy">Academy</a></li>
               <li><a href="/faq">FAQ</a></li>
               <li><a href="/blog">Blog</a></li>
-              <li><a href="/resources#help">Help center</a></li>
-              <li><a href="/resources#api">API docs</a></li>
-              <li><a href="/download">Mobile app</a></li>
+              <li><a href="/download">On your phone</a></li>
             </ul>
             <h5 style="margin-top: 24px;">Product login</h5>
             <ul>
@@ -128,10 +98,10 @@ export function SiteFooter() {
           <div>© 2026 Groundwork CRM · All rights reserved</div>
           <div class="site-domain">groundwork-crm.info</div>
           <div style="display: flex; gap: 20px;">
-            <a href="#">Privacy</a>
-            <a href="#">Terms</a>
-            <a href="#">Cookies</a>
+            <a href="/contact">Contact</a>
             <a href="/security">Security</a>
+            <a href="/privacy">Privacy</a>
+            <a href="/terms">Terms</a>
           </div>
         </div>
       </div>

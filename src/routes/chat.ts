@@ -21,7 +21,18 @@ export const chatRoutes = new Hono<{ Bindings: ChatEnvBindings }>()
 
 const DEGRADED_MESSAGE =
   "Groundwork AI is temporarily unavailable right now. You can still book a walkthrough directly or reach the team — nothing else on the site is affected."
-const DEGRADED_LINKS = { bookingUrl: '/demo', email: 'tyler@groundwork-crm.com' }
+const DEGRADED_LINKS = { bookingUrl: '/demo', email: 'contact@groundwork-crm.com' }
+
+// MKT-10: preview deployments have no D1 binding (wrangler.jsonc env.preview),
+// so chat answers 503 there instead of throwing.
+chatRoutes.use('/api/chat/*', async (c, next) => {
+  if (!(c.env as { DB?: unknown }).DB) return c.json({ ok: false, error: 'Chat is unavailable on preview deployments.' }, 503)
+  await next()
+})
+chatRoutes.use('/api/chat', async (c, next) => {
+  if (!(c.env as { DB?: unknown }).DB) return c.json({ ok: false, error: 'Chat is unavailable on preview deployments.' }, 503)
+  await next()
+})
 
 function isValidSessionId(id: unknown): id is string {
   return typeof id === 'string' && /^[a-zA-Z0-9_-]{8,100}$/.test(id)
@@ -118,7 +129,7 @@ chatRoutes.post('/api/chat', async (c) => {
       await logEvent(env.DB, sessionId, 'message_sent', { toolCallCount: result.toolCallCount, hitLoopLimit: result.hitLoopLimit })
       await stream.writeSSE({ event: 'done', data: JSON.stringify({ ok: true, messageId: result.assistantMessageId }) })
     } catch (err) {
-      console.error('Groundwork AI chat turn failed', err)
+      console.error('Groundwork AI chat turn failed', err instanceof Error ? err.name : 'Error')
       await logEvent(env.DB, sessionId, 'tool_error', { error: err instanceof Error ? err.message : String(err) })
       await stream.writeSSE({
         event: 'error',

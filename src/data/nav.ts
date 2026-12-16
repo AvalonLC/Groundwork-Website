@@ -1,5 +1,7 @@
 // Site navigation IA — ported 1:1 from the design handoff's chrome.js NAV
 // constant. Drives both the desktop dropdown nav and the mobile menu.
+// Products lists the Groundwork product family (MKT-02) from src/data/products.ts.
+import { PUBLIC_PRODUCTS as PRODUCTS } from './products'
 
 export interface NavLinkItem {
   label: string
@@ -19,6 +21,7 @@ export interface NavItem {
   href: string
   menu?: NavMenuEntry[]
   mega?: boolean // render this item's dropdown as an icon-grid mega-menu (see Trades)
+  columns?: boolean // render each section of the dropdown as its own column (see Products)
   viewAllHref?: string
   viewAllLabel?: string
 }
@@ -29,20 +32,19 @@ export function isSection(entry: NavMenuEntry): entry is NavSectionBreak {
 
 export const NAV: NavItem[] = [
   {
-    label: 'Product',
-    href: '/product',
+    label: 'Products',
+    href: '/products',
+    columns: true,
     menu: [
-      { section: 'Overview' },
-      { label: 'Product overview', href: '/product', desc: 'How Groundwork works — end to end' },
-      { label: 'Platform architecture', href: '/product/platform', desc: 'How the pieces connect' },
-      { label: 'Full feature list', href: '/features', desc: 'Every capability, module by module' },
-      { section: 'Modules' },
+      { section: 'Groundwork products' },
+      ...PRODUCTS.map((p) => ({ label: p.name, href: p.href === '/products' ? `/products#${p.key}` : p.href, desc: p.short })),
+      { section: 'Inside Groundwork CRM' },
       { label: 'My Day', href: '/product/my-day', desc: 'Role-based daily dashboards' },
       { label: 'Sales', href: '/product/sales', desc: 'Pipeline, leads, follow-ups' },
-      { label: 'Financial', href: '/product/financial', desc: 'Invoices, payments, statements' },
       { label: 'Operations', href: '/product/operations', desc: 'Schedule, dispatch, work orders' },
       { label: 'Admin & Permissions', href: '/product/admin', desc: 'Roles, access, workflow' },
       { label: 'Mobile & Field Mode', href: '/product/mobile', desc: 'Built for the truck' },
+      { label: 'Full feature list', href: '/features', desc: 'Every capability, module by module' },
     ],
   },
   {
@@ -78,7 +80,6 @@ export const NAV: NavItem[] = [
     ],
   },
   { label: 'Pricing', href: '/pricing' },
-  { label: 'Customers', href: '/customers' },
   {
     label: 'Resources',
     href: '/resources',
@@ -88,8 +89,7 @@ export const NAV: NavItem[] = [
       { label: 'Implementation guide', href: '/resources#implementation', desc: 'What to expect' },
       { label: 'FAQ', href: '/faq', desc: 'Common questions' },
       { label: 'Blog', href: '/blog', desc: 'Field notes & operator writing' },
-      { label: 'Help center', href: '/resources#help', desc: 'Product docs & support' },
-      { label: 'API docs', href: '/resources#api', desc: 'Build on Groundwork' },
+      { label: 'Use cases', href: '/customers', desc: 'How service teams use Groundwork' },
       { label: 'Security', href: '/security', desc: 'How we protect your data' },
     ],
   },

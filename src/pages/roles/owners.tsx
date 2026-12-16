@@ -17,13 +17,13 @@ export function OwnersPage() {
   return (
     <Layout
       title="For owners — Groundwork CRM"
-      description="Clarity, not spreadsheets. Owners get the state of the business in 30 seconds."
+      description="Clarity, not spreadsheets. Owners see pipeline, jobs, invoices and job costs in one place."
       path="/roles/owners"
     >
       <SubpageHero
         eyebrow="Role · Owner"
         title={<>Clarity, not&nbsp;<em style="font-style: italic; color: var(--gw-forest-700);">spreadsheets.</em></>}
-        lede="Owners open Groundwork and see the state of the business in thirty seconds — pipeline, cash, jobs, team activity. No more piecing it together from three tools and a phone call."
+        lede="Owners open Groundwork and see the state of the business: pipeline, open invoices, jobs and team activity. Less piecing it together from three tools and a phone call."
         primaryLabel="Book an owner demo"
         secondaryHref="/roles"
         secondaryLabel="See all roles"
@@ -35,23 +35,23 @@ export function OwnersPage() {
             <span class="eyebrow">Your morning</span>
             <h2 style="margin-top: 20px;">What owners see when they log in.</h2>
             <p class="lede">
-              Three dashboards. Business Pulse for pipeline and sales. Financial Snapshot for cash. Operations
-              Snapshot for crew load. That's the morning.
+              Command Center dashboards for pipeline, operations and business performance, filtered by what
+              each role is allowed to see. That's the morning.
             </p>
             <SplitList
               items={[
-                { num: '→', title: 'Business Pulse', body: 'Pipeline value, close rate, sold MTD, open proposals, at-risk deals.' },
-                { num: '→', title: 'Financial Snapshot', body: 'Outstanding, deposits, cash in, cash out, past-due aging.' },
-                { num: '→', title: 'Operations Snapshot', body: 'Crews out, jobs scheduled, work orders in progress, capacity.' },
-                { num: '→', title: 'Team View', body: "Every rep's pipeline, every crew's status — filterable." },
-                { num: '→', title: 'Full access, no restrictions', body: 'Owners are Owners. Nothing is hidden.' },
+                { num: '→', title: 'Pipeline', body: 'Opportunities by stage, open proposals and deals going quiet.' },
+                { num: '→', title: 'Invoices', body: 'What is outstanding and past due, from the invoices you send.' },
+                { num: '→', title: 'Operations', body: 'Jobs scheduled, work orders in progress and crew capacity.' },
+                { num: '→', title: 'Job costing', body: 'What each job cost in labor, equipment and overhead, once your rates are entered.' },
+                { num: '→', title: 'Full access', body: 'The owner role sees every screen; other roles see only what you allow.' },
               ]}
             />
           </div>
           <WithTryItLink panel="pipeline" label="Try the pipeline yourself">
           <PM minHeight={460} shadow="var(--shadow-lg)">
             <PMMain>
-              <PMTitleRow title="Business Pulse" sub="OWNER · Q3 2026" />
+              <PMTitleRow title="Business Pulse" sub="OWNER · SAMPLE DATA" />
               <PMStats
                 stats={[
                   { label: 'Pipeline Value', value: '$482k' },
@@ -81,18 +81,18 @@ export function OwnersPage() {
           <WithTryItLink panel="money" label="Try Money Loop yourself">
           <PM minHeight={460} shadow="var(--shadow-lg)">
             <PMMain>
-              <PMTitleRow title="Financial Snapshot" sub="OWNER · JULY" />
+              <PMTitleRow title="Financial Snapshot" sub="OWNER · THIS MONTH · SAMPLE DATA" />
               <PMStats
                 stats={[
                   { label: 'Outstanding', value: '$48.2k' },
-                  { label: 'Deposits Held', value: '$24.9k', variant: 'sold' },
-                  { label: 'Cash In MTD', value: '$142k' },
+                  { label: 'Invoiced MTD', value: '$96.4k', variant: 'sold' },
+                  { label: 'Paid MTD', value: '$82.0k' },
                   { label: 'Past Due 30+', value: '$8.1k', variant: 'overdue' },
                 ]}
               />
               <PMCard heading="At-risk deals">
-                <PMTask title="Nicole Knesley · $58k · No contact 7 days" overdue />
-                <PMTask title="Sydney Lampard · $18k · Missed follow-up" overdue />
+                <PMTask title="Maya Ellison · $58k · No contact 7 days" overdue />
+                <PMTask title="Jordan Pike · $18k · Missed follow-up" overdue />
                 <PMTask title="M. Fernández · $46k · Stalled at Presentation" overdue />
                 <PMTask title="D. Patel change order · Awaiting approval" />
               </PMCard>
@@ -103,16 +103,16 @@ export function OwnersPage() {
             <span class="eyebrow">The questions Groundwork answers for you</span>
             <h2 style="margin-top: 20px;">The ones you used to have to ask three people.</h2>
             <p class="lede">
-              Groundwork exists to shorten the distance between "I want to know" and "I know." Every screen is
-              designed around a question an owner might reasonably ask before their first coffee.
+              Groundwork exists to shorten the distance between "I want to know" and "I know." These are the
+              questions an owner asks before their first coffee.
             </p>
               <SplitList
                 items={[
-                  { num: '→', title: 'Will we hit the month?', body: 'Business Pulse shows sold vs. goal in real time.' },
-                  { num: '→', title: 'Are we covering overhead?', body: 'Money Loop shows the percentage of this year\'s overhead already covered — one honest number.' },
-                  { num: '→', title: "Who's behind?", body: 'Groundwork AI\'s Coach tab flags deals that have gone quiet, with dollars at risk.' },
-                  { num: '→', title: "Where's the cash?", body: 'Outstanding by client. Deposits held. Aging.' },
-                  { num: '→', title: "Who's on site right now?", body: 'Ops Snapshot with crew live status.' },
+                  { num: '→', title: 'How is the month going?', body: 'Command Center shows pipeline and sold work for the period.' },
+                  { num: '→', title: 'Are we pricing jobs right?', body: 'Job costing shows labor, equipment and overhead per job, with a confidence label on every number.' },
+                  { num: '→', title: "Who's behind?", body: 'The Groundwork AI coach view flags deals that have gone quiet. It is rule-based and works without an AI model.' },
+                  { num: '→', title: "Who owes us?", body: 'Outstanding and past-due invoices by client.' },
+                  { num: '→', title: "Who's clocked in?", body: 'Crews clock in and out against the job; you approve timesheets in batches.' },
                 ]}
               />
           </div>
@@ -124,27 +124,27 @@ export function OwnersPage() {
           <SplitContent
             eyebrow="Reports & Analytics"
             title="The trend line behind the snapshot."
-            lede="Business Pulse tells you where things stand right now. Reports & Analytics tells you whether that's actually getting better — revenue over time, who's closing, and which crews are running hot or idle."
+            lede="The dashboard tells you where things stand today. Reports show whether that's getting better: sold work over time, who's closing, and how full each crew's week is."
           >
             <SplitList
               items={[
-                { num: '→', title: 'Revenue trend', body: 'Sold, by month, with the direction clearly marked — no spreadsheet required.' },
+                { num: '→', title: 'Sales trend', body: 'Sold work by month, without a spreadsheet.' },
                 { num: '→', title: 'Rep leaderboard', body: 'Who is actually closing this quarter, ranked by dollars sold.' },
-                { num: '→', title: 'Crew utilization', body: 'Hours booked vs. hours available, by crew, this week.' },
-                { num: '→', title: 'Same numbers as everywhere else', body: 'Pulled from the live pipeline and schedule — not a separate export.' },
+                { num: '→', title: 'Crew capacity', body: 'How full each crew\'s week is on the schedule board.' },
+                { num: '→', title: 'Same numbers as everywhere else', body: 'Pulled from the pipeline and schedule, not a separate export.' },
               ]}
             />
           </SplitContent>
           <MockFrameWithLink panel="reports" label="Try Reports & Analytics yourself">
             <PMMain>
-              <PMTitleRow title="Reports & Analytics" sub="LAST 6 MONTHS" />
+              <PMTitleRow title="Reports & Analytics" sub="LAST 6 MONTHS · SAMPLE DATA" />
               <PMStatRow columns={2} stats={[
                 { label: 'Revenue (6mo)', value: '$612k', trend: { direction: 'up', label: '18% vs prior 6mo' } },
                 { label: 'Close Rate', value: '58%', trend: { direction: 'up', label: '4pt vs prior 6mo' } },
               ]} />
               <PMCard heading="Rep Leaderboard" chip="Sold this quarter">
                 {[
-                  { name: 'Tyler Reyes', value: '$186k' },
+                  { name: 'Alex Reyes', value: '$186k' },
                   { name: 'Marcus Webb', value: '$94k' },
                   { name: 'D. Patel (Estimator)', value: '$52k' },
                 ].map((r, i) => (
@@ -186,7 +186,7 @@ export function OwnersPage() {
               />
               <PMCard heading="Team Leads">
                 <PMTask title="Marcus Reyes · Sales Team" />
-                <PMTask title="N. Knesley · Crew A (Foreman)" />
+                <PMTask title="M. Ellison · Crew A (Foreman)" />
                 <PMTask title="D. Patel · Estimating" />
                 <PMTask title="Angela Cho · Office" />
               </PMCard>
@@ -198,7 +198,7 @@ export function OwnersPage() {
       <RelatedCards
         items={[
           { href: '/product/my-day', title: 'My Day', desc: 'How the daily view works.' },
-          { href: '/product/financial', title: 'Financial module', desc: 'The cash view in detail.' },
+          { href: '/product/financial', title: 'Financial module', desc: 'Invoices and job costing in detail.' },
           { href: '/product/admin', title: 'Admin & roles', desc: 'How access is configured.' },
           { href: '/features', title: 'All features', desc: 'The full capability list.' },
         ]}
@@ -206,7 +206,7 @@ export function OwnersPage() {
 
       <CTABand
         title={<>See your business through the owner's&nbsp;lens.</>}
-        description="A specialist will load your real numbers and walk through the three dashboards."
+        description="Book a walkthrough call and we’ll go through the owner view with you, using sample data."
         secondaryHref="/start"
         secondaryLabel="Start here"
       />

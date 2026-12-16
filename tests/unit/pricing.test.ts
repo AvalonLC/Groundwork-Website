@@ -116,3 +116,18 @@ test('additional-user cost scales linearly with the per-user rate', () => {
   assert.equal(r5.additionalUsersCost, 5 * 25)
   assert.equal(r10.additionalUsersCost, 10 * 25)
 })
+
+// Owner direction 2026-12-15: no approved canonical pricing, so the assistant
+// must not quote, estimate or compare prices. See docs/pricing-decision.md.
+test('pricing is unpublished: the assistant has no pricing tools and the pricing tools refuse to quote', async () => {
+  const { PRICING_PUBLISHED } = await import('../../src/lib/pricing.ts')
+  const { TOOL_DEFINITIONS, executeTool } = await import('../../src/lib/chat/tools.ts')
+  assert.equal(PRICING_PUBLISHED, false)
+  const names = TOOL_DEFINITIONS.map((t: any) => t.function?.name ?? t.name)
+  for (const n of ['get_pricing_estimate', 'compare_plans', 'calculate_roi']) assert.ok(!names.includes(n), `${n} exposed`)
+  for (const n of ['get_pricing_estimate', 'compare_plans', 'calculate_roi']) {
+    const r = await executeTool(n, JSON.stringify({ plan: 'growth', users: 6 }), { env: {} as any, sessionId: 't' })
+    assert.equal((r.data as any)?.published, false, n)
+    assert.ok(!/\$\s?\d/.test(JSON.stringify(r.data)), `${n} leaked a dollar figure`)
+  }
+})

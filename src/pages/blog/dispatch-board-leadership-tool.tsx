@@ -16,7 +16,7 @@ export function DispatchBoardLeadershipToolPost() {
         '@type': 'BlogPosting',
         headline: post.title,
         description: post.desc,
-        author: { '@type': 'Person', name: post.authorName },
+        author: { '@type': 'Organization', name: post.authorName },
         datePublished: post.date,
       }]}
     >
@@ -49,9 +49,9 @@ export function DispatchBoardLeadershipToolPost() {
         <p>The four things worth scanning every morning, in this order:</p>
         <ul>
           <li><strong>Active crews vs. scheduled jobs.</strong> A mismatch here — more scheduled than you have crew-hours for — is a Tuesday problem hiding as a Monday statistic.</li>
-          <li><strong>Check-in times.</strong> Crews checking in later and later over a week is an early signal of a route problem, a crew-size problem, or a morale problem — long before anyone complains out loud.</li>
+          <li><strong>Clock-in times.</strong> Crews clocking in later and later over a week is an early signal of a scheduling problem, a crew-size problem, or a morale problem — long before anyone complains out loud.</li>
           <li><strong>In-progress vs. completed, by hour.</strong> If 60% of the day's jobs are still "in progress" at 3pm, something is running long, and it's worth knowing which crew and which job type before it happens again tomorrow.</li>
-          <li><strong>The activity feed.</strong> The small stream of "Crew A checked in," "Crew C en route" events is boring until the day it isn't — the day a crew doesn't check in at all.</li>
+          <li><strong>Clock-ins and completions.</strong> The small stream of "Crew A clocked in," "Crew C finished stop 2" updates is boring until the day it isn't — the day a crew doesn't clock in at all.</li>
         </ul>
 
         <PullQuote>
@@ -69,8 +69,8 @@ export function DispatchBoardLeadershipToolPost() {
         <p>
           A contract flagged "Needs Review" sitting quietly in a list is cheap to miss and expensive to ignore.
           It usually means a scope creep conversation that never happened, a crew that's started skipping a
-          step, or a customer who's about to churn and hasn't said so yet. The dispatch board surfaces it as a
-          single flagged row. The alternative is finding out when the customer cancels.
+          step, or a customer who's about to churn and hasn't said so yet. A good board makes it a single
+          flagged row. The alternative is finding out when the customer cancels.
         </p>
 
         <h2>Dispatch is where office and field actually meet</h2>
@@ -107,7 +107,7 @@ export function DispatchBoardLeadershipToolPost() {
 
       <CTABand
         title={<>See the dispatch board this post is talking&nbsp;about.</>}
-        description="Schedule, dispatch, recurring services, and work orders — a specialist will walk through the real screen."
+        description="Schedule board, dispatch by crew, recurring service plans and work orders. Book a walkthrough to see them."
         secondaryHref="/product/operations"
         secondaryLabel="See Operations"
       />

@@ -62,7 +62,7 @@ export function TradePage({ trade }: { trade: TradeData }) {
       <CTABand
         title={
           <>
-            See Groundwork configured for <em>{trade.ctaTitleEm}</em> — live.
+            See Groundwork set up for <em>{trade.ctaTitleEm}</em>.
           </>
         }
         description={trade.ctaDescription}

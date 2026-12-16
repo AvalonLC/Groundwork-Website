@@ -1,3 +1,4 @@
+import { FormSafety } from '../components/Blocks'
 import { Layout } from '../components/Layout'
 import { Icon } from '../components/Icon'
 
@@ -5,30 +6,30 @@ export function DemoPage() {
   const features = [
     {
       icon: 'clock',
-      title: '30 minutes, no filler',
-      desc: 'Structured walkthrough. Your questions, your workflow, your data.',
+      title: 'About 30 minutes, no filler',
+      desc: 'A walkthrough call with the Groundwork team. Your questions, your workflow.',
     },
     {
       icon: 'plant',
-      title: 'Configured to your trade',
-      desc: "HVAC? Plumbing? Landscaping? Whatever trade you run, we'll show you the right defaults.",
+      title: 'Focused on your trade',
+      desc: "HVAC? Plumbing? Landscaping? We'll focus on the workflows your trade actually runs.",
     },
     {
       icon: 'target',
-      title: 'Real outcome',
-      desc: "We'll load a sample of your open deals. You'll leave knowing if this is right.",
+      title: 'Look around first',
+      desc: 'The sample workspace at /explore is clickable, with fictional data. It shows the screens; it is not the live product.',
     },
     {
       icon: 'rocket',
-      title: '2–3 week implementation',
-      desc: "If it's a fit, you go live in weeks — not quarters.",
+      title: 'Honest next steps',
+      desc: "If it's a fit, we'll plan a rollout that starts with one workflow. We don't promise a fixed timeline.",
     },
   ]
 
   return (
     <Layout
       title="Book a demo — Groundwork CRM"
-      description="Book a 30-minute walkthrough with a Groundwork specialist. Tailored to your service lines."
+      description="Book a walkthrough call with the Groundwork team, focused on your service lines."
       path="/demo"
     >
       <section class="section" style="padding: 80px 0 40px;">
@@ -41,8 +42,10 @@ export function DemoPage() {
                 Groundwork.
               </h1>
               <p class="lede">
-                Thirty minutes with a specialist who knows your trade. We'll walk through your real workflow — sales
-                pipeline, dispatch, invoicing — and show you exactly what changes.
+                A walkthrough call booked through the form below. We'll go through how your workflow (sales
+                pipeline, scheduling, invoicing) maps to Groundwork and answer your questions. Want to look first?{' '}
+                <a href="/explore" style="color: var(--gw-forest-700); text-decoration: underline;">Try the sample workspace</a>{' '}
+                with fictional data.
               </p>
               <div style="margin-top: 32px; display: flex; flex-direction: column; gap: 12px;">
                 {features.map((f) => (
@@ -149,10 +152,11 @@ export function DemoPage() {
                     <option>50+ people</option>
                   </select>
                 </label>
+                <FormSafety />
                 <button type="submit" class="btn btn-primary" style="justify-content: center; margin-top: 8px;">
                   Request demo <span class="arrow">→</span>
                 </button>
-                <div data-form-error style="display: none; font-size: 12.5px; color: #b42318; text-align: center; margin-top: 2px;"></div>
+                <div data-form-error role="alert" aria-live="assertive" style="display: none; font-size: 12.5px; color: #b42318; text-align: center; margin-top: 2px;"></div>
                 <div style="font-size: 12px; color: var(--gw-ink-500); text-align: center; margin-top: 4px;">
                   Prefer to log in?{' '}
                   <a href="/login" style="color: var(--gw-forest-700); text-decoration: underline;">

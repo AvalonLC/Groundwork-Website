@@ -16,7 +16,7 @@ export function WhatA3WeekRolloutLooksLikePost() {
         '@type': 'BlogPosting',
         headline: post.title,
         description: post.desc,
-        author: { '@type': 'Person', name: post.authorName },
+        author: { '@type': 'Organization', name: post.authorName },
         datePublished: post.date,
       }]}
     >
@@ -32,81 +32,79 @@ export function WhatA3WeekRolloutLooksLikePost() {
         <p>
           The single biggest reason service business owners put off switching CRMs isn't the price and it
           isn't even the learning curve — it's the fear of a dead month. Spreadsheets and sticky notes are
-          ugly, but they work today. A rollout that eats four to six weeks of productivity to fix "ugly but
-          working" is a hard sell, and honestly, it should be.
+          ugly, but they work today. A rollout that stalls the business to fix "ugly but working" is a hard
+          sell, and honestly, it should be.
         </p>
         <p>
-          A rollout doesn't have to look like that. Here's what a 2–3 week implementation actually looks like,
-          week by week — not a sales pitch, a real operational breakdown of what happens and who's involved.
-        </p>
-
-        <h2>Week 1 — Scope: discovery and the migration plan</h2>
-        <p>
-          This week is entirely about mapping, not building. An implementation lead sits down with the owner
-          and office manager and documents: current tools in use (spreadsheets, a legacy CRM, a scheduling
-          app, a shared inbox — usually some combination), existing pipeline stages (even informal ones — "a
-          lead goes from inquiry to quoted to scheduled" counts), service lines, roles, and the state of
-          existing client and property data.
-        </p>
-        <p>
-          The deliverable at the end of week 1 is a written setup plan the owner signs off on before anything
-          gets built — pipeline stages, roles and permissions, which data migrates and from where. No
-          surprises mid-build, because nothing gets built until this is agreed.
+          A rollout doesn't have to look like that. This is practical guidance for planning one, step by step.
+          It isn't a promised timeline: how long it takes depends on your data, your team and how much you try
+          to change at once.
         </p>
 
-        <h2>Week 1–2 — Build: configuration and data import</h2>
+        <h2>Step 1 — Start with one workflow</h2>
         <p>
-          This is where the approved plan becomes a working system, in parallel with — not instead of — the
-          business running normally on its existing tools. Roles and permissions get configured. Pipeline
-          stages, checklists, and templates get built to match the approved plan, not a generic default.
-          Existing clients, properties, and open deals get imported and cleaned.
+          Don't try to move the whole business at once. Pick the one workflow that hurts most today — usually
+          leads and follow-ups, or the weekly schedule — and move that first. Before building anything, write
+          down what you use now (spreadsheets, a legacy CRM, a scheduling app, a shared inbox — usually some
+          combination), your pipeline stages (even informal ones — "a lead goes from inquiry to quoted to
+          scheduled" counts), service lines and roles.
         </p>
         <p>
-          "Cleaned" is doing real work in that sentence. Migrated data that's just dumped in raw — duplicate
-          clients, properties with no address format, leads with no stage — creates more mess than it solves.
-          A real migration includes someone checking the data makes sense before the team ever logs in.
+          The output of this step is a short written plan the owner agrees to before anything gets built:
+          which workflow moves first, the pipeline stages, the roles, and which data comes over. No surprises
+          mid-build, because nothing gets built until this is agreed.
+        </p>
+
+        <h2>Step 2 — Keep your accounting and payroll</h2>
+        <p>
+          A CRM rollout is not the moment to change your books. Keep QuickBooks (or whatever your accountant
+          uses) as your accounting system, and keep your payroll provider. Groundwork is not an accounting or
+          payroll system: it handles the work in front of the books — leads, estimates, scheduling, time,
+          invoices and job costs. Leaving the books alone removes the riskiest part of the change.
+        </p>
+
+        <h2>Step 3 — Import in reviewed batches</h2>
+        <p>
+          Bring clients, properties and contacts over from spreadsheets in small batches, and review each one
+          before it is applied. In Groundwork, an import shows a preview to approve before anything is written,
+          and each file is capped at 1,000 rows. There is no undo, so check a batch before you apply it.
+        </p>
+        <p>
+          Reviewing is doing real work here. Data that's just dumped in raw — duplicate clients, properties
+          with no address format, leads with no stage — creates more mess than it solves. Someone should check
+          the data makes sense before the team ever logs in.
         </p>
 
         <PullQuote>
-          The team keeps using their current tools through week 2. Nobody is asked to switch systems before
-          the new one is ready for them.
+          Keep the team on their current tools until the new workflow is ready for them. Nobody should be asked
+          to switch systems before the new one works.
         </PullQuote>
 
-        <h2>Week 2–3 — Train: role-based, not one-size-fits-all</h2>
+        <h2>Step 4 — Train by role, not all at once</h2>
         <p>
-          This is the step most rollouts get wrong, and it's the one that actually determines whether a system
-          gets adopted or quietly abandoned after month one. Training the whole company on the whole system at
-          once means an owner sits through dispatch training they'll never use, and a foreman sits through
-          pipeline training that's irrelevant to a phone-only Field Mode view.
+          This is the step most rollouts get wrong, and it's the one that decides whether a system gets adopted
+          or quietly abandoned. Training the whole company on the whole system at once means an owner sits
+          through scheduling detail they'll never use, and a foreman sits through pipeline training that's
+          irrelevant to Field Mode on their phone.
         </p>
         <p>
           Instead: separate, short sessions by role. Owners and office managers get the full picture.
-          Sales reps get the pipeline, follow-up rhythm, and estimating tools. Foremen and laborers get exactly
-          Field Mode — today's assigned work, time tracking, the end-of-day report — and nothing else, because
-          nothing else is relevant to their day. A crew member training session for a tool this scoped takes
-          about 15 minutes, not an afternoon.
+          Sales reps get the pipeline, follow-ups and estimating. Foremen and crew members get Field Mode —
+          today's assigned work, time tracking, the end-of-day report — because that is what's relevant to
+          their day.
         </p>
 
-        <h2>Week 3 — Go live: supported, not abandoned</h2>
+        <h2>Step 5 — Go live, then add the next workflow</h2>
         <p>
-          Go-live day isn't "good luck." A dedicated implementation lead stays on call for the first 30 days
-          specifically because the first two weeks of real use surface questions no amount of training
-          anticipates — "where does this specific edge case go" questions that are easy to answer in five
-          minutes and demoralizing to sit with for a week.
+          Expect questions in the first weeks of real use that no amount of training anticipates — "where does
+          this specific edge case go" questions that are easy to answer in five minutes and demoralizing to sit
+          with for a week. Decide in advance who on your team collects them, and keep the old tools accessible
+          (read-only is fine) while people settle in.
         </p>
         <p>
-          The old tools stay accessible (read-only is fine) during this period, but the goal is that nobody
-          needs them — if week 1 and 2 were done right, there shouldn't be a reason to open the old spreadsheet
-          again by day three of being live.
-        </p>
-
-        <h2>What makes this possible in 2–3 weeks, not 2–3 months</h2>
-        <p>
-          The honest answer: scoping discipline in week 1, and refusing to let "while we're in there, let's
-          also change X" creep expand the build. A rollout that stays focused on migrating what already works
-          and improving the specific, named pain points from discovery moves fast. A rollout that turns into a
-          full operational redesign halfway through takes months — and usually loses momentum before it
-          finishes.
+          Once the first workflow is steady, move the next one. A rollout that stays focused on specific,
+          named pain points moves steadily. One that turns into a full operational redesign halfway through
+          usually loses momentum before it finishes.
         </p>
       </ArticleBody>
 
@@ -121,8 +119,8 @@ export function WhatA3WeekRolloutLooksLikePost() {
       />
 
       <CTABand
-        title={<>Bring your data. See a real rollout&nbsp;plan.</>}
-        description="A specialist will show you what week 1 scoping looks like for your specific pipeline and tools."
+        title={<>Plan your rollout&nbsp;with us.</>}
+        description="Book a walkthrough call and we'll talk through which workflow to start with and how your data would come over."
         secondaryHref="/start"
         secondaryLabel="Start here"
       />

@@ -16,7 +16,7 @@ export function TheFollowUpGapPost() {
         '@type': 'BlogPosting',
         headline: post.title,
         description: post.desc,
-        author: { '@type': 'Person', name: post.authorName },
+        author: { '@type': 'Organization', name: post.authorName },
         datePublished: post.date,
       }]}
     >
@@ -56,19 +56,19 @@ export function TheFollowUpGapPost() {
           outbound nudge, and exactly the deal least likely to get one without a system forcing the issue.
         </p>
 
-        <h2>The data behind "3x the close rate"</h2>
+        <h2>Why every quiet day costs you</h2>
         <p>
-          This isn't an abstract concern. Deals with no contact for five or more days close at roughly a third
-          the rate of deals where someone reached back out inside that window. The mechanism isn't mysterious —
-          every day of silence after a proposal is a day the customer's attention and urgency are freely
+          This isn't an abstract concern. Most owners who pull their own lost-deal history find the same
+          pattern: the longer a deal sits with no contact, the less likely it is to close. The mechanism isn't
+          mysterious — every day of silence after a proposal is a day the customer's attention and urgency are freely
           available to drift toward "I'll deal with this later," a competitor who did call, or simply forgetting
           the project was ever a priority.
         </p>
         <p>
-          The flip side matters just as much: reps who follow up within 24 hours of a deal going quiet recover
-          roughly 4 in 10 of those stalled deals. That's not a marginal improvement from being diligent — that's
-          the difference between a healthy pipeline and a pipeline that's quietly bleeding revenue nobody
-          notices until the quarterly numbers come in soft.
+          The flip side matters just as much: a stalled deal followed up quickly is far easier to recover than
+          one left for a week or two. That's not a marginal improvement from being diligent — it's the
+          difference between a healthy pipeline and one that's quietly bleeding revenue nobody notices until
+          the quarterly numbers come in soft.
         </p>
 
         <PullQuote>
@@ -107,8 +107,8 @@ export function TheFollowUpGapPost() {
       />
 
       <CTABand
-        title={<>See a follow-up rhythm that actually&nbsp;runs itself.</>}
-        description="A specialist will show you how overdue follow-ups surface automatically, stage by stage."
+        title={<>See follow-ups that don't depend on&nbsp;memory.</>}
+        description="Tasks and follow-up reminders show each rep what is due and overdue today, and a coach view flags deals going quiet. Book a walkthrough to see it."
         secondaryHref="/product/sales"
         secondaryLabel="See Sales"
       />

@@ -9,10 +9,10 @@ import { Icon } from '../components/Icon'
 // normal way to get back into the site.
 export function NotFoundPage() {
   const popularLinks = [
-    { href: '/explore', label: 'Try the interactive demo', desc: 'Click around a full sample workspace — no signup.' },
-    { href: '/pricing', label: 'Pricing', desc: 'Plans, per-user pricing, and the AI allowance.' },
+    { href: '/explore', label: 'Try the interactive demo', desc: 'Click around a sample workspace with fictional data — no signup.' },
+    { href: '/pricing', label: 'Pricing', desc: 'Plans and pricing.' },
     { href: '/trades', label: 'Browse by trade', desc: 'HVAC, plumbing, landscaping, and 8 more.' },
-    { href: '/demo', label: 'Book a demo', desc: 'See it configured for your business, live.' },
+    { href: '/demo', label: 'Book a demo', desc: 'Book a walkthrough call about your business.' },
   ]
 
   return (
@@ -20,6 +20,7 @@ export function NotFoundPage() {
       title="Page not found — Groundwork CRM"
       description="The page you're looking for doesn't exist. Find your way back to Groundwork CRM."
       path="/404"
+      noindex
     >
       <section class="section subpage-hero" style="padding-bottom: 0;">
         <div class="wrap" style="text-align: center;">

@@ -8,17 +8,17 @@ export function StartPage() {
       dark: true,
       tag: 'Recommended',
       title: 'Book a demo',
-      desc: 'A specialist walks through Groundwork with your real workflow. 30 minutes.',
-      checks: ['Tailored to your trade', 'Real data, real outcome', 'No slides'],
+      desc: 'A walkthrough call with the Groundwork team, booked through the form. About 30 minutes.',
+      checks: ['Focused on your trade', 'Your questions answered', 'No slides'],
       cta: 'Book a demo →',
     },
     {
       href: '/signup',
       dark: false,
-      tag: 'Trial',
+      tag: 'Access',
       title: 'Request access',
-      desc: 'Set up a sandboxed pilot workspace loaded with your data. Try before you commit.',
-      checks: ['Sandbox with your data', '14-day pilot window', 'No credit card'],
+      desc: "Tell us about your company and we'll reply by email about next steps.",
+      checks: ['Reply by email', 'Talk through fit first', 'No credit card'],
       cta: 'Request access →',
     },
     {
@@ -27,7 +27,7 @@ export function StartPage() {
       tag: 'Existing customer',
       title: 'Log in',
       desc: 'Straight to your workspace at groundwork-crm.com.',
-      checks: ['SSO support', 'Google login', 'Forgot password'],
+      checks: ['Your company workspace', 'Email and password sign-in', 'groundwork-crm.com'],
       cta: 'Log in →',
     },
   ]
@@ -45,7 +45,10 @@ export function StartPage() {
             Three doors.&nbsp;<em style="font-style: italic; color: var(--gw-forest-700);">One system.</em>
           </h1>
           <p class="lede">
-            Whether you're evaluating Groundwork, starting a trial, or already a customer — pick the door that fits.
+            Whether you're evaluating Groundwork, requesting access, or already a customer — pick the door that fits.
+            Just looking?{' '}
+            <a href="/explore" style="color: var(--gw-forest-700); text-decoration: underline;">Click through the sample workspace</a>{' '}
+            (fictional data, not the live product).
           </p>
         </div>
       </section>

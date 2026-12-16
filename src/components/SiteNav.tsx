@@ -1,4 +1,4 @@
-import { NAV, isSection, type NavItem } from '../data/nav'
+import { NAV, isSection, type NavItem, type NavMenuEntry } from '../data/nav'
 import { Icon } from './Icon'
 
 // <SiteNav /> — recreation of chrome.js renderNav() + renderMobileMenu().
@@ -44,12 +44,12 @@ export function SiteNav({ path }: { path: string }) {
             </a>
             <a href="/explore" class="nav-tryit">
               <span class="nav-tryit-dot"></span>
-              Try it live
+              Explore demo
             </a>
             <a href="/demo" class="btn btn-primary">
               Book a demo <span class="arrow">→</span>
             </a>
-            <button class="mobile-menu-toggle" aria-label="Open menu" data-mobile-toggle>
+            <button class="mobile-menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-mobile-toggle data-mobile-open>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
                 <line x1="4" y1="7" x2="20" y2="7" />
                 <line x1="4" y1="12" x2="20" y2="12" />
@@ -65,6 +65,32 @@ export function SiteNav({ path }: { path: string }) {
 }
 
 function StandardPanel({ item }: { item: NavItem }) {
+  if (item.columns) {
+    // One column per section (Products: the family | inside Groundwork CRM).
+    const cols: NavMenuEntry[][] = []
+    for (const m of item.menu!) {
+      if (isSection(m) || cols.length === 0) cols.push([])
+      cols[cols.length - 1].push(m)
+    }
+    return (
+      <div class="dropdown-panel dropdown-panel-cols">
+        {cols.map((col) => (
+          <div class="dropdown-grid">
+            {col.map((m) =>
+              isSection(m) ? (
+                <div class="dropdown-section">{m.section}</div>
+              ) : (
+                <a class="dropdown-link" href={m.href}>
+                  <div class="dl-label">{m.label}</div>
+                  {m.desc && <div class="dl-desc">{m.desc}</div>}
+                </a>
+              )
+            )}
+          </div>
+        ))}
+      </div>
+    )
+  }
   return (
     <div class="dropdown-panel">
       <div class="dropdown-grid">
@@ -111,12 +137,12 @@ function MegaPanel({ item }: { item: NavItem }) {
 
 function MobileMenu() {
   return (
-    <div class="mobile-menu" role="dialog" aria-label="Site navigation">
+    <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site navigation">
       <div class="mobile-menu-head">
         <a href="/" class="brand">
           <span class="brand-mark"></span> Groundwork
         </a>
-        <button class="mobile-menu-toggle" aria-label="Close menu" data-mobile-toggle>
+        <button class="mobile-menu-toggle" aria-label="Close menu" data-mobile-toggle data-mobile-close>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
             <line x1="6" y1="6" x2="18" y2="18" />
             <line x1="18" y1="6" x2="6" y2="18" />
@@ -179,7 +205,7 @@ function MobileMenu() {
       <div class="mobile-menu-footer">
         <a href="/explore" class="nav-tryit nav-tryit-mobile">
           <span class="nav-tryit-dot"></span>
-          Try it live
+          Explore demo
         </a>
         <a href="/demo" class="btn btn-primary">
           Book a demo <span class="arrow">→</span>

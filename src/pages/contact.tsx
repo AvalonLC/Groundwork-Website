@@ -1,30 +1,34 @@
+import { FormSafety } from '../components/Blocks'
 import { Layout } from '../components/Layout'
 
 export function ContactPage() {
+  // Owner direction 2026-12-15: only these four addresses are published.
   const channels = [
     {
-      title: 'Sales & demos',
-      email: 'sales@groundwork-crm.com',
-      desc: 'For evaluating Groundwork for your team.',
+      title: 'Sales & general',
+      email: 'contact@groundwork-crm.com',
+      desc: 'Evaluating Groundwork, pricing questions, or anything else.',
       linkHref: '/demo',
-      linkLabel: 'Book a demo →',
+      linkLabel: 'Book a walkthrough →',
     },
     {
       title: 'Customer support',
       email: 'support@groundwork-crm.com',
-      desc: 'For existing customers. Also available in-app 8am–6pm ET.',
+      desc: 'For existing customers. Support is by email, or use the form on this page.',
       linkHref: '/login',
       linkLabel: 'Log in to workspace →',
     },
     {
-      title: 'Partnerships',
-      email: 'partners@groundwork-crm.com',
-      desc: 'Integrations, referrals, and reseller inquiries.',
+      title: 'Billing',
+      email: 'billing@groundwork-crm.com',
+      desc: 'Questions about an existing account or invoice.',
     },
     {
-      title: 'Press & media',
-      email: 'press@groundwork-crm.com',
-      desc: 'Story ideas, quotes, and interview requests.',
+      title: 'Security',
+      email: 'security@groundwork-crm.com',
+      desc: 'Report a security concern or vulnerability.',
+      linkHref: '/security',
+      linkLabel: 'Security practices →',
     },
   ]
 
@@ -36,7 +40,7 @@ export function ContactPage() {
           <h1 style="margin-top: 20px;">
             How to reach&nbsp;<em style="font-style: italic; color: var(--gw-forest-700);">us.</em>
           </h1>
-          <p class="lede">For sales, support, partnerships, or press. We answer email in one business day.</p>
+          <p class="lede">For sales, support, billing or security. Email us or send a message below and we'll reply by email.</p>
         </div>
       </section>
 
@@ -115,10 +119,11 @@ export function ContactPage() {
                       style="width: 100%; padding: 10px 12px; border: 1px solid var(--gw-line); border-radius: 8px; font-size: 14px; background: white; font-family: inherit; resize: vertical;"
                     ></textarea>
                   </label>
+                  <FormSafety />
                   <button type="submit" class="btn btn-primary" style="justify-content: center; margin-top: 6px;">
                     Send message <span class="arrow">→</span>
                   </button>
-                  <div data-form-error style="display: none; font-size: 12.5px; color: #b42318; text-align: center; margin-top: 2px;"></div>
+                  <div data-form-error role="alert" aria-live="assertive" style="display: none; font-size: 12.5px; color: #b42318; text-align: center; margin-top: 2px;"></div>
                 </form>
               </div>
             </div>

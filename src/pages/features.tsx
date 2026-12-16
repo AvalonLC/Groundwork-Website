@@ -15,16 +15,16 @@ function PillarIcon({ letter }: { letter: string }) {
 export function FeaturesPage() {
   const salesColumns = [
     { title: 'Discovery · 8', border: 'var(--gw-forest-600)', cards: [
-      { name: 'Julie Grumley', sub: 'Tree Removal · $8.2k' },
-      { name: 'Vijay Dhulipala', sub: 'Backyard · $32k' },
-      { name: 'Pardha Karamsetty', sub: 'Tree Install · $14k' },
+      { name: 'Hannah Marsh', sub: 'Tree Removal · $8.2k' },
+      { name: 'Owen Brightwater', sub: 'Backyard · $32k' },
+      { name: 'Sam Whitaker', sub: 'Tree Install · $14k' },
     ] },
     { title: 'Budget · 4', border: 'var(--gw-green-500)', cards: [
-      { name: 'Nicole Knesley', sub: 'Pool Coping · $58k', tag: 'Qualified' },
-      { name: 'T. McDermott', sub: 'Front Garden · $22k' },
+      { name: 'Maya Ellison', sub: 'Pool Coping · $58k', tag: 'Qualified' },
+      { name: 'R. Delgado', sub: 'Front Garden · $22k' },
     ] },
     { title: 'Decision · 3', border: 'var(--gw-clay-500)', cards: [
-      { name: 'S. Lampard', sub: 'Deck lighting · $18k' },
+      { name: 'J. Pike', sub: 'Deck lighting · $18k' },
       { name: 'M. Fernández', sub: 'Patio walls · $46k' },
     ] },
     { title: 'Won · 12', border: 'var(--gw-forest-800)', dark: true, cards: [
@@ -44,8 +44,8 @@ export function FeaturesPage() {
           <span class="eyebrow">The platform</span>
           <h1 style="margin-top: 20px;">Every surface your business runs on. <em style="font-style: italic; color: var(--gw-forest-700);">One system.</em></h1>
           <p class="lede">
-            Groundwork is organized around how service businesses actually operate — Sales, Financial, Operations,
-            Admin, and Field. Each surface is deep enough to stand alone. Together, they eliminate the seams.
+            Groundwork is organized around how service businesses actually operate: Sales, Financial, Operations,
+            Admin and Field. Each works on its own. Together, they close the gaps between office and field.
           </p>
           <div style="display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap;">
             <a href="#sales" class="btn btn-light">Sales</a>
@@ -67,23 +67,23 @@ export function FeaturesPage() {
             </div>
             <h2>The pipeline is the product.</h2>
             <p class="lede">
-              Every lead in Groundwork moves through stages you configure — Intake, Agreement, Discovery, Budget,
-              Decision, Presentation, Won, On Hold. Every stage has a follow-up rhythm, checklists, scripts, and
-              pricing tools attached.
+              Leads in Groundwork move through stages you name, such as Intake, Discovery, Budget, Decision and Won.
+              Follow-up tasks, reminders and your own price list sit alongside each deal, and clients approve
+              estimates online.
             </p>
             <SplitList
               items={[
-                { num: '→', title: 'Pipeline & Leads', body: 'Stage-driven view with follow-up urgency indicators.' },
-                { num: '→', title: 'Clients & Properties', body: 'Every client tied to every property they own. Every property tied to every service.' },
-                { num: '→', title: 'Communications & Automations', body: 'Email, SMS, and drip campaigns from inside the deal.' },
-                { num: '→', title: 'Sales Process Resources', body: 'Scripts, forms, checklists, objection handling, pricing tools, email templates, Groundwork Academy.' },
-                { num: '→', title: 'Estimates & Proposals', body: 'Generate, send, track — with amount, sent date, and status.' },
+                { num: '→', title: 'Pipeline & Leads', body: 'A drag-and-drop board with your own stages, and what is due and overdue.' },
+                { num: '→', title: 'Clients & Properties', body: 'Multiple properties per client, each with its own job history.' },
+                { num: '→', title: 'Communications & Automations', body: 'Email from Groundwork, two-way texting with your own Twilio account, and automations that create tasks and reminders. Nothing goes to a customer automatically.' },
+                { num: '→', title: 'Price list & Sales Academy', body: 'Your own price list behind your estimates, plus built-in sales lessons and quizzes.' },
+                { num: '→', title: 'Estimates & Proposals', body: 'Build from your price list, email from the deal, and let clients approve online.' },
               ]}
             />
           </div>
           <div class="pm" style="grid-template-columns: 1fr; box-shadow: var(--shadow-lg); min-height: 500px;">
-            <main class="pm-main">
-              <PMTitleRow title="Pipeline" sub="SALES · Q3 2026" />
+            <div class="pm-main" role="group" aria-label="Sample workspace preview, fictional data" tabindex={0}>
+              <PMTitleRow title="Pipeline" sub="SALES · SAMPLE DATA" />
               <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
                 {salesColumns.map((col) => (
                   <div>
@@ -100,7 +100,7 @@ export function FeaturesPage() {
                   </div>
                 ))}
               </div>
-            </main>
+            </div>
           </div>
         </div>
       </section>
@@ -110,7 +110,7 @@ export function FeaturesPage() {
         <div class="wrap split">
           <div class="pm" style="grid-template-columns: 1fr; box-shadow: var(--shadow-lg); min-height: 460px;">
             <PMMain>
-              <PMTitleRow title="Money Loop" sub="OWNER VIEW · FY2026" />
+              <PMTitleRow title="Money" sub="OWNER VIEW · SAMPLE DATA" />
               <div style="background: var(--gw-cream-200); border-radius: 10px; padding: 16px 18px; margin-bottom: 16px;">
                 <div style="font-size: 11px; letter-spacing: 0.08em; color: var(--gw-ink-500); text-transform: uppercase; font-weight: 600; margin-bottom: 6px;">How we're tracking</div>
                 <div style="font-size: 12.5px; color: var(--gw-ink-700); margin-bottom: 10px;">
@@ -135,7 +135,7 @@ export function FeaturesPage() {
                   { client: 'R. Aleman', job: 'Full landscape · job complete, not yet invoiced', tag: 'Needs an Invoice', variant: 'qual' },
                   { client: 'D. Patel', job: 'Hardscape · invoiced Jul 3, unpaid 12 days', tag: 'Needs to be Paid', variant: 'red' },
                   { client: 'L. Ozawa', job: 'Maint. Contract · amount doesn\'t match estimate', tag: "Something's Off", variant: 'red' },
-                  { client: 'J. Grumley', job: 'Tree Removal · 3 calls, no answer', tag: 'Needs Your Call', variant: 'follow' },
+                  { client: 'H. Marsh', job: 'Tree Removal · 3 calls, no answer', tag: 'Needs Your Call', variant: 'follow' },
                 ].map((row, i) => (
                   <div style={`display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0;${i < 3 ? ' border-bottom: 1px solid var(--gw-cream-300);' : ''}`}>
                     <div>
@@ -155,16 +155,16 @@ export function FeaturesPage() {
             </div>
             <h2>See the money — and what it costs — without opening the books.</h2>
             <p class="lede">
-              Invoices, deposits, payments, and statements — all tied to the client, property, and job that generated
-              them. Money Loop turns overhead recovery into one plain-language number; Budget &amp; Rates runs the
-              burdened-cost math underneath every price you charge.
+              Invoices, recorded payments, deposits and job costs, tied to the client, property and job behind them.
+              The Money dashboard shows what to collect, bill and pay, and how much overhead is covered; Rates &amp;
+              Overhead runs the burdened-cost math underneath. QuickBooks stays your books.
             </p>
             <SplitList
               items={[
-                { num: '→', title: 'Money Loop', body: "Overhead-coverage percentage — how much of this year's cost of doing business is covered so far." },
-                { num: '→', title: 'Budget & Rates', body: 'Burdened labor, equipment, and overhead-pool costing, with immutable rate history.' },
-                { num: '→', title: 'Invoices & Payments', body: 'Send, track, reconcile — partial payments and deposits included.' },
-                { num: '→', title: 'QuickBooks Online sync', body: 'Two-way sync of clients, invoices, and payments.' },
+                { num: '→', title: 'Money dashboard', body: "What needs doing with your money, plus how much of this year's overhead your crews' posted hours have covered." },
+                { num: '→', title: 'Rates & Overhead', body: 'Burdened labor and equipment rates and overhead pools, kept as dated versions. Feeds job costing.' },
+                { num: '→', title: 'Invoices & Payments', body: 'Create invoices from estimates, email them and record check or cash payments. Online payments are in development.' },
+                { num: '→', title: 'QuickBooks import', body: 'Bring customers and open invoices over from QuickBooks export files. QuickBooks stays your books.' },
               ]}
             />
           </div>
@@ -181,22 +181,22 @@ export function FeaturesPage() {
             </div>
             <h2>The nervous system for field teams.</h2>
             <p class="lede">
-              Schedule the week. Dispatch the crews. Manage recurring services. Track work orders, assets, maintenance,
-              inventory, tools, and time. Operations in Groundwork isn't an afterthought — it's half the system.
+              Schedule the week. Dispatch the crews. Manage recurring service plans. Track work orders, assets,
+              maintenance, tools, stock and time. Operations in Groundwork isn't an afterthought: it's half the system.
             </p>
             <SplitList
               items={[
-                { num: '→', title: 'Schedule & Dispatch', body: 'Calendar view, crew assignments, drag-to-reschedule.' },
-                { num: '→', title: 'Recurring Services', body: 'Maintenance contracts and seasonal work that runs itself.' },
-                { num: '→', title: 'Work Orders & Crew View', body: 'Every scheduled job with scope, crew, and status.' },
-                { num: '→', title: 'Assets, Maintenance, Inventory, Tools', body: 'Track equipment, service intervals, and material usage.' },
-                { num: '→', title: 'Time Tracker & Timesheet Review', body: 'Clock in / out from the truck. Approve at the office.' },
+                { num: '→', title: 'Schedule & Dispatch', body: 'A week board with a lane per crew, drag-and-drop jobs and crew capacity.' },
+                { num: '→', title: 'Recurring Services', body: 'Recurring service plans and visits, with photos and a draft invoice for each visit.' },
+                { num: '→', title: 'Work Orders & Crew View', body: 'Single- and multi-day work orders with scope, crew and notes. Crews don\'t see prices.' },
+                { num: '→', title: 'Assets, Maintenance, Inventory, Tools', body: 'Track equipment, maintenance schedules, tools and stock.' },
+                { num: '→', title: 'Time Tracker & Timesheet Review', body: 'Clock in and out against the job, with breaks. Approve timesheets in batches at the office.' },
               ]}
             />
           </div>
           <div class="pm" style="grid-template-columns: 1fr; box-shadow: var(--shadow-lg); min-height: 500px;">
             <PMMain>
-              <PMTitleRow title="Dispatch Board" sub="WEEK OF JULY 7" />
+              <PMTitleRow title="Dispatch Board" sub="THIS WEEK · SAMPLE DATA" />
               <PMStats
                 stats={[
                   { label: 'Scheduled', value: '18' },
@@ -209,9 +209,9 @@ export function FeaturesPage() {
                 <div class="pm-card">
                   <div class="pm-card-h">Crews <span class="chip">Today's dispatched jobs</span></div>
                   {[
-                    { crew: 'Crew A', label: 'Knesley · Pool Coping', status: '● On site 07:12', color: 'var(--gw-green-500)' },
-                    { crew: 'Crew B', label: 'Recurring maint. · 6 stops', status: '● En route', color: 'var(--gw-amber-500)' },
-                    { crew: 'Crew C', label: 'Patel · Hardscape', status: '● On site 07:45', color: 'var(--gw-green-500)' },
+                    { crew: 'Crew A', label: 'Ellison · Pool Coping', status: '● In progress', color: 'var(--gw-green-600)' },
+                    { crew: 'Crew B', label: 'Recurring maint. · 6 stops', status: '● Scheduled', color: '#946212' },
+                    { crew: 'Crew C', label: 'Patel · Hardscape', status: '● In progress', color: 'var(--gw-green-600)' },
                   ].map((row, i) => (
                     <div style={`display: flex; justify-content: space-between; padding: 8px 0; font-size: 12px;${i < 2 ? ' border-bottom: 1px solid var(--gw-cream-300);' : ''}`}>
                       <span><strong>{row.crew}</strong><br /><span style="color: var(--gw-ink-500); font-size: 11px;">{row.label}</span></span>
@@ -222,9 +222,9 @@ export function FeaturesPage() {
                 <div class="pm-card">
                   <div class="pm-card-h">Activity Feed</div>
                   {[
-                    { text: 'Crew A checked in · Knesley', time: '07:12' },
-                    { text: 'Crew C checked in · Patel', time: '07:45' },
-                    { text: 'Crew B en route · Maint. stop 2 of 6', time: '08:10' },
+                    { text: 'Crew A clocked in · Ellison', time: '07:12' },
+                    { text: 'Crew C clocked in · Patel', time: '07:45' },
+                    { text: 'Crew B completed · Maint. stop 2 of 6', time: '08:10' },
                   ].map((row, i) => (
                     <div style={`padding: 8px 0; font-size: 11.5px; color: var(--gw-ink-700);${i < 2 ? ' border-bottom: 1px solid var(--gw-cream-300);' : ''}`}>
                       {row.text}
@@ -243,12 +243,12 @@ export function FeaturesPage() {
         <div class="wrap split">
           <div class="pm" style="grid-template-columns: 1fr; box-shadow: var(--shadow-lg); min-height: 500px;">
             <PMMain>
-              <PMTitleRow title="Roles & Permissions" sub="● LIVE" />
+              <PMTitleRow title="Roles & Permissions" sub="SAMPLE" />
               <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 16px;">
                 {[
                   { icon: 'key', label: 'Owner', views: 'Full access' },
-                  { icon: 'clipboard', label: 'Management', views: '43 views' },
-                  { icon: 'briefcase', label: 'Sales', views: '21 views' },
+                  { icon: 'clipboard', label: 'Office Mgr', views: '43 views' },
+                  { icon: 'briefcase', label: 'Sales Rep', views: '21 views' },
                   { icon: 'ruler', label: 'Estimator', views: '7 views' },
                   { icon: 'eye', label: 'View Only', views: '4 views' },
                 ].map((r) => (
@@ -266,8 +266,8 @@ export function FeaturesPage() {
                   rows={[
                     { label: 'Command Center', access: [true, true, true, true] },
                     { label: 'Pipeline', access: [true, true, false, false] },
-                    { label: 'Money Loop', access: [true, false, false, false] },
-                    { label: 'Budget & Rates', access: [true, false, true, false] },
+                    { label: 'Money', access: [true, false, false, false] },
+                    { label: 'Rates & Overhead', access: [false, false, false, false] },
                     { label: 'Schedule', access: [true, true, true, true] },
                     { label: 'Admin Settings', access: [true, false, false, false] },
                   ]}
@@ -282,16 +282,16 @@ export function FeaturesPage() {
             </div>
             <h2>Configure once. Run everywhere.</h2>
             <p class="lede">
-              The most under-rated feature in Groundwork is its permission model. Every screen in the platform is
-              individually assignable to roles. Start from a sensible company default, then customize per person.
+              The most under-rated feature in Groundwork is its permission model. Screens are assigned by role, and
+              the server enforces it. Start from sensible defaults, then adjust what each role sees.
             </p>
             <SplitList
               items={[
-                { num: '→', title: 'Six default roles', body: 'Owner, Management, Sales, Estimator, Field, View-only — configurable.' },
+                { num: '→', title: 'Built-in roles', body: 'Owner, admin, office manager, sales rep, estimator, division manager, foreman, laborer, mechanic and view-only.' },
                 { num: '→', title: 'Screen-level access matrix', body: 'Grant Pipeline but not Financial. Grant Reports but not Payments.' },
-                { num: '→', title: 'Client Portal', body: "Invite clients to a scoped, read-only portal. Staff manage access and can preview a client's exact view." },
-                { num: '→', title: 'AAR Template builder', body: 'Configure the end-of-day field report question set — Yes/No, text, rating, checklist, dropdown.' },
-                { num: '→', title: 'Approval queue & audit log', body: 'Approve estimates, flag anomalies, see who changed what.' },
+                { num: '→', title: 'Client Portal', body: "Clients see only their own records and approve or decline estimates online. Staff manage access and can preview a client's exact view." },
+                { num: '→', title: 'AAR Template builder', body: 'Configure the end-of-day field report question set: Yes/No, text, rating, checklist, pick-list.' },
+                { num: '→', title: 'Review queues & activity history', body: 'Approve timesheets and imports, review end-of-day reports, and see who changed what.' },
               ]}
             />
           </div>
@@ -305,17 +305,17 @@ export function FeaturesPage() {
             <span class="eyebrow" style="color: #7CC9A3;">Field &amp; Daily Dashboards</span>
             <h2 style="color: var(--gw-cream-100); margin-top: 20px;">The bridge between the office and the truck.</h2>
             <p class="lede" style="color: #B7CFC1;">
-              The office runs on desktops. The field runs on phones. Groundwork's My Day, Team View, and Field Mode
-              connect the two without asking either side to change how they work — and Groundwork AI sits on top
-              of all three, on every screen.
+              The office runs on desktops. The field runs on phones. Groundwork's My Day, Command Center and Field Mode
+              connect the two without asking either side to change how they work, and Groundwork AI opens from any
+              screen.
             </p>
           </div>
           <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;">
             {[
-              { letter: 'M', title: 'My Day', body: 'Personal daily view — open, overdue, upcoming, and a daily start-up checklist. Every role gets one, tuned to their work.' },
-              { letter: 'T', title: 'Team View', body: "Managers see every rep's day, every crew's status, every follow-up state — one screen, no reports." },
-              { letter: 'F', title: 'Field Mode', body: 'Rugged mobile-first view for foremen and crews. Route, scope, clock, photos, After Action Report. Nothing else.' },
-              { letter: 'AI', title: 'Groundwork AI', body: 'A slide-over assistant on every screen — Home, Suggestions, an owner-level Coach that flags at-risk deals, Setup, and free-text Chat that already knows the page you\'re on.' },
+              { letter: 'M', title: 'My Day', body: 'A start-of-day view of tasks and follow-ups: overdue, due today and upcoming.' },
+              { letter: 'C', title: 'Command Center', body: 'Owner and office dashboards for pipeline, operations and business performance, filtered by what each role may see.' },
+              { letter: 'F', title: 'Field Mode', body: 'Runs in the phone browser for foremen and crews: work orders, scope, time clock, photos, end-of-day report. Needs a data connection.' },
+              { letter: 'AI', title: 'Groundwork AI', body: 'Rule-based suggestions, a setup checklist and a Coach that flags deals going quiet. AI drafting and chat are in development; nothing is sent without a person confirming it.' },
             ].map((c) => (
               <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--r-lg); padding: 32px;">
                 <div style="width: 32px; height: 32px; border-radius: 7px; background: var(--gw-forest-700); color: var(--gw-green-100); display: grid; place-items: center; font-weight: 700; margin-bottom: 18px;">{c.letter}</div>
@@ -328,14 +328,14 @@ export function FeaturesPage() {
           <div style="margin-top: 40px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--r-lg); overflow: hidden; max-width: 420px; margin-left: auto; margin-right: 0;">
             <div style="display: flex; gap: 4px; padding: 12px 14px 0;">
               {['Home', 'Suggestions', 'Coach', 'Setup', 'Chat'].map((t, i) => (
-                <span style={`font-size: 10px; letter-spacing: 0.04em; padding: 6px 9px; border-radius: 5px 5px 0 0; ${i === 2 ? 'background: rgba(255,255,255,0.08); color: white; font-weight: 600;' : 'color: #7A9788;'}`}>{t}</span>
+                <span style={`font-size: 10px; letter-spacing: 0.04em; padding: 6px 9px; border-radius: 5px 5px 0 0; ${i === 2 ? 'background: rgba(255,255,255,0.08); color: white; font-weight: 600;' : 'color: #9AB8A9;'}`}>{t}</span>
               ))}
             </div>
             <div style="padding: 16px 18px 20px; border-top: 1px solid rgba(255,255,255,0.08);">
               <div style="font-size: 10px; letter-spacing: 0.1em; color: #7CC9A3; text-transform: uppercase; font-weight: 600; margin-bottom: 10px;">Coach · Deals going quiet</div>
               {[
-                { name: 'Nicole Knesley', detail: 'Pool Coping · $58,200 · no contact 7 days', risk: '$58,200 at risk' },
-                { name: 'Sydney Lampard', detail: 'Deck lighting · $18,000 · missed follow-up', risk: '$18,000 at risk' },
+                { name: 'Maya Ellison', detail: 'Pool Coping · $58,200 · no contact 7 days', risk: '$58,200 at risk' },
+                { name: 'Jordan Pike', detail: 'Deck lighting · $18,000 · missed follow-up', risk: '$18,000 at risk' },
               ].map((d, i) => (
                 <div style={`background: rgba(255,255,255,0.05); border-left: 3px solid var(--gw-red-500); border-radius: 6px; padding: 10px 12px;${i < 1 ? ' margin-bottom: 8px;' : ''}`}>
                   <div style="font-size: 12.5px; font-weight: 600; color: white; margin-bottom: 2px;">{d.name}</div>

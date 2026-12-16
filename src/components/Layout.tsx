@@ -3,10 +3,18 @@ import { SiteNav } from './SiteNav'
 import { SiteFooter } from './SiteFooter'
 import { ChatWidget } from './ChatWidget'
 
+// Asset URLs carry the build SHA so a page from one deployment never pairs
+// with CSS/JS from another while Cloudflare rolls a release out (MKT-10).
+const ASSET_VERSION = (typeof __BUILD_SHA__ === 'string' ? __BUILD_SHA__ : 'dev').slice(0, 12)
+
 interface LayoutProps {
   title: string
   description: string
   path: string
+  /** Prototype/preview pages: keep out of search and point canonical at the live page. */
+  noindex?: boolean
+  /** Preview hosts only: load the draft pricing math for the test-mode calculator. */
+  pricingDraft?: boolean
   // Optional extra JSON-LD object(s) a specific page wants to emit in
   // addition to the site-wide Organization + SoftwareApplication graph
   // below (e.g. FAQPage on /faq). Rendered as additional <script
@@ -50,18 +58,16 @@ const SOFTWARE_APPLICATION_LD = {
   '@id': `${SITE_ORIGIN}/#software`,
   name: 'Groundwork CRM',
   applicationCategory: 'BusinessApplication',
-  operatingSystem: 'Web, iOS, Android',
+  // Web only: there are no app-store apps (claim store_apps). No `offers`
+  // block: pricing has no approved product source of truth yet (MKT-06), and
+  // the old "$25" offer misstated the entry price. No ratings or reviews,
+  // ever, unless real and verified (MKT-09).
+  operatingSystem: 'Web',
   url: SITE_ORIGIN,
-  description: 'A CRM and operations platform built for landscape, home service, and field service companies — sales pipeline, scheduling, dispatch, invoicing, and AI-assisted follow-up in one system.',
-  offers: {
-    '@type': 'Offer',
-    price: '25',
-    priceCurrency: 'USD',
-    description: 'Starting at $25/mo per additional user on top of the base plan — see /pricing for full plan tiers.',
-  },
+  description: 'A CRM and operations platform for landscape, home service and field service companies: pipeline, estimates, scheduling, work orders, time tracking and job costing in one system.',
 }
 
-export function Layout({ title, description, path, structuredData, children }: PropsWithChildren<LayoutProps>) {
+export function Layout({ title, description, path, structuredData, noindex, pricingDraft, children }: PropsWithChildren<LayoutProps>) {
   const canonicalUrl = `${SITE_ORIGIN}${path}`
   const graph = [ORGANIZATION_LD, SOFTWARE_APPLICATION_LD, ...(structuredData ?? [])]
   const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
@@ -72,6 +78,7 @@ export function Layout({ title, description, path, structuredData, children }: P
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>{title}</title>
         <meta name="description" content={description} />
+        {noindex && <meta name="robots" content="noindex, nofollow" />}
         <link rel="canonical" href={canonicalUrl} />
         <link rel="icon" type="image/png" href="/static/assets/favicon.png" />
 
@@ -100,7 +107,7 @@ export function Layout({ title, description, path, structuredData, children }: P
           href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap"
           rel="stylesheet"
         />
-        <link rel="stylesheet" href="/static/styles.css" />
+        <link rel="stylesheet" href={`/static/styles.css?v=${ASSET_VERSION}`} />
 
         {/* Structured data (JSON-LD) — Organization + SoftwareApplication on
             every page, plus whatever this specific page added via
@@ -113,17 +120,19 @@ export function Layout({ title, description, path, structuredData, children }: P
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       </head>
       <body>
+        <a class="skip-link" href="#main">Skip to content</a>
         <SiteNav path={path} />
-        {children}
+        <main id="main" tabindex={-1}>
+          {children}
+        </main>
         <SiteFooter />
         <ChatWidget path={path} />
-        {/* Pricing math — compiled from src/lib/pricing.ts (see that file's
-            header comment). Loaded before site.js so bindPricingCalculator()
-            and Groundwork AI's chat widget can both read window.GroundworkPricing
-            without recomputing the formula themselves. */}
-        <script src="/static/pricing.js"></script>
-        <script src="/static/site.js"></script>
-        <script src="/static/chat-widget.js"></script>
+        {/* Draft pricing math, compiled from src/lib/pricing.ts. Only the
+            test-mode calculator on preview hosts loads it; /draft/pricing.js
+            is a 404 on production while pricing is unpublished. */}
+        {pricingDraft && <script src={`/draft/pricing.js?v=${ASSET_VERSION}`}></script>}
+        <script src={`/static/site.js?v=${ASSET_VERSION}`}></script>
+        <script src={`/static/chat-widget.js?v=${ASSET_VERSION}`}></script>
       </body>
     </html>
   )

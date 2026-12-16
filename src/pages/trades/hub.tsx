@@ -13,7 +13,7 @@ export function TradesHubPage() {
       <SubpageHero
         eyebrow="Trades"
         title={<>Built for real trades. Configured for&nbsp;<em style="font-style: italic; color: var(--gw-forest-700);">yours.</em></>}
-        lede='Groundwork is not a generic CRM with a "field service" checkbox. It is shaped by how service businesses actually run — and configured to your specific stages, service lines, and workflows during onboarding.'
+        lede='Groundwork is not a generic CRM with a "field service" checkbox. It is shaped by how service businesses actually run — and set up with your own pipeline stages, service lines and price list during onboarding.'
         secondaryHref="/roles"
         secondaryLabel="See roles"
       />
@@ -42,9 +42,9 @@ export function TradesHubPage() {
           </div>
           <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;">
             {[
-              { n: '01', title: 'Configured to your work', body: 'Stages, service lines, checklists, and templates set to your specific business during onboarding — not out of a box.' },
-              { n: '02', title: 'Connects office to field', body: 'Sales, dispatch, invoicing, and field execution in one system — so the crew already knows what sales sold.' },
-              { n: '03', title: 'Owner-first clarity', body: 'Pipeline value, cash position, ops load — a single glance in the morning tells you where the business is.' },
+              { n: '01', title: 'Configured to your work', body: 'Pipeline stages, services, price list and end-of-day questions set to your business during onboarding.' },
+              { n: '02', title: 'Connects office to field', body: 'Sales, scheduling, work orders and invoicing in one system, so the crew already knows what sales sold.' },
+              { n: '03', title: 'Owner-first clarity', body: 'Pipeline, the week\u2019s schedule and what each job cost, in one place you can check each morning.' },
             ].map((item) => (
               <div>
                 <div style="font-family: var(--font-serif); font-size: 48px; color: var(--gw-forest-700); font-weight: 400; line-height: 1; margin-bottom: 16px;">
@@ -62,7 +62,7 @@ export function TradesHubPage() {
         <div class="wrap">
           <div style="text-decoration: none; background: var(--gw-cream-100); border: 1px solid var(--gw-line); border-radius: var(--r-lg); padding: 36px 34px;">
             <div style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gw-forest-600); font-weight: 600; margin-bottom: 16px;">
-              Multi-role · Multi-location · Franchise · Ops at scale
+              Multi-role · Multi-crew · Ops at scale
             </div>
             <div style="font-family: var(--font-serif); font-size: 28px; font-weight: 500; color: var(--gw-ink-900); margin-bottom: 12px;">
               Running more than one trade, or one crew?
@@ -78,8 +78,8 @@ export function TradesHubPage() {
       </section>
 
       <CTABand
-        title={<>Let us configure Groundwork for <em>your</em> trade — live.</>}
-        description="30 minutes with a specialist. Real data. Real workflow. Real outcome."
+        title={<>See Groundwork set up for <em>your</em> trade.</>}
+        description="Book a walkthrough call and we’ll go through your trade’s workflow with you."
         secondaryHref="/start"
         secondaryLabel="Start here"
       />

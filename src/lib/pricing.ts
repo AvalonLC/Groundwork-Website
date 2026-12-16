@@ -36,6 +36,20 @@ export const CALC_PLANS: CalcPlan[] = [
   { key: 'pro', name: 'Pro', basePrice: 459, includedUsers: 10, perUserPrice: 25 },
 ]
 
+/**
+ * Public pricing switch (owner direction, 2026-12-15). The figures in this
+ * file have no approved canonical source and conflict with the product's own
+ * catalog (see docs/pricing-decision.md), so nothing may show them publicly:
+ * the pricing page shows no numbers on production, the calculator renders only
+ * on preview hosts in test mode, and the chat assistant's pricing and ROI tools
+ * are switched off. Flip to true only once the owner approves a pricing source.
+ */
+export const PRICING_PUBLISHED = false
+
+/** What every public surface says instead of a price while PRICING_PUBLISHED is false. */
+export const PRICING_UNPUBLISHED_MESSAGE =
+  'Groundwork pricing isn’t published yet. We’re onboarding early customers one at a time, and pricing is set with you on a walkthrough call. Contact us at contact@groundwork-crm.com or book a walkthrough.'
+
 // Company-wide AI add-on, priced flat per company (never multiplied by user
 // count). "Included" is the $0 default that every plan already ships with;
 // the rest are optional packages layered on top.
@@ -109,30 +123,27 @@ export const PLAN_ADDED_FEATURES: Record<string, string[]> = {
   core: [
     'Pipeline, Leads, Clients & Properties',
     'Estimates & proposals',
-    'Communications & templates',
+    'Email & templates',
     'Schedule Board & Dispatch',
     'Work Orders & Time Tracker',
-    'Invoices & Payments',
+    'Invoices & payment recording',
     'Field Mode (mobile) & After Action Reports',
   ],
   growth: [
-    'Business Pulse, Money Loop & Operations Snapshot',
-    'Budget & Rates — burdened labor & equipment costing',
+    'Command Center & Money dashboard',
+    'Rates & Overhead — burdened labor & equipment costing',
     'Recurring services & asset/maintenance tracking',
-    'Deposits & statements',
+    'Statement & QuickBooks file uploads',
     'Approval queue',
-    'Academy — role-based training',
+    'In-product Academy training',
   ],
   pro: [
-    'Automation Center & workflow builder',
-    'Audit log',
+    'Internal automations (tasks, reminders, notifications)',
+    'Activity history',
     'Client Portal — invite, activity log, preview as client',
-    'Groundwork AI Coach — owner-level at-risk deal alerts',
+    'Groundwork AI coach — flags deals going quiet',
     'System config, custom templates & AAR question builder',
-    'SSO / SAML',
-    'API access',
-    'Dedicated success manager',
-    'Bring your own OpenAI API key available',
+    'Option to use your own AI provider key',
   ],
 }
 
@@ -251,7 +262,7 @@ export function calculateRoi(
   const dollarsSavedPerMonth = hoursSavedPerMonth * hourlyCostUsd
 
   const assumptions: string[] = [
-    `Estimate assumes ~${Math.round(ROI_TIME_SAVINGS_FRACTION * 100)}% of current admin/scheduling/invoicing time is reclaimed by consolidating into one system — a planning estimate, not a guarantee, and it will vary by business.`,
+    `Estimate assumes ~${Math.round(ROI_TIME_SAVINGS_FRACTION * 100)}% of current admin/scheduling/invoicing time is reclaimed by consolidating into one system. This is a planning assumption you can change, not a figure measured from Groundwork customers, and results will vary.`,
     `Based on ${adminHoursPerWeek} admin hour${adminHoursPerWeek === 1 ? '' : 's'}/week today at an assumed $${hourlyCostUsd}/hr loaded cost${Number.isFinite(hourlyCostUsdInput) && (hourlyCostUsdInput as number) > 0 ? '' : ' (default — tell me your real number for a more accurate estimate)'}.`,
   ]
 

@@ -7,21 +7,21 @@ export function LaborersPage() {
   const assignments = [
     {
       n: '1',
-      title: 'Knesley · Pool Coping',
-      meta: 'Lorton VA · Crew A · Foreman: Miguel',
+      title: 'Ellison · Pool Coping',
+      meta: 'Maple Ridge · Crew A · Foreman: Miguel',
       status: 'On site',
       active: true,
     },
     {
       n: '2',
-      title: 'McDermott · Front Garden',
-      meta: 'Arlington VA · 13:00',
+      title: 'Delgado · Front Garden',
+      meta: 'Brookfield · 13:00',
       status: 'Scheduled',
     },
     {
       n: '3',
-      title: 'Karamsetty · Tree Install',
-      meta: 'Vienna VA · 15:30',
+      title: 'Whitaker · Tree Install',
+      meta: 'Oak Hollow · 15:30',
       status: 'Scheduled',
     },
   ]
@@ -35,7 +35,7 @@ export function LaborersPage() {
       <SubpageHero
         eyebrow="Role · Laborer"
         title={<>Clean handoff. Cleaner&nbsp;<em style="font-style: italic; color: var(--gw-forest-700);">day.</em></>}
-        lede="Field crews do not need a CRM. They need to know where they're going, who they're with, what the job is, and when they're done. Groundwork gives them a distraction-free view built for that."
+        lede="Field crews do not need a CRM. They need to know where they're going, who they're with, what the job is, and when they're done. Groundwork gives crew members a focused view in the phone's browser built for that."
         secondaryHref="/roles"
         secondaryLabel="See all roles"
       />
@@ -46,23 +46,23 @@ export function LaborersPage() {
             <span class="eyebrow">What crews see</span>
             <h2 style="margin-top: 20px;">Just today. Nothing else.</h2>
             <p class="lede">
-              Laborers get a read-only view of today's stops, their crew, their foreman, and a simple clock in /
-              clock out flow. No pricing. No pipeline. No possible way to break anything.
+              Crew members see today's jobs, their crew, their foreman and a simple clock in / clock out
+              flow. No pricing. No pipeline. Permissions are enforced on the server.
             </p>
             <SplitList
               items={[
-                { num: '→', title: 'Assigned stops only', body: 'No pipeline. No pricing. Just your work today.' },
-                { num: '→', title: 'Clock in from the truck', body: "Time tracker aware of the job you're on." },
-                { num: '→', title: 'End-of-day report', body: 'A short After Action Report before clock-out — a couple of taps, then done.' },
-                { num: '→', title: 'Read-only, always safe', body: "You can't accidentally break anything." },
-                { num: '→', title: '15-minute training', body: 'Full crew onboarded in a single tailgate meeting.' },
+                { num: '→', title: 'Assigned work only', body: 'No pipeline. No pricing. Just your work today.' },
+                { num: '→', title: 'Clock in to the job', body: "Clock in and out against the job you're on, with breaks." },
+                { num: '→', title: 'End-of-day report', body: 'A short report before clock-out with the questions your company sets.' },
+                { num: '→', title: 'Limited by role', body: 'Crew members only see the screens their role allows.' },
+                { num: '→', title: 'Runs in the browser', body: 'No app store download. Add it to the home screen. Needs a data connection.' },
               ]}
             />
           </div>
           <WithTryItLink panel="workorders" label="Try work orders yourself">
           <PM minHeight={460} shadow="var(--shadow-lg)">
             <PMMain>
-              <PMTitleRow title="My Work" sub="LABORER · DIEGO" />
+              <PMTitleRow title="My Work" sub="CREW MEMBER · SAMPLE DATA" />
               <PMCard heading="Today's Assignments" chip="3 stops">
                 {assignments.map((a) => (
                   <div style="display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--gw-cream-300);">
@@ -91,16 +91,16 @@ export function LaborersPage() {
 
       <RelatedCards
         items={[
-          { href: '/product/mobile', title: 'Mobile app', desc: 'The whole mobile experience.' },
+          { href: '/product/mobile', title: 'Mobile & Field Mode', desc: 'The whole mobile experience.' },
           { href: '/roles/foremen', title: 'For foremen', desc: 'The field-lead view.' },
           { href: '/roles', title: 'All roles', desc: 'See how the team fits together.' },
-          { href: '/product/admin', title: 'Permissions', desc: 'How view-only access works.' },
+          { href: '/product/admin', title: 'Permissions', desc: 'How role permissions work.' },
         ]}
       />
 
       <CTABand
         title={<>Put the crew on the same page — <em>literally.</em></>}
-        description="Book a demo — we'll show you the laborer view."
+        description="Book a walkthrough — we'll show you the crew view."
         secondaryHref="/start"
         secondaryLabel="Start here"
       />

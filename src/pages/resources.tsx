@@ -8,12 +8,12 @@ export function ResourcesPage() {
     {
       href: '/academy',
       title: 'Groundwork Academy',
-      desc: 'Structured training tracks for every seat — Sales Academy, Estimating 101, Financial Literacy, and the CRM Guide.',
+      desc: 'Free training tracks on this website — Sales Academy, Estimating 101, Financial Literacy, and the CRM Guide.',
     },
     {
-      href: '#implementation',
-      title: 'Implementation guide',
-      desc: 'What to expect from a Groundwork rollout — week-by-week, role-by-role. Data checklist, training plan, go-live protocol.',
+      href: '/blog/what-a-3-week-rollout-looks-like',
+      title: 'Planning a rollout',
+      desc: 'Practical guidance for moving to a new CRM: start with one workflow, keep your accounting and payroll, import in reviewed batches.',
     },
     {
       href: '/blog',
@@ -21,14 +21,14 @@ export function ResourcesPage() {
       desc: 'Writing about running service businesses well — process, people, systems, and the software that supports the work.',
     },
     {
-      href: '#help',
-      title: 'Help center',
-      desc: 'Product documentation, troubleshooting guides, and video walkthroughs for every workspace.',
+      href: '/contact',
+      title: 'Support',
+      desc: 'There is no public help center yet. Customers get support by email; reach us through the contact page.',
     },
     {
-      href: '#api',
-      title: 'API docs',
-      desc: 'REST API + webhooks. Build custom integrations against every object in Groundwork.',
+      href: '/explore',
+      title: 'Sample workspace',
+      desc: 'Click through a sample Groundwork workspace with fictional data. It shows the screens; it is not the live product.',
     },
     {
       href: '/faq',
@@ -42,7 +42,7 @@ export function ResourcesPage() {
   return (
     <Layout
       title="Resources — Groundwork CRM"
-      description="Groundwork Academy, implementation guides, FAQ, blog, help center, and API docs."
+      description="Groundwork Academy training, rollout planning, FAQ, blog, a sample workspace and support contacts."
       path="/resources"
     >
       <section class="section subpage-hero">
@@ -52,7 +52,7 @@ export function ResourcesPage() {
             Everything to help you use&nbsp;<em style="font-style: italic; color: var(--gw-forest-700);">Groundwork.</em>
           </h1>
           <p class="lede">
-            Structured training, implementation playbooks, help documentation, and a growing library of writing about
+            Free training, rollout planning, a sample workspace, and a growing library of writing about
             how service businesses actually run.
           </p>
         </div>
@@ -83,11 +83,11 @@ export function ResourcesPage() {
         <div class="wrap split" style="align-items: center;">
           <div class="split-content">
             <span class="eyebrow">Groundwork Academy</span>
-            <h2 style="margin-top: 20px;">Structured training, built into the platform.</h2>
+            <h2 style="margin-top: 20px;">Structured training, free on this site.</h2>
             <p class="lede">
-              Groundwork Academy isn't a PDF nobody reads. It's a set of role-specific training tracks — Sales
-              Academy, Estimating 101, Financial Literacy, and the CRM Guide — with progress tracking, phase
-              checklists, and a live view of who has finished what.
+              Groundwork Academy on this website isn't a PDF nobody reads. It's a set of role-specific training
+              tracks — Sales Academy, Estimating 101, Financial Literacy, and the CRM Guide — with lesson notes
+              and phase checklists. It is separate from the short training modules inside the product.
             </p>
             <a
               href="/academy"
@@ -98,13 +98,13 @@ export function ResourcesPage() {
           </div>
           <PM minHeight={460} shadow="var(--shadow-lg)">
             <PMMain>
-              <PMTitleRow title="Sales Academy" sub="TRAINING · TEAM PROGRESS" />
+              <PMTitleRow title="Sales Academy" sub="TRAINING · SAMPLE PROGRESS" />
               <PMStats
                 stats={[
                   { label: 'Enrolled', value: '6' },
                   { label: 'Completed', value: '4', variant: 'sold' },
                   { label: 'In Progress', value: '2' },
-                  { label: 'Avg. Score', value: '91%' },
+                  { label: 'Phases', value: '4' },
                 ]}
               />
               <PMCard heading="Training Phases" chip="4 phases">
@@ -164,7 +164,7 @@ export function ResourcesPage() {
 
       <CTABand
         title={<>Prefer to see the software in&nbsp;action?</>}
-        description="A specialist will show you how Groundwork solves the problems this content is talking about."
+        description="Book a walkthrough call, or click through the sample workspace first."
         secondaryHref="/start"
         secondaryLabel="Start here"
       />

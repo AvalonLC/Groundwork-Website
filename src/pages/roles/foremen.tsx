@@ -8,34 +8,34 @@ export function ForemenPage() {
     {
       status: 'STOP 1 · IN PROGRESS',
       time: '08:00 – 11:30',
-      title: 'Knesley · Pool Coping',
-      meta: '6005 Chapman Rd, Lorton VA · Crew A (4)',
+      title: 'Ellison · Pool Coping',
+      meta: '118 Sample Lane, Maple Ridge · Crew A (4)',
       accent: true,
     },
     {
       status: 'STOP 2 · SCHEDULED',
       time: '13:00 – 15:00',
-      title: 'McDermott · Front Garden Bed',
-      meta: 'Arlington VA · Crew A (2)',
+      title: 'Delgado · Front Garden Bed',
+      meta: 'Brookfield · Crew A (2)',
     },
     {
       status: 'STOP 3 · SCHEDULED',
       time: '15:30 – 17:00',
-      title: 'Karamsetty · Backyard Tree Install',
-      meta: 'Vienna VA · Crew A (4)',
+      title: 'Whitaker · Backyard Tree Install',
+      meta: 'Oak Hollow · Crew A (4)',
     },
   ]
 
   return (
     <Layout
       title="For foremen — Groundwork CRM"
-      description="Field-first mobile workspace built for foremen who lead crews."
+      description="A phone-browser workspace built for foremen who lead crews."
       path="/roles/foremen"
     >
       <SubpageHero
         eyebrow="Role · Foreman"
         title={<>Show up&nbsp;<em style="font-style: italic; color: var(--gw-forest-700);">ready.</em> Every job.</>}
-        lede="Foremen open Groundwork on their phone in the truck. Today's stops, crew assignments, scope, safety checklists, materials, and a clean way to log time and progress from the field."
+        lede="Foremen open Groundwork in their phone's browser in the truck. Today's jobs, crew assignments, scope and notes, plus a clean way to log time and the end-of-day report from the field."
         primaryLabel="Book a foreman demo"
         secondaryHref="/roles"
         secondaryLabel="See all roles"
@@ -45,29 +45,29 @@ export function ForemenPage() {
         <div class="wrap split">
           <div class="split-content">
             <span class="eyebrow">The truck view</span>
-            <h2 style="margin-top: 20px;">Route, scope, crew, log.</h2>
+            <h2 style="margin-top: 20px;">Jobs, scope, crew, log.</h2>
             <p class="lede">
-              Field Mode is designed for the phone in the truck. Big touch targets. High contrast. Offline-capable.
-              No pipeline. No pricing. Just the day.
+              Field Mode runs in the phone's web browser and can be added to the home screen. It needs a data
+              connection. No pipeline. No pricing. Just the day.
             </p>
             <SplitList
               items={[
-                { num: '→', title: "Today's route", body: 'Ordered stops with client, address, and job context.' },
-                { num: '→', title: 'Scope + files at the property', body: 'Notes from sales, photos, plans, materials list.' },
-                { num: '→', title: 'Crew & time tracking', body: "Who's on site, when they clocked in, where they are now." },
-                { num: '→', title: 'Safety checklists', body: 'JHA / tailgate meeting checklists per job.' },
-                { num: '→', title: 'After Action Report', body: 'A short end-of-day report is required before clock-out — the office gets a clean feed, not a text message.' },
+                { num: '→', title: "Today's jobs", body: 'The day\'s work orders with client, address and job context.' },
+                { num: '→', title: 'Scope + notes', body: 'Scope, crew and notes on each work order. Crews never see prices or margins.' },
+                { num: '→', title: 'Time tracking', body: 'Crews clock in and out against the job, with breaks.' },
+                { num: '→', title: 'Your own checklists', body: 'Add checklist questions (for example a tailgate safety check) to the end-of-day report.' },
+                { num: '→', title: 'End-of-day report', body: 'A short report with your own questions that you can require before clock-out, so the office gets a clean record, not a text message.' },
               ]}
             />
           </div>
           <WithTryItLink panel="schedule" label="Try the schedule yourself">
           <div class="pm" style="grid-template-columns: 1fr; box-shadow: var(--shadow-lg); min-height: 460px; overflow:hidden;">
-            <main class="pm-main" style="background: var(--gw-forest-900); color: var(--gw-cream-100);">
+            <div class="pm-main" role="group" aria-label="Sample workspace preview, fictional data" tabindex={0} style="background: var(--gw-forest-900); color: var(--gw-cream-100);">
               <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 16px;">
                 <div style="font-family: var(--font-serif); font-size: 22px; font-weight: 500;">
                   Field Mode{' '}
                   <span style="font-family: var(--font-sans); font-size: 10.5px; color: #7CC9A3; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; margin-left: 12px;">
-                    FOREMAN · JULY 8
+                    FOREMAN · TODAY
                   </span>
                 </div>
                 <span style="background: var(--gw-green-500); color: white; padding: 5px 12px; border-radius: 5px; font-size: 11px; font-weight: 500;">
@@ -88,7 +88,7 @@ export function ForemenPage() {
                   </div>
                 ))}
               </div>
-            </main>
+            </div>
           </div>
           </WithTryItLink>
         </div>
@@ -105,9 +105,9 @@ export function ForemenPage() {
                   { label: 'Hours So Far', value: '4h 12m' },
                 ]}
               />
-              <PMCard heading="Crew A · On The Clock" chip="Live">
+              <PMCard heading="Crew A · On The Clock" chip="Sample">
                 {[
-                  { name: 'N. Knesley (you)', job: 'Pool Coping · Stop 1', time: '4h 12m' },
+                  { name: 'M. Ellison (you)', job: 'Pool Coping · Stop 1', time: '4h 12m' },
                   { name: 'R. Chavez', job: 'Pool Coping · Stop 1', time: '4h 12m' },
                   { name: 'S. Muñoz', job: 'Pool Coping · Stop 1', time: '3h 50m' },
                 ].map((r, i) => (
@@ -124,14 +124,14 @@ export function ForemenPage() {
           </MockFrameWithLink>
           <SplitContent
             eyebrow="Time Tracker"
-            title="Clock the crew in once. Everyone rides along."
-            lede="A foreman clocks the crew in from the truck at the first stop — no chasing down four separate timesheets at the end of the week. Time is tied to the job it was worked, ready for the office to review."
+            title="Time tied to the job, not a paper sheet."
+            lede="Crews clock in and out against the job from their phones, with breaks, so nobody chases down paper timesheets at the end of the week. The office reviews and approves the hours in batches."
           >
             <SplitList
               items={[
-                { num: '→', title: 'One tap for the crew', body: 'Clock in the whole crew at once, per stop.' },
-                { num: '→', title: 'Tied to the job', body: 'Hours land against the right work order automatically.' },
-                { num: '→', title: 'No more paper timesheets', body: 'The office reviews digital hours, not handwriting.' },
+                { num: '→', title: 'Clock in against the job', body: 'Each person clocks in to the job they are working, with breaks.' },
+                { num: '→', title: 'Feeds job costing', body: 'Hours worked on a job count toward what that job cost.' },
+                { num: '→', title: 'Batch approval', body: 'The office reviews digital hours and approves timesheets in batches.' },
               ]}
             />
           </SplitContent>
@@ -141,15 +141,15 @@ export function ForemenPage() {
       <RelatedCards
         items={[
           { href: '/product/mobile', title: 'Mobile & Field Mode', desc: 'The whole mobile experience.' },
-          { href: '/product/operations', title: 'Operations', desc: 'How dispatch flows to Field Mode.' },
+          { href: '/product/operations', title: 'Operations', desc: 'How the schedule flows to Field Mode.' },
           { href: '/roles/laborers', title: 'For the crew', desc: 'The laborer view.' },
           { href: '/roles', title: 'All roles', desc: 'See how the team fits together.' },
         ]}
       />
 
       <CTABand
-        title={<>Field Mode, in your foreman's hand — <em>today.</em></>}
-        description="Book a demo — we'll walk your field lead through Field Mode live."
+        title={<>Field Mode, in your foreman's <em>hand.</em></>}
+        description="Book a walkthrough — we'll go through Field Mode with your field lead."
         secondaryHref="/start"
         secondaryLabel="Start here"
       />

@@ -16,7 +16,7 @@ export function DiscoveryCallFrameworkPost() {
         '@type': 'BlogPosting',
         headline: post.title,
         description: post.desc,
-        author: { '@type': 'Person', name: post.authorName },
+        author: { '@type': 'Organization', name: post.authorName },
         datePublished: post.date,
       }]}
     >
@@ -116,8 +116,8 @@ export function DiscoveryCallFrameworkPost() {
           None of this requires software. It requires a rep who treats the intro call, the site walk, and the
           proposal presentation as three distinct, structured conversations instead of one long improvisation.
           What software adds is consistency across reps who don't all have ten years of instinct for this
-          yet — stage checklists that won't let discovery be skipped, and a follow-up rhythm that makes
-          "Decision Pending" impossible to quietly forget.
+          yet — pipeline stages with a clear definition of done, and follow-up tasks that make
+          "Decision Pending" hard to quietly forget.
         </p>
       </ArticleBody>
 
@@ -133,7 +133,7 @@ export function DiscoveryCallFrameworkPost() {
 
       <CTABand
         title={<>See the pipeline this framework is built&nbsp;into.</>}
-        description="Sales Academy renders your actual pipeline stages and trains new reps on exactly this structure."
+        description="Sales Academy, free on this site, trains new reps on this structure. In Groundwork you set your own pipeline stages."
         secondaryHref="/academy/sales"
         secondaryLabel="See Sales Academy"
       />

@@ -16,7 +16,7 @@ export function ThreeMorningDashboardsPost() {
         '@type': 'BlogPosting',
         headline: post.title,
         description: post.desc,
-        author: { '@type': 'Person', name: post.authorName },
+        author: { '@type': 'Organization', name: post.authorName },
         datePublished: post.date,
       }]}
     >
@@ -40,9 +40,9 @@ export function ThreeMorningDashboardsPost() {
           dashboard is actually for when you do have it.
         </p>
 
-        <h2>1. Business Pulse — is the pipeline healthy?</h2>
+        <h2>1. Pipeline — is the pipeline healthy?</h2>
         <p>
-          Business Pulse exists to answer one question fast: if nothing changes, where does revenue land this
+          A pipeline view exists to answer one question fast: if nothing changes, where does revenue land this
           quarter? It's pipeline value, close rate, sold-month-to-date, open proposals, and — the number most
           owners skip past too quickly — at-risk deals.
         </p>
@@ -53,17 +53,17 @@ export function ThreeMorningDashboardsPost() {
           before it goes cold, not after.
         </p>
 
-        <h2>2. Financial Snapshot &amp; Money Loop — is the cash honest?</h2>
+        <h2>2. Cash &amp; overhead — is the cash honest?</h2>
         <p>
           This is the one owners most often get wrong, and it's not their fault — most financial dashboards are
           built for accountants, not operators. "Are we covering what it costs to keep the doors open?" is a
           simple question. Most P&amp;L views make it take ten minutes of mental math to answer.
         </p>
         <p>
-          Money Loop exists specifically to turn overhead recovery into one honest number — what percentage of
-          this year's cost-to-operate is actually covered so far — instead of a spreadsheet nobody opens
-          outside of tax season. Pair it with the basics: outstanding invoices, deposits collected, cash in vs.
-          cash out. Five minutes here answers the question that actually keeps owners up at night, which isn't
+          A good money view turns overhead recovery into one honest number — what percentage of this year's
+          cost-to-operate is actually covered so far — instead of a spreadsheet nobody opens outside of tax
+          season. Pair it with the basics: outstanding invoices, deposits received, and cash in vs. cash out
+          from your bank and accounting system. Five minutes here answers the question that actually keeps owners up at night, which isn't
           "are we profitable on paper" — it's "can we make payroll in three weeks."
         </p>
 
@@ -72,7 +72,7 @@ export function ThreeMorningDashboardsPost() {
           you half the picture.
         </PullQuote>
 
-        <h2>3. Operations Snapshot — is capacity matched to demand?</h2>
+        <h2>3. Operations — is capacity matched to demand?</h2>
         <p>
           Crews out, jobs scheduled, work orders in progress, capacity vs. demand — this is the dashboard that
           tells you whether tomorrow is already a problem. An owner who only checks this reactively, when a
@@ -112,8 +112,8 @@ export function ThreeMorningDashboardsPost() {
       />
 
       <CTABand
-        title={<>See Business Pulse built around your own&nbsp;numbers.</>}
-        description="A specialist will show Business Pulse, Financial Snapshot, Money Loop, and Operations Snapshot with your real pipeline."
+        title={<>See Groundwork's owner&nbsp;dashboards.</>}
+        description="Book a walkthrough call and we'll go through the Command Center dashboards for pipeline, operations and business performance, using sample data."
         secondaryHref="/roles/owners"
         secondaryLabel="See the Owner view"
       />

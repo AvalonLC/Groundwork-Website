@@ -11,7 +11,11 @@
     "db:migrate:local": "wrangler d1 migrations apply DB --local --persist-to=.wrangler/state",
     "db:migrate:prod": "wrangler d1 migrations apply groundwork-crm-marketing-production",
     "test": "node --experimental-strip-types --experimental-loader ./tests/helpers/ts-resolve-hook.mjs --test tests/unit/*.ts",
-    "test:chat": "node --test tests/unit/ tests/integration/"
+    "test:chat": "node --test tests/unit/ tests/integration/",
+    "test:site": "npm run build && node --test tests/site/site.test.mjs",
+    "test:all": "npm test && npm run test:site",
+    "smoke": "node scripts/smoke.mjs",
+    "claims:report": "node --experimental-strip-types scripts/claims-report.mjs"
   },
   "dependencies": {
     "hono": "^4.12.30"
