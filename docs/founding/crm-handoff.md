@@ -49,6 +49,12 @@ Groundwork-crm `origin/main` at `6df8772f` (2026-12-15). This session did not ch
 
 ## 3. Additive CRM change requested (Core lane, routine per release rules)
 
+Status 2026-12-18: the Setup lane is building this under Groundwork-crm#1144 to the field names below,
+with no renames. It stores the cleaned body (up to 16 KB), source, company, website, client type, both
+touches, consent and `submitted_at` once per submission; a replay returns the first answer and writes
+nothing. Unknown or malformed optional fields are ignored, never a 400. Until it is released the live
+intake ignores the new fields. The website payload already matches (`src/lib/founding/crm.ts`).
+
 The intake ignores unknown keys today, so the website already sends these fields; nothing breaks
 before or after the change. Proposed as one additive migration (next free number, 0150 at the time of
 reading) and an intake extension. No change to auth, payments or `wrangler` configuration.
@@ -56,10 +62,11 @@ reading) and an intake extension. No change to auth, payments or `wrangler` conf
 | Field sent by the website | Store as | Why |
 | --- | --- | --- |
 | `source: "Founding application"` | opportunity `source` (when present, instead of `Groundwork Commerce`) | Reporting by source |
-| `company`, `website` | client company name / website; client `type = 'Commercial'` when `company` is present | The applicant is a business, not a residential customer |
-| `dedupe.company` (normalised) | match key after email and phone | Owner asked for company dedupe |
+| `company`, `website` | client company name / website on a new client (a matched client is not changed) | The applicant is a business |
+| `client_type: "commercial"` | client `type = 'Commercial'` on a new client (accepted: `commercial`, `residential`, any case; anything else ignored) | The applicant is not a residential customer |
+| `dedupe{email, phone, company}` | kept inside the stored body only; matching stays email, then phone, within the token's company (agreed with the Setup lane, 2026-12-18) | Avoids cross-business merges on a company name |
 | `application{…}` | raw JSON on `commerce_contact_submissions.payload_json` (new nullable column) | Preserve the original submission |
-| `attribution.first`, `attribution.latest` | `first_touch_json`, `latest_touch_json` on the submission row; `campaign_id`, `source_platform` as columns for reporting | First- and latest-touch attribution |
+| `attribution.first`, `attribution.latest` | both touches stored; `campaign_id` and `source_platform` taken from `latest`, falling back to `first` (they stay inside each touch, not top level) | First- and latest-touch attribution |
 | `consent{privacy, contact, version}` | `consent_json` on the submission row | Record what the applicant agreed to |
 | `submitted_at` | `submitted_at` on the submission row | Time the visitor pressed submit (may precede delivery if held) |
 

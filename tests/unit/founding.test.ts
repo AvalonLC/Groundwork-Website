@@ -220,6 +220,7 @@ test('CRM payload uses the existing intake fields plus extensions', () => {
   assert.equal(p.service_line, `${LEAD_SOURCE}: Landscaping`)
   assert.equal(p.source, LEAD_SOURCE)
   assert.equal(p.company, 'Cedar Grove Landscape Co.')
+  assert.equal(p.client_type, 'commercial')
   assert.equal(p.attribution.first?.source, 'facebook')
   assert.equal((p as any).address, undefined, 'service area is not a street address')
 })

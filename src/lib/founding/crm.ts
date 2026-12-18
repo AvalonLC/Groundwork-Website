@@ -47,6 +47,9 @@ export function buildCrmPayload(app: FoundingApplication, attribution: Attributi
     service_line: `${LEAD_SOURCE}: ${app.trade}`.slice(0, 100),
     // ---- extensions (stored once the CRM handoff change lands) ----
     source: LEAD_SOURCE,
+    // Every founding applicant is a business. Accepted by the CRM as
+    // "commercial" | "residential" (Groundwork-crm#1144); ignored before that.
+    client_type: 'commercial' as const,
     company: app.company,
     website: app.website,
     dedupe: dedupeKeys(app),
