@@ -44,6 +44,12 @@ Groundwork-crm `origin/main` at `6df8772f` (2026-12-15). This session did not ch
    "Founding application"**, action **Create a task** (`create_task`) titled `Review founding application: {{record}}`,
    assigned to the user `gw_tyler`. The engine scans new leads by `created_at` every 10 minutes, so this
    fires for intake opportunities with no code change (`src/automation/triggers.ts`, `detectEvents`).
+   Once #1144's intake fields ship (Groundwork-crm #1226), these opportunities carry
+   `source = 'Founding application'`, so they no longer match the CRM's ready-made "new website lead"
+   follow-up, which looks only for the sources `Groundwork Commerce`, `Website form` and `Website`. That is
+   intended: the founding review task comes from this rule, keyed on the service line. A workspace that
+   also wants the generic follow-up must add `Founding application` to that rule's sources itself.
+   (Verified 2026-12-18: this rule still created Tyler's task against #1226 on local D1.)
 4. **Assignment.** Jen has no Groundwork assignment. Leave intake opportunities unassigned (the
    pool) or assign them to Tyler; do not route them to anyone else.
 
