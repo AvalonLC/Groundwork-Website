@@ -59,9 +59,12 @@ import { AiAssistedNotAutomatedPost } from './pages/blog/ai-assisted-not-automat
 import { sendMail, esc, type Bindings } from './lib/sendgrid'
 import { chatRoutes } from './routes/chat'
 import { adminRoutes } from './routes/admin'
+import { foundingRoutes } from './routes/founding'
+import { FoundingPage } from './pages/founding'
+import { analyticsConfig, withAnalytics, type AnalyticsEnv } from './lib/founding/analytics-config'
 import type { ChatEnvBindings } from './lib/chat/config'
 
-type AppBindings = Bindings & ChatEnvBindings
+type AppBindings = Bindings & ChatEnvBindings & AnalyticsEnv
 
 const app = new Hono<{ Bindings: AppBindings }>()
 
@@ -83,6 +86,23 @@ app.use('*', async (c, next) => {
   if (url.hostname !== PRODUCTION_HOST) {
     c.header('X-Robots-Tag', 'noindex, nofollow')
   }
+})
+
+// Consent-aware analytics (owner direction 2026-12-15). Registered before
+// secureHeaders so it runs after it on the way out: when GA4_MEASUREMENT_ID
+// or META_PIXEL_ID is configured, HTML gets the gw-analytics meta and the CSP
+// gains exactly those tags' hosts. Unconfigured, responses are untouched.
+app.use('*', async (c, next) => {
+  await next()
+  const cfg = analyticsConfig(c.env)
+  if (!cfg) return
+  const out = await withAnalytics(c.res, cfg)
+  if (out === c.res) return
+  const csp = out.headers.get('content-security-policy')
+  c.res = out
+  // Hono copies the previous response's headers onto a replacement, which
+  // would restore the narrow CSP; set the widened one again afterwards.
+  if (csp) c.res.headers.set('content-security-policy', csp)
 })
 
 // Security headers — applied to every response. CSP allowlist is deliberately
@@ -411,6 +431,7 @@ app.get('/sitemap.xml', (c) => {
     '/about',
     '/contact',
     '/demo',
+    '/founding-customers',
   ]
   const tradePaths = TRADES.map((t) => `/trades/${t.slug}`)
   const urls = [...staticPaths, ...tradePaths]
@@ -437,6 +458,9 @@ app.get('/products/ai', (c) => c.html(<AIPage />))
 app.get('/platform', (c) => c.redirect('/products', 301))
 
 app.get('/', (c) => c.html(<HomePage />))
+// Founding Customer programme (owner direction 2026-12-15). The form posts to
+// /api/founding-application (src/routes/founding.ts).
+app.get('/founding-customers', (c) => c.html(<FoundingPage />))
 app.get('/product', (c) => c.html(<ProductHubPage />))
 app.get('/product/my-day', (c) => c.html(<MyDayPage />))
 app.get('/product/sales', (c) => c.html(<SalesPage />))
@@ -529,6 +553,7 @@ app.get('/workspace', (c) => c.redirect('https://groundwork-crm.com', 301))
 // docs/ai-chatbot-architecture.md and README "Groundwork AI" section.
 app.route('/', chatRoutes)
 app.route('/', adminRoutes)
+app.route('/', foundingRoutes)
 
 // Styled 404 — replaces Hono's bare default "404 Not Found" text response
 // for any route that doesn't match one of the app.get()s above (typos, old

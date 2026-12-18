@@ -133,6 +133,7 @@ export function Layout({ title, description, path, structuredData, noindex, pric
         {pricingDraft && <script src={`/draft/pricing.js?v=${ASSET_VERSION}`}></script>}
         <script src={`/static/site.js?v=${ASSET_VERSION}`}></script>
         <script src={`/static/chat-widget.js?v=${ASSET_VERSION}`}></script>
+        <script src={`/static/funnel.js?v=${ASSET_VERSION}`}></script>
       </body>
     </html>
   )

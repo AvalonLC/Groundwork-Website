@@ -24,7 +24,7 @@ const ROUTES = [
   '/', '/product', '/product/platform', '/product/sales', '/product/financial', '/product/operations',
   '/product/mobile', '/features', '/trades', '/trades/landscaping', '/roles/owners', '/pricing',
   '/customers', '/faq', '/security', '/privacy', '/terms', '/about', '/contact', '/demo', '/explore', '/login', '/download',
-  '/products', '/products/connect', '/products/ai',
+  '/products', '/products/connect', '/products/ai', '/founding-customers',
   '/robots.txt', '/sitemap.xml',
 ]
 const REDIRECTS = { '/case-studies': '/customers', '/book-demo': '/demo', '/solutions': '/trades', '/platform': '/products' }
