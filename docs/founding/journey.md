@@ -41,3 +41,27 @@ JOURNEY isolation: {"other_tenant_rows_before":0,"same_submission_in_other_tenan
 
 The scratch test source is kept for review in `journey/crm-journey.scratch.test.ts.txt`
 (a `.txt` so neither repository runs it). It belongs in the Core lane if they want it as a permanent test.
+
+## Rerun against the #1144 intake fields (Groundwork-crm PR #1226, head 055106e0), 2026-12-18
+
+Same scratch test on local Miniflare D1 only (nothing deployed, no remote D1), with the website payloads
+plus `client_type: "commercial"` (PR #5 head a8d803c) and extra assertions
+(`journey/crm-journey-1226.scratch.test.ts.txt`). #1226 is a draft, not reviewed, merged or released;
+this shows only that the two sides fit. Result: **1 test passed.** The step 7 gaps above are closed by it:
+
+- Opportunity `source` is `Founding application`; client `type` is `Commercial`, with company and website in the client record.
+- The submission row stores source, company, website, client type, `campaign_id` and `source_platform` (from the latest touch), both touches, consent version and answers, the visitor's `submitted_at` and the cleaned raw body (application included).
+- A replay writes no second row and changes nothing; a repeat application matches by email and leaves the client unchanged.
+- Tyler's follow-up tasks, audit rows, stage moves and tenant isolation behave as before.
+
+```text
+JOURNEY opportunity: {"company_id":"gw-journey","status":"New Application","source":"Founding application","service_line":"Founding application: Landscaping","assigned_to_rep_id":""}
+JOURNEY client: {"company_id":"gw-journey","name":"Quinn Okafor","type":"Commercial"}
+JOURNEY client extra: {"extra":"{\"company\":\"Harbor Lawn & Snow LLC\",\"website\":\"https://harborlawn.example\"}"}
+JOURNEY submission evidence: {"source":"Founding application","company_name":"Harbor Lawn & Snow LLC","website":"https://harborlawn.example","client_type":"Commercial","campaign_id":"120200001","source_platform":"google","consent_version":"founding-2026-12-15","visitor_submitted_at":"2026-12-15T16:00:00.000Z","ft":224,"lt":177,"rp":1329}
+JOURNEY replay: {"same":true}
+JOURNEY repeat application: {"matched":true,"match_reason":"email","fresh_opportunity":true}
+JOURNEY tasks: 2, both assigned to gw-journey-tyler, high priority, linked to each lead
+JOURNEY audit rows: 2 · stage now: "Demo Booked" · isolation: separate client in the other tenant
+```
+(Fictional applicant; `.example` domains.)
