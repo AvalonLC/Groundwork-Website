@@ -65,3 +65,5 @@ JOURNEY tasks: 2, both assigned to gw-journey-tyler, high priority, linked to ea
 JOURNEY audit rows: 2 · stage now: "Demo Booked" · isolation: separate client in the other tenant
 ```
 (Fictional applicant; `.example` domains.)
+
+Rerun 2026-12-19 against Groundwork-crm `main` at `6b7af542` (#1226 merged 15:16Z): 1 test passed, same results. Production release of the CRM change is Core's step and is not confirmed here.
