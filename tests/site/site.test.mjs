@@ -347,3 +347,19 @@ test('founding application API: preview never delivers; production without CRM o
   const retry = await get('/api/founding-application/retry-held', PROD, { method: 'POST' })
   assert.equal(retry.status, 401)
 })
+
+test('founding campaign pages: noindex, canonical to the main page, trade preselected, unlisted', async () => {
+  const { FOUNDING_CAMPAIGNS } = await import('../../src/data/founding.ts')
+  for (const [slug, c] of Object.entries(FOUNDING_CAMPAIGNS)) {
+    const r = await get(`/founding-customers/${slug}`)
+    assert.equal(r.status, 200, slug)
+    const h = await r.text()
+    assert.match(h, /<meta name="robots" content="noindex, nofollow"/, `${slug} noindex`)
+    assert.ok(h.includes(`<link rel="canonical" href="${PROD}/founding-customers"`), `${slug} canonical`)
+    assert.ok(h.includes(`<option selected="">${c.trade}</option>`) || h.includes(`<option selected>${c.trade}</option>`), `${slug} preselects ${c.trade}`)
+    assert.equal((h.match(/<h1[\s>]/g) || []).length, 1)
+    assert.ok(!PATHS.includes(`/founding-customers/${slug}`), `${slug} not in sitemap`)
+  }
+  assert.equal((await get('/founding-customers/not-a-trade')).status, 404)
+  for (const [p, r] of pages) assert.ok(!/href="\/founding-customers\/[a-z]/.test(r.html), `${p} must not link a campaign page`)
+})

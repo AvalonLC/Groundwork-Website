@@ -14,7 +14,8 @@ import {
   TRADES,
 } from '../lib/founding/schema'
 import { BOOKING_URL } from '../lib/founding/templates'
-import { REPLACES } from '../data/founding'
+import { FOUNDING_CAMPAIGNS, REPLACES } from '../data/founding'
+import { TRADE_STARTERS } from '../data/trade-starters'
 
 // /founding-customers (owner direction, 2026-12-15, Phase 2). Positioning:
 // "Apply to become one of Groundwork's first 20 service-business customers.
@@ -65,29 +66,33 @@ function describedBy(id: string, hint = false) {
   return `${hint ? `fc-${id}-hint ` : ''}fc-${id}-error`
 }
 
-function Select({ id, options, required = true }: { id: string; options: readonly string[]; required?: boolean }) {
+function Select({ id, options, required = true, selected }: { id: string; options: readonly string[]; required?: boolean; selected?: string }) {
   return (
     <select id={`fc-${id}`} name={id} required={required} aria-describedby={describedBy(id)} class="fc-input">
       <option value="">Choose one…</option>
       {options.map((o) => (
-        <option>{o}</option>
+        <option selected={o === selected}>{o}</option>
       ))}
     </select>
   )
 }
 
-export function FoundingPage() {
+export function FoundingPage({ campaign }: { campaign?: string } = {}) {
   const migration = claim('assisted_migration')
   const imp = claim('csv_import')
+  const camp = campaign ? FOUNDING_CAMPAIGNS[campaign] : undefined
+  const starter = campaign ? TRADE_STARTERS[campaign] : undefined
   return (
     <Layout
-      title="Founding customers | Groundwork"
+      title={camp ? `Founding customers for ${camp.label} | Groundwork` : 'Founding customers | Groundwork'}
       description="Apply to become one of Groundwork's first 20 service-business customers. White-glove migration, direct founder support and preferred early pricing."
+      // Campaign pages are for links in campaigns only: canonical to the main page, never indexed.
       path="/founding-customers"
+      noindex={!!camp}
     >
       <section class="section subpage-hero" data-founding-page>
         <div class="wrap">
-          <span class="eyebrow">Founding customers</span>
+          <span class="eyebrow">{camp ? `Founding customers · ${camp.label}` : 'Founding customers'}</span>
           <h1 style="margin-top: 20px; max-width: 900px;">
             Become one of Groundwork’s first 20 <em>service-business customers.</em>
           </h1>
@@ -106,6 +111,14 @@ export function FoundingPage() {
           <p class="fc-note">
             We review every application ourselves and reply either way. The interactive demo uses sample data.
           </p>
+          {camp && starter ? (
+            <div class="fc-campaign" aria-label={`Starting setup for ${camp.label}`}>
+              <p class="fc-campaign-h">
+                For {camp.label === camp.label.toUpperCase() ? camp.label : camp.label.toLowerCase()} companies, setup starts from suggested divisions, which you rename or replace:
+              </p>
+              <ul class="fc-chips">{starter.divisions.map((d) => <li>{d}</li>)}</ul>
+            </div>
+          ) : null}
         </div>
       </section>
 
@@ -290,7 +303,7 @@ export function FoundingPage() {
               </div>
               <div class="fc-grid-2">
                 <Field id="trade" label="Trade or service category">
-                  <Select id="trade" options={TRADES} />
+                  <Select id="trade" options={TRADES} selected={camp?.trade} />
                 </Field>
                 <Field id="serviceArea" label="Primary service area" hint="City, county or region">
                   <input id="fc-serviceArea" class="fc-input" name="serviceArea" required maxlength={LIMITS.serviceArea} aria-describedby={describedBy('serviceArea', true)} />

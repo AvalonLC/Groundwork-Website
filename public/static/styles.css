@@ -4261,3 +4261,7 @@ textarea.fc-input { resize: vertical; min-height: 96px; }
 }
 /* display:flex above would otherwise override the hidden attribute */
 .fc-form[hidden], .fc-done[hidden] { display: none; }
+.fc-campaign { margin-top: 22px; max-width: 760px; }
+.fc-campaign-h { font-size: 14.5px; color: var(--gw-ink-700); margin: 0 0 10px; }
+.fc-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.fc-chips li { background: var(--gw-cream-200); border: 1px solid var(--gw-line); border-radius: 999px; padding: 6px 12px; font-size: 14px; color: var(--gw-ink-900); }

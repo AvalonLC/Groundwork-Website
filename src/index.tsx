@@ -60,6 +60,7 @@ import { sendMail, esc, type Bindings } from './lib/sendgrid'
 import { chatRoutes } from './routes/chat'
 import { adminRoutes } from './routes/admin'
 import { foundingRoutes } from './routes/founding'
+import { FOUNDING_CAMPAIGNS } from './data/founding'
 import { FoundingPage } from './pages/founding'
 import { analyticsConfig, withAnalytics, type AnalyticsEnv } from './lib/founding/analytics-config'
 import type { ChatEnvBindings } from './lib/chat/config'
@@ -461,6 +462,12 @@ app.get('/', (c) => c.html(<HomePage />))
 // Founding Customer programme (owner direction 2026-12-15). The form posts to
 // /api/founding-application (src/routes/founding.ts).
 app.get('/founding-customers', (c) => c.html(<FoundingPage />))
+// Campaign landing pages (noindex, canonical to /founding-customers, not in
+// the sitemap, not linked): one per trade with a CRM starter setup.
+app.get('/founding-customers/:campaign', (c) => {
+  const campaign = c.req.param('campaign')
+  return FOUNDING_CAMPAIGNS[campaign] ? c.html(<FoundingPage campaign={campaign} />) : c.notFound()
+})
 app.get('/product', (c) => c.html(<ProductHubPage />))
 app.get('/product/my-day', (c) => c.html(<MyDayPage />))
 app.get('/product/sales', (c) => c.html(<SalesPage />))
