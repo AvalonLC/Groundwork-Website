@@ -3,7 +3,7 @@
 ## Turning it on (owner / release steps, in order)
 
 1. **Database.** Apply the outbox migration to the production D1 database as part of a release:
-   `npm run db:migrate:prod` (applies `migrations/0003_founding_held_submissions.sql`). The deploy workflow
+   the "D1 migrations (owner-run)" workflow, or `npm run db:migrate:prod` (applies `migrations/0003_founding_held_submissions.sql`; backup, verification and rollback in `MIGRATION-0003.md`). The deploy workflow
    does not apply migrations. Without the table, a CRM outage returns a 503 asking the visitor to retry
    or email contact@; nothing is silently lost.
 2. **CRM connection.** Follow `crm-handoff.md` §2 and set the Pages secrets `GW_CRM_INTAKE_URL` and

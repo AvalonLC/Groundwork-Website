@@ -39,6 +39,8 @@ jobs:
         run: npm run test:site
         env:
           BUILD_SHA: ${{ github.event.pull_request.head.sha }}
+      - name: Migration verification (throwaway local D1, production order, rollback)
+        run: npm run test:migrations
 
   preview:
     needs: test
