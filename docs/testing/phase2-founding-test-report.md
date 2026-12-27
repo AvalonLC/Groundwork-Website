@@ -4,7 +4,54 @@ Date: 2026-12-15. Branch `claude/founding-customers-1797368669`. Local runs agai
 (non-production host: the API answers with a synthetic success and sends nothing), plus in-process tests
 of the built Worker and the route with a fake D1 and stubbed network.
 
-## Automated suites
+## Release re-test, 2026-12-27
+
+Run against local `wrangler pages dev`, which is a non-production host, so nothing was delivered or
+sent. The branch was synced with `main` and includes the PR #6 smoke fix.
+
+| Suite | Command | Result |
+| --- | --- | --- |
+| Unit + route | `npm test` | 68/68 (new: oversized and non-JSON bodies refused) |
+| Built-site checks | `npm run test:site` | 30/30 |
+| Migration staging check | `npm run test:migrations` (throwaway local D1, production order, rollback) | 7/7 steps |
+| Funnel journey (desktop, keyboard, errors, double-click, retry, rate limit, attribution, consent, iPhone 13, Pixel 7, axe) | `node scripts/qa/founding.cjs http://localhost:8788 --reset-rate-limit` | 39/39 |
+| **New:** release checks (security headers, intake abuse, SEO, mobile conversion on iPhone SE, iPhone 13, Pixel 7) | `node scripts/qa/founding-release.cjs http://localhost:8788` | 43/43 |
+| Site browser flows (regression) | `node scripts/qa/flows.cjs http://localhost:8788` | 25/25 |
+| Accessibility, whole site (axe WCAG 2.x A/AA) | `node scripts/qa/a11y.cjs http://localhost:8788 out.json` | 189 page views, 0 issues |
+
+Fixed in this pass, found by the new checks:
+
+- **Request limits.** The intake now refuses bodies over 32 KB (413) and anything that isn't JSON
+  (415) before parsing. Before this, there was no size limit.
+- **Mobile zoom.** Form inputs were 15px, so iOS zoomed the page in whenever a field was tapped.
+  They are now 16px.
+
+What the release checks cover:
+
+- **Security:**
+  - CSP has `default-src`, `object-src`, `base-uri` and `form-action` locked down, no analytics hosts
+    when none are configured, and no unsafe scripts. There are no inline scripts.
+  - `nosniff`, `no-referrer`, frame and HSTS headers are set.
+- **Intake abuse:**
+  - malformed JSON, arrays, wrong types, values outside the option lists and control characters are
+    all rejected;
+  - errors never echo the input;
+  - the honeypot and bot-speed submits get a decoy success;
+  - the retry endpoint refuses a missing, short or wrong token.
+- **SEO:**
+  - title and description lengths, canonical and `og:url`, one h1, and social cards are correct;
+  - the page is in the sitemap and `robots.txt` allows crawling;
+  - the page is noindex on non-production hosts and indexable on the production host.
+- **Mobile conversion:**
+  - "Apply now" is in the first screen with a tap target of at least 44px, and tapping it brings the
+    form into view;
+  - email and phone fields raise the right keyboards and offer autofill;
+  - no form text is under 16px.
+
+Still not covered: real Safari/WebKit (not installed here; iPhone is Chromium emulation) and a live
+screen-reader session. Both are listed for Tyler's review of the journey.
+
+## Automated suites (2026-12-15)
 
 | Suite | Command | Result |
 | --- | --- | --- |

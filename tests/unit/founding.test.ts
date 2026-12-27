@@ -475,6 +475,14 @@ test('route: malformed JSON is a plain 400', async () => {
   assert.equal(res.status, 400)
 })
 
+test('route: oversized or non-JSON bodies are refused before parsing', async () => {
+  const big = JSON.stringify({ problem: 'x'.repeat(40 * 1024) })
+  const r1 = await foundingRoutes.request(`${PROD}/api/founding-application`, { method: 'POST', body: big, headers: { 'content-type': 'application/json' } }, env(null), ctx() as any)
+  assert.equal(r1.status, 413)
+  const r2 = await foundingRoutes.request(`${PROD}/api/founding-application`, { method: 'POST', body: 'firstName=a', headers: { 'content-type': 'application/x-www-form-urlencoded' } }, env(null), ctx() as any)
+  assert.equal(r2.status, 415)
+})
+
 test('retry endpoint requires a strong admin token and reports counts only', async () => {
   const db = new FakeD1Database()
   const r = recorder(() => crmOk())

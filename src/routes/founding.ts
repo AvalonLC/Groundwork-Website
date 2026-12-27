@@ -100,11 +100,19 @@ export async function retryHeld(env: FoundingEnv, limit = 5, fetchImpl: typeof f
   return out
 }
 
+const MAX_BODY_BYTES = 32 * 1024
+
 foundingRoutes.post('/api/founding-application', async (c) => {
   const env = c.env
+  // A full application is under 8 KB; anything far larger is not a person.
+  const declared = Number(c.req.header('content-length') || 0)
+  if (declared > MAX_BODY_BYTES) return c.json({ ok: false, error: 'Request too large' }, 413)
+  if (!/^application\/json\b/i.test(c.req.header('content-type') || '')) return c.json({ ok: false, error: 'Invalid request' }, 415)
   let raw: Record<string, unknown>
   try {
-    raw = await c.req.json()
+    const text = await c.req.text()
+    if (text.length > MAX_BODY_BYTES) return c.json({ ok: false, error: 'Request too large' }, 413)
+    raw = JSON.parse(text)
   } catch {
     return c.json({ ok: false, error: 'Invalid request' }, 400)
   }
