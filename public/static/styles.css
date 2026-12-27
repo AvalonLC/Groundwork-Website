@@ -4197,3 +4197,4 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
     transition-duration: 0.01ms !important; scroll-behavior: auto !important;
   }
 }
+.demo-ai-status { font-size: 11px; line-height: 1.45; color: #E9D9A8; background: rgba(233, 217, 168, 0.1); border: 1px solid rgba(233, 217, 168, 0.25); border-radius: 6px; padding: 7px 9px; margin-bottom: 10px; }
