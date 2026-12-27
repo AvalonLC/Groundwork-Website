@@ -437,6 +437,8 @@ app.get('/products/connect', (c) => c.html(<ConnectPage />))
 app.get('/products/ai', (c) => c.html(<AIPage />))
 // The old admin link pointed at /platform; the family overview is its home now.
 app.get('/platform', (c) => c.redirect('/products', 301))
+// The CRM's product page lives at /product (the feature hub); keep the family URL pattern working.
+app.get('/products/crm', (c) => c.redirect('/product', 301))
 
 app.get('/', (c) => c.html(<HomePage />))
 app.get('/product', (c) => c.html(<ProductHubPage />))
