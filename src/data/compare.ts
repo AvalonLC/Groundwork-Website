@@ -5,7 +5,7 @@ export const COMPARE_ROWS = [
   { job: 'Leads and follow-ups', today: 'An inbox, a notebook and memory. Follow-ups happen when someone remembers.', keys: ['pipeline', 'followups'] },
   { job: 'Estimates', today: 'A spreadsheet or Word template, emailed as an attachment, approved by reply.', keys: ['estimates', 'estimate_approval'] },
   { job: 'The schedule', today: 'A whiteboard or shared calendar that only the office can see.', keys: ['schedule'] },
-  { job: 'Recurring work', today: 'A list of regulars that someone re-enters every week or season.', keys: ['recurring'] },
+  { job: 'Recurring work', today: 'A list of regulars kept in someone’s head or a spreadsheet.', keys: ['recurring'] },
   { job: 'Time and end-of-day notes', today: 'Paper timesheets, texts and photos spread across phones.', keys: ['time_clock', 'aar'] },
   { job: 'Crews in the field', today: 'Group texts and phone calls for addresses, notes and changes.', keys: ['mobile_web'] },
   { job: 'Invoices', today: 'Retyped from the estimate or the timesheet.', keys: ['invoicing'] },
