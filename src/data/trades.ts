@@ -416,6 +416,43 @@ export const TRADES: TradeData[] = [
     ctaDescription: 'Bring a real estimate. We’ll walk through how it fits.',
   },
   {
+    slug: 'cleaning',
+    name: 'Cleaning',
+    icon: 'sparkle',
+    navDesc: 'Recurring cleans, move-outs, commercial',
+    category: 'Residential · Commercial · Move-in/move-out · Specialty',
+    heroTitleMain: 'Recurring cleans on a schedule you can see. Notes on every',
+    heroTitleEm: 'property.',
+    heroLede:
+      'Weekly and bi-weekly homes, offices on a contract, move-outs and post-construction jobs. Groundwork runs repeat work as recurring service plans, puts every team on the schedule board and keeps access notes, preferences and photos on the property record.',
+    splitEyebrow: 'Repeat work, run properly',
+    splitTitle: 'The same home, the same standard, every visit.',
+    splitLede:
+      'Cleaning is repeat business, and it is won or lost on the details: the gate code, the dog, the rooms to skip. Groundwork keeps those notes and photos on the property record, so any team can walk in prepared.',
+    splitItems: [
+      { num: '→', title: 'Recurring service plans', body: 'Weekly, bi-weekly and monthly cleans as recurring plans and visits, with a draft invoice for each visit.' },
+      { num: '→', title: 'Access notes on the property', body: 'Entry instructions, pets and preferences in notes that stay with the property.' },
+      { num: '→', title: 'A lane per team', body: 'Move a same-day request into the right team’s lane on the schedule board and see capacity as you go.' },
+      { num: '→', title: 'Quotes for one-off jobs', body: 'Move-outs and deep cleans quoted from your own price list; clients approve online.' },
+      { num: '→', title: 'Time on the job', body: 'Teams clock in and out against the job, and the office approves timesheets in batches.' },
+    ],
+    mockTitle: "Today's Schedule — Cleaning",
+    mockRows: [
+      { label: '08:30 — Alvarez · Bi-weekly clean', sub: 'Team A · Plan visit', tag: 'In progress', tagVariant: 'rapport', meta: 'Gate code in notes' },
+      { label: '11:00 — Northgate Dental · Office clean', sub: 'Team B · Contract', tag: 'Scheduled', tagVariant: 'qual', meta: 'After-hours entry' },
+      { label: '13:00 — Kim · Move-out deep clean', sub: 'Team A · One-off', tag: 'Quoted', tagVariant: 'website', meta: 'Approved in portal' },
+      { label: '15:30 — Patel · Weekly clean', sub: 'Team C · Plan visit', tag: 'Scheduled', tagVariant: 'qual', meta: 'Skip the office room' },
+    ],
+    related: [
+      { href: '/trades', title: 'All trades', desc: 'See other trades we serve.' },
+      { href: '/product/operations', title: 'Operations', desc: 'Recurring plans and the schedule board.' },
+      { href: '/product/sales', title: 'Sales', desc: 'Quotes clients approve online.' },
+      { href: '/product/mobile', title: 'Mobile', desc: 'Notes and photos from the job.' },
+    ],
+    ctaTitleEm: 'cleaning',
+    ctaDescription: 'Bring your recurring client list. We’ll walk through how it fits.',
+  },
+  {
     slug: 'landscaping',
     name: 'Landscaping',
     icon: 'plant',

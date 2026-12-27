@@ -322,6 +322,9 @@ export const CLAIMS: Claim[] = [
     evidence: `${REPO}/issues/982 (404 model_not_found, 2026-12-14); ${REPO}/pull/997 model picker; owner re-test open on #308` },
 
   // ---- Onboarding (Adoption / Core) ------------------------------------------
+  { key: 'trade_starter', area: 'onboarding', name: 'Trade starter setup', state: 'available', owner: 'Adoption', verified: '2026-12-27',
+    copy: 'During setup, Groundwork suggests divisions and service types for your trade. You rename, remove or add your own, and you set your own prices.',
+    evidence: `${REPO}/blob/d337e26/src/groundwork-ai/setup-advisor.ts (TEMPLATES) + public/js/onboarding.js (_onbSeeds): landscaping, excavation, HVAC, plumbing, electrical, painting, cleaning; others start from a general list. Lists in src/data/trade-starters.ts` },
   { key: 'csv_import', area: 'onboarding', name: 'Data import', state: 'available', owner: 'Core', verified: '2026-12-15',
     copy: 'Import clients, properties and contacts from spreadsheets: preview, approve, then apply.',
     prerequisites: 'Up to 1,000 rows (2 MB) per file. There is no undo, so we review imports with you.',
