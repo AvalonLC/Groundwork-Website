@@ -288,7 +288,7 @@ test('malformed JSON bodies are rejected with 400', async () => {
 
 test('interactive demo: no overclaims the CRM does not back (audit 2026-12-27)', async () => {
   const text = strip(pages.get('/explore').html)
-  for (const re of [/auto-?invoic/i, /dispatched to Field Mode automatically/i, /automatic .on our way. text/i, /coaching nudge/i, /on Autopilot/i, /route optimi[sz]ed/i, /auto-closes/i, /bill of materials/i, /supplier integration/i, /Weather flagged/i, /generated from the plan/i, /gets a draft invoice/i, /rate card/i])
+  for (const re of [/auto-?invoic/i, /dispatched to Field Mode automatically/i, /automatic .on our way. text/i, /coaching nudge/i, /on Autopilot/i, /route optimi[sz]ed/i, /auto-closes/i, /bill of materials/i, /supplier integration/i, /Weather flagged/i, /generated from the plan/i, /gets a draft invoice/i, /rate card/i, /punch list/i])
     assert.ok(!re.test(text), `demo must not claim ${re}`)
   assert.match(pages.get('/explore').html, /data-demo-ai-status[^>]*>In development and switched off for customer workspaces/)
 })
