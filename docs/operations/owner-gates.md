@@ -21,6 +21,12 @@ Weak point: the apply step's only guard is a typed phrase. Anyone with write acc
 
 This makes protection stronger: a typed phrase becomes a named approver. The decision itself isn't delegated.
 
+**Precondition (raised in Core review):** agent sessions and the owner currently use the same GitHub account. A required reviewer only separates duties if the identity that dispatches is different from the identity that approves. With one shared account, an agent token could approve its own run through `POST /repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments`, or "prevent self-review" would block the owner. So Proposal A needs one of these first:
+- agents dispatch through a separate bot account or GitHub App with no approval rights; or
+- the owner approves from a personal account that agents can't use.
+
+Until then the typed confirmation stays, and **agents don't dispatch `mode=apply` at all**. The same separation is what makes "an agent never approves its own PR" meaningful. Today a Core review is posted as a comment from the shared account, so it carries weight as a review record, not as a GitHub approval.
+
 ## Proposal B: credentials stay owner-only
 
 There's no safe delegation for the credential. The token must never pass through an agent. The one improvement is for CORE or Company Setup to decide: the CRM panel could write the three Pages secrets itself through a narrowly scoped Cloudflare token, so the owner makes one click in one place. Until then, the steps in `docs/founding/crm-handoff.md` §2.1 stand.
