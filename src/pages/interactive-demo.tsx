@@ -820,7 +820,7 @@ export function InteractiveDemoPage() {
                         { client: 'D. Patel', job: 'Hardscape Install', meta: 'Day 1 of 3', time: '7:30–4:00', note: 'Skid steer delivered by 7:30 AM. Delivery noted on the work order.' },
                         { client: 'D. Patel', job: 'Hardscape Install', meta: 'Day 2 of 3', time: '7:30–4:00', note: 'Paver base + drainage. Day 1 crew notes are on the work order.' },
                         { client: 'J. Pike', job: 'Deck Lighting', meta: 'Install day', time: '8:00–3:00', note: 'Single-day install. The office can send an \u201con our way\u201d text from a saved template (needs your own Twilio account connected).' },
-                        { client: 'H. Marsh', job: 'Tree Removal', meta: 'Follow-up trim', time: '7:30–11:00', note: 'Short follow-up visit from last month\u2019s removal job \u2014 billed against the original estimate\u2019s punch list.' },
+                        { client: 'H. Marsh', job: 'Tree Removal', meta: 'Follow-up trim', time: '7:30–11:00', note: 'Short follow-up visit from last month\u2019s removal job \u2014 billed from the original estimate.' },
                       ]},
                     ]
                     return (
@@ -919,7 +919,7 @@ export function InteractiveDemoPage() {
                         next: 'Jul 20',
                         status: 'Needs Review',
                         variant: 'red',
-                        detail: 'An invoice for this contract ($1,200) is 12 days past due. It shows in Money Loop and Invoice Reporting as an item to chase.',
+                        detail: 'An invoice for this contract ($1,200) is 12 days past due. It counts toward Money Loop\u2019s overdue total and is listed in the Command Center.',
                       },
                       {
                         name: 'Seasonal Cleanup',
