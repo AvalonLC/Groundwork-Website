@@ -2,7 +2,8 @@
 
 `migrations/0003_founding_held_submissions.sql` adds one table and one index to the website's
 production D1 database (`groundwork-crm-marketing-production`). It is additive: no existing table or
-row changes. It must be applied **before** PR #5 is merged. Without the table, a CRM outage or an
+row changes. It must be applied **before** PR #5 is merged, so this tooling and the migration file ship first in
+their own small PR (GitHub only runs a manual workflow from `main`). The table is unused until PR #5. Without the table, a CRM outage or an
 unconfigured token makes the form answer 503 ("please try again") instead of holding the application.
 
 ## 1. Staging verification (automatic, every CI run)
@@ -28,15 +29,20 @@ migration runner.
 
 GitHub → Actions → **D1 migrations (owner-run)** → Run workflow:
 
-1. `mode = status` first. Read-only. It lists applied and pending migrations (expect 0001 and 0002
-   applied, 0003 pending) and prints a Time Travel bookmark.
-2. `mode = apply`, `confirm = apply to production`. The workflow:
-   - reruns the local verification;
+1. `mode = status` first. It changes no data. It lists applied and pending migrations (expect 0001
+   and 0002 applied, and exactly `0003_founding_held_submissions.sql` pending) and prints a Time
+   Travel bookmark. (wrangler's list issues `CREATE TABLE IF NOT EXISTS d1_migrations`, a no-op
+   because that table exists.)
+2. `mode = apply`, `confirm = apply to production`, `expect_pending` left at its default. The workflow:
+   - reruns the local verification, with the repo's pinned wrangler and no Cloudflare credentials;
+   - **refuses** unless the pending list is exactly `expect_pending`, so 0002 can never re-run by accident;
    - records the **backup point**, a Time Travel bookmark, in the run summary;
-   - applies the pending migrations;
+   - applies the pending migration;
    - checks that the table and index exist. It reads names only, never row data.
 
-Equivalent by hand: `npm run db:migrate:prod`. Since 2026-12-27 that script passes `--remote`.
+Cloudflare credentials are given only to the remote steps.
+
+Equivalent by hand: `npm run db:migrate:prod` (it has no pending-list guard, so prefer the workflow). Since 2026-12-27 that script passes `--remote`.
 Before that it only migrated a local database.
 
 ## 3. Rollback
