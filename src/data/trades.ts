@@ -424,11 +424,11 @@ export const TRADES: TradeData[] = [
     heroTitleMain: 'Recurring cleans on a schedule you can see. Notes on every',
     heroTitleEm: 'property.',
     heroLede:
-      'Weekly and bi-weekly homes, offices on a contract, move-outs and post-construction jobs. Groundwork runs repeat work as recurring service plans, puts every team on the schedule board and keeps access notes, preferences and photos on the property record.',
+      'Weekly and bi-weekly homes, offices on a contract, move-outs and post-construction jobs. Groundwork tracks repeat work as recurring service plans, puts every team on the schedule board and keeps access notes and preferences on the property record, with photos on the client record.',
     splitEyebrow: 'Repeat work, run properly',
     splitTitle: 'The same home, the same standard, every visit.',
     splitLede:
-      'Cleaning is repeat business, and it is won or lost on the details: the gate code, the dog, the rooms to skip. Groundwork keeps those notes and photos on the property record, so any team can walk in prepared.',
+      'Cleaning is repeat business, and it is won or lost on the details: the gate code, the dog, the rooms to skip. Groundwork keeps those notes on the property record and the photos on the client record, so any team can walk in prepared.',
     splitItems: [
       { num: '→', title: 'Recurring service plans', body: 'Weekly, bi-weekly and monthly cleans as recurring plans and visits, with a draft invoice for each visit.' },
       { num: '→', title: 'Access notes on the property', body: 'Entry instructions, pets and preferences in notes that stay with the property.' },
