@@ -1,0 +1,129 @@
+name: D1 migrations (owner-run)
+
+# Manual only. Applies pending migrations to the production D1 database
+# (groundwork-crm-marketing-production) with a backup point and a check.
+# Nothing here runs on push or on a pull request.
+#
+#   mode = status  changes no data: lists applied/pending migrations and prints
+#                  the current Time Travel bookmark. (wrangler's list runs
+#                  CREATE TABLE IF NOT EXISTS d1_migrations, a no-op here since
+#                  0001-0002 are applied.) Safe at any time.
+#   mode = apply   records the Time Travel bookmark first (the backup point),
+#                  applies pending migrations, then verifies the schema.
+#                  Needs confirm = "apply to production".
+#
+# Rollback: `wrangler d1 time-travel restore groundwork-crm-marketing-production
+# --bookmark=<bookmark printed by the apply run>`, or for 0003 alone
+# db/rollback/0003_founding_held_submissions.down.sql (read its header first).
+# Before any apply, CI's "Migration verification" step has already run the
+# same migrations on a throwaway local D1 in production's order
+# (scripts/db/verify-migrations.mjs). See docs/founding/MIGRATION-0003.md.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'status (read-only) or apply'
+        required: true
+        default: status
+        type: choice
+        options: [status, apply]
+      confirm:
+        description: 'For apply only: type exactly "apply to production"'
+        required: false
+        default: ''
+      expect_pending:
+        description: 'For apply only: the exact pending migration(s), comma-separated. Apply refuses if anything else is pending.'
+        required: false
+        default: '0003_founding_held_submissions.sql'
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      DB_NAME: groundwork-crm-marketing-production
+    steps:
+      - name: Refuse apply without confirmation
+        if: inputs.mode == 'apply' && inputs.confirm != 'apply to production'
+        run: |
+          echo "::error::mode=apply needs confirm = \"apply to production\". Nothing was changed."
+          exit 1
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - run: npm ci
+
+      - name: Verify on a throwaway local D1 first
+        run: npm run test:migrations
+
+      - name: Applied and pending migrations
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx wrangler d1 migrations list "$DB_NAME" --remote
+          npx wrangler d1 execute "$DB_NAME" --remote --json --command "SELECT name FROM d1_migrations ORDER BY id" > applied.json
+          node -e '
+            const fs = require("fs")
+            const s = fs.readFileSync("applied.json", "utf8")
+            const applied = new Set(JSON.parse(s.slice(s.indexOf("[")))[0].results.map((r) => r.name))
+            const pending = fs.readdirSync("migrations").filter((f) => f.endsWith(".sql")).sort().filter((f) => !applied.has(f))
+            fs.writeFileSync("pending.txt", pending.join(","))
+            console.log("applied:", [...applied].join(", ") || "(none)")
+            console.log("pending:", pending.join(", ") || "(none)")
+          '
+          echo "### Migrations" >> "$GITHUB_STEP_SUMMARY"
+          echo "Pending: \`$(cat pending.txt)\`" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Refuse apply unless exactly the expected migrations are pending
+        if: inputs.mode == 'apply'
+        env:
+          EXPECT: ${{ inputs.expect_pending }}
+        run: |
+          if [ "$(cat pending.txt)" != "$EXPECT" ]; then
+            echo "::error::Pending is '$(cat pending.txt)', expected '$EXPECT'. Nothing was changed."
+            exit 1
+          fi
+
+      - name: Backup point (Time Travel bookmark)
+        id: bookmark
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx wrangler d1 time-travel info "$DB_NAME" --json | tee tt.json
+          b=$(node -e 'const j=JSON.parse(require("fs").readFileSync("tt.json","utf8"));process.stdout.write(j.bookmark||"")')
+          if [ -z "$b" ]; then echo "::error::No Time Travel bookmark; refusing to continue."; exit 1; fi
+          echo "bookmark=$b" >> "$GITHUB_OUTPUT"
+          echo "### Backup point" >> "$GITHUB_STEP_SUMMARY"
+          echo "Restore with: \`wrangler d1 time-travel restore $DB_NAME --bookmark=$b\`" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Apply pending migrations
+        if: inputs.mode == 'apply'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler d1 migrations apply "$DB_NAME" --remote
+
+      - name: Verify schema (names only, no row data)
+        if: inputs.mode == 'apply'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          BOOKMARK: ${{ steps.bookmark.outputs.bookmark }}
+        run: |
+          npx wrangler d1 migrations list "$DB_NAME" --remote
+          npx wrangler d1 execute "$DB_NAME" --remote --json \
+            --command "SELECT name FROM sqlite_master WHERE name IN ('founding_held_submissions','idx_founding_held_status') ORDER BY name" | tee schema.json
+          node -e 'const s=require("fs").readFileSync("schema.json","utf8");const r=JSON.parse(s.slice(s.indexOf("[")))[0].results.map(x=>x.name);if(r.length!==2){console.error("expected table and index, got",r);process.exit(1)}console.log("outbox table and index present")'
+          echo "Applied. If anything looks wrong, restore bookmark $BOOKMARK." >> "$GITHUB_STEP_SUMMARY"
