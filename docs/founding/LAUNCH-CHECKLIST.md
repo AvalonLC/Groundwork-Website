@@ -18,5 +18,7 @@ until that representative journey is reviewed." Every step below is off by defau
 | 11 | Optional: CRM additive change for company, attribution and raw payload (`crm-handoff.md` §3) | Core lane | Done: Groundwork-crm #1226 merged (6b7af542) and released 2026-12-19; journey rerun passed |
 | 12 | Promotion: share the page; paid advertising only by a separate owner decision with a budget | Owner | Not promoted; no ads, no spend |
 
+Readiness at any time: `node scripts/launch-readiness.mjs` (read-only; see `LAUNCH-DAY.md`).
+
 Rollback: revert the PR, or unset `GW_CRM_INTAKE_TOKEN` to pause delivery (applications are then held
 and alerted, not lost). See `RUNBOOK.md`.
