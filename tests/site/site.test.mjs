@@ -269,7 +269,7 @@ test('product pages state their status; held products stay private', async () =>
 })
 
 test('old platform URLs redirect into the product family', async () => {
-  for (const [from, to] of [['/platform', '/products']]) {
+  for (const [from, to] of [['/platform', '/products'], ['/products/crm', '/product']]) {
     const r = await get(from)
     assert.equal(r.status, 301, from)
     assert.ok((r.headers.get('location') || '').endsWith(to), `${from} → ${r.headers.get('location')}`)
