@@ -34,10 +34,15 @@ writeFileSync(
   })
 )
 
+// The repo's pinned wrangler (the same one the production apply step uses),
+// never a network-resolved one, and never with Cloudflare credentials: this
+// check is local-only by construction.
+const WRANGLER_BIN = join(root, 'node_modules', 'wrangler', 'bin', 'wrangler.js')
+const childEnv = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('CLOUDFLARE_') && !k.startsWith('CF_')))
 const wrangler = (...args) =>
-  execFileSync('npx', ['wrangler', ...args, '--local', '--persist-to', state], {
+  execFileSync(process.execPath, [WRANGLER_BIN, ...args, '--local', '--persist-to', state], {
     cwd: work,
-    env: { ...process.env, CI: '1', WRANGLER_SEND_METRICS: 'false' },
+    env: { ...childEnv, CI: '1', WRANGLER_SEND_METRICS: 'false' },
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'pipe'],
   })
