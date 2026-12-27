@@ -20,17 +20,33 @@ Groundwork-crm `origin/main` at `6df8772f` (2026-12-15). This session did not ch
 
 ## 2. Owner configuration (no code)
 
-1. **Token (blocked on Core, 2026-12-16).** The token must belong to Groundwork's own CRM workspace
-   (`groundwork_platform`), with scope `commerce:lead`, a Commerce entitlement and a store. It cannot be
-   minted safely yet: `groundwork_platform` is a protected anchor that is not in the tenant list, and the
-   Website Integration screen works in whichever tenant is current. Core is landing a
-   platform-owner-only setup and credential flow first
-   ([Groundwork-crm#1144](https://github.com/AvalonLC/Groundwork-crm/issues/1144)).
-   **Never use, copy or rotate another tenant's website credential (for example Avalon's) for this
-   funnel**: the intake takes the tenant from the token, so a wrong token files applications in that
-   tenant's CRM. Once the flow exists, put the token in the website's Cloudflare Pages secrets as
-   `GW_CRM_INTAKE_TOKEN` and the URL (`https://groundwork-crm.com/api/commerce/contact`) as
-   `GW_CRM_INTAKE_URL`, production environment only.
+1. **Credential (ready since 2026-12-25; Groundwork-crm #1413, panel verified live by hash).** One visit
+   by Tyler. No agent ever sees, relays or stores the value.
+   1. Sign in to the CRM as platform staff in your own session, not a company visit. Open
+      **Platform Settings → "Groundwork Workspace — Website Applications"**.
+   2. If the checklist shows Commerce off or no store, press **Set up**, or **Make the Groundwork store**
+      and then **Yes, make the store**. This makes an unpublished draft store and changes nothing that
+      already exists.
+   3. Press **Make the website credential**. It mints `commerce:lead` only and stores only a hash. The
+      value is shown **once**.
+   4. Cloudflare dashboard → Workers & Pages → `groundwork-crm-marketing` → Settings → Variables and
+      Secrets → **Production** only. The panel's "Where it goes" list shows these three settings:
+      - `GW_CRM_INTAKE_TOKEN`, type **Secret**: the value from step 3.
+      - `GW_CRM_INTAKE_URL`, plain text: `https://groundwork-crm.com/api/commerce/contact`. The panel
+        prints it with a Copy button.
+      - `FOUNDING_ADMIN_TOKEN`, type **Secret**: the 64-hex value the panel generates in your browser.
+        It is shown once and never sent to Groundwork. The website uses it for the held-application
+        retry endpoint, which needs at least 24 characters.
+   5. Press **I've saved it. Hide it.** in the CRM. Then retry the latest production deployment
+      (Pages → Deployments → latest → Retry deployment) so the secrets take effect.
+   6. **Confirm it's there:** reload Platform Settings. The "Website credential" row reads **Active.
+      Made <date>**, and "Last used" shows a time after the first real application.
+   - **Replace the value** stops the old one at once (update the Pages secret straight away).
+     **Turn it off** is permanent.
+   - **Never use, copy or rotate another tenant's website credential (for example Avalon's) for this
+     funnel.** The intake takes the tenant from the token, so a wrong token files applications in
+     that tenant's CRM.
+   - Leave `FOUNDING_COMMS_MODE` unset until the separate live-email decision.
 2. **Pipeline stages.** In the CRM's settings (`PUT /api/pipeline-stages`, admin or office manager), set
    the workspace's stages to the nine below, in this order. New applications land in the first.
 
