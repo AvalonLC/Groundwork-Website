@@ -803,22 +803,22 @@ export function InteractiveDemoPage() {
                     const crews = [
                       { name: 'Crew A', color: 'var(--gw-blue-500)', meta: 'T. Reyes · 4 people · 38/40 hrs', jobs: [
                         { client: 'M. Ellison', job: 'Pool Coping', meta: 'Day 1 of 2', time: '7:00–3:30', note: 'Assigned to Crew A. The foreman sees the job, checklist and client notes in Field Mode on their phone; crews never see prices.' },
-                        { client: 'M. Ellison', job: 'Pool Coping', meta: 'Day 2 of 2', time: '7:00–3:30', note: 'Final day — grout, seal, and client walkthrough. Work order auto-closes once the checklist is complete.' },
+                        { client: 'M. Ellison', job: 'Pool Coping', meta: 'Day 2 of 2', time: '7:00–3:30', note: 'Final day — grout, seal, and client walkthrough. The foreman works through the checklist in Field Mode.' },
                         null,
-                        { client: 'R. Aleman', job: 'Full Landscape', meta: 'Phase 2 of 3', time: '7:00–4:00', note: 'Irrigation rough-in. Materials for phase 3 already staged based on the job\u2019s bill of materials.' },
+                        { client: 'R. Aleman', job: 'Full Landscape', meta: 'Phase 2 of 3', time: '7:00–4:00', note: 'Irrigation rough-in. Phase 3 is already on the schedule for the same crew.' },
                         { client: 'R. Aleman', job: 'Full Landscape', meta: 'Phase 3 of 3', time: '7:00–2:30', note: 'Planting + sod. Client walkthrough scheduled for 2:00 PM.' },
                       ]},
                       { name: 'Crew B', color: 'var(--gw-green-500)', meta: 'J. Alvarez · 5 people · 40/40 hrs', jobs: [
-                        { client: 'Recurring Maint.', job: 'Route 1 · 6 stops', meta: null, time: '7:00–2:00', note: 'Weekly recurring route — visits are generated from the plan until the client cancels or the season ends.' },
+                        { client: 'Recurring Maint.', job: 'Route 1 · 6 stops', meta: null, time: '7:00–2:00', note: 'Weekly recurring route. The plan sets the cadence; the office schedules each visit from it.' },
                         { client: 'Recurring Maint.', job: 'Route 1 · 6 stops', meta: null, time: '7:00–2:00', conflict: true, note: 'Capacity conflict: Crew B is also assigned an emergency irrigation callout at H. Marsh\u2019s from 1:30\u20133:00 PM today. Scheduling flags the overlap automatically \u2014 reassign a crew or push one job before Tuesday.' },
-                        { client: 'Recurring Maint.', job: 'Route 1 · 6 stops', meta: null, time: '7:00–2:00', note: 'Weekly recurring route — visits are generated from the plan until the client cancels or the season ends.' },
-                        { client: 'Recurring Maint.', job: 'Route 2 · 5 stops', meta: null, time: '7:00–1:30', note: 'Bi-weekly route, second week of the cycle. Each completed visit gets a draft invoice for review.' },
-                        { client: 'Recurring Maint.', job: 'Route 2 · 5 stops', meta: null, time: '7:00–1:30', note: 'Bi-weekly route, second week of the cycle. Each completed visit gets a draft invoice for review.' },
+                        { client: 'Recurring Maint.', job: 'Route 1 · 6 stops', meta: null, time: '7:00–2:00', note: 'Weekly recurring route. The plan sets the cadence; the office schedules each visit from it.' },
+                        { client: 'Recurring Maint.', job: 'Route 2 · 5 stops', meta: null, time: '7:00–1:30', note: 'Bi-weekly route, second week of the cycle. The office can draft the invoice for a completed visit in one click.' },
+                        { client: 'Recurring Maint.', job: 'Route 2 · 5 stops', meta: null, time: '7:00–1:30', note: 'Bi-weekly route, second week of the cycle. The office can draft the invoice for a completed visit in one click.' },
                       ]},
                       { name: 'Crew C', color: 'var(--gw-clay-500)', meta: 'D. Sokolov · 3 people · 34/40 hrs', jobs: [
                         null,
-                        { client: 'D. Patel', job: 'Hardscape Install', meta: 'Day 1 of 3', time: '7:30–4:00', note: 'Skid steer delivered by 7:30 AM. Materials confirmed on-site the day before via the supplier integration.' },
-                        { client: 'D. Patel', job: 'Hardscape Install', meta: 'Day 2 of 3', time: '7:30–4:00', note: 'Paver base + drainage. Weather flagged clear all day \u2014 no delay risk.' },
+                        { client: 'D. Patel', job: 'Hardscape Install', meta: 'Day 1 of 3', time: '7:30–4:00', note: 'Skid steer delivered by 7:30 AM. Delivery noted on the work order.' },
+                        { client: 'D. Patel', job: 'Hardscape Install', meta: 'Day 2 of 3', time: '7:30–4:00', note: 'Paver base + drainage. Day 1 crew notes are on the work order.' },
                         { client: 'J. Pike', job: 'Deck Lighting', meta: 'Install day', time: '8:00–3:00', note: 'Single-day install. The office can send an \u201con our way\u201d text from a saved template (needs your own Twilio account connected).' },
                         { client: 'H. Marsh', job: 'Tree Removal', meta: 'Follow-up trim', time: '7:30–11:00', note: 'Short follow-up visit from last month\u2019s removal job \u2014 billed against the original estimate\u2019s punch list.' },
                       ]},
@@ -879,7 +879,7 @@ export function InteractiveDemoPage() {
                     { label: 'Next Service', value: 'Tomorrow' },
                     { label: 'Flagged for Review', value: '1', variant: 'overdue' },
                   ]} />
-                  <PMCard heading="Recurring contracts" chip="Click a contract to see its detail · each completed visit gets a draft invoice">
+                  <PMCard heading="Recurring contracts" chip="Click a contract to see its detail">
                     {[
                       {
                         name: 'Bi-Weekly Maintenance',
@@ -889,7 +889,7 @@ export function InteractiveDemoPage() {
                         next: 'Jul 14',
                         status: 'Active',
                         variant: 'rapport',
-                        detail: 'Active since 2024. 2 properties on file, both serviced on the same visit. Each completed visit gets a draft invoice; the office reviews and sends it.',
+                        detail: 'Active since 2024. 2 properties on file, both serviced on the same visit. The office drafts the invoice for each completed visit and sends it.',
                       },
                       {
                         name: 'Weekly Maintenance Route 1',
@@ -899,7 +899,7 @@ export function InteractiveDemoPage() {
                         next: 'Jul 8',
                         status: 'Active',
                         variant: 'rapport',
-                        detail: 'Visits are generated from the plan until a client cancels or the season ends. Crew B services all 6 stops in a single Monday run.',
+                        detail: 'The plan sets the cadence and the office schedules each visit from it. Crew B services all 6 stops in a single Monday run.',
                       },
                       {
                         name: 'Bi-Weekly Maintenance Route 2',
@@ -909,7 +909,7 @@ export function InteractiveDemoPage() {
                         next: 'Jul 9',
                         status: 'Active',
                         variant: 'rapport',
-                        detail: 'Second week of the cycle. Draft invoice per completed visit, same as Route 1.',
+                        detail: 'Second week of the cycle. Invoiced per completed visit, same as Route 1.',
                       },
                       {
                         name: 'Maint. Contract',
@@ -919,7 +919,7 @@ export function InteractiveDemoPage() {
                         next: 'Jul 20',
                         status: 'Needs Review',
                         variant: 'red',
-                        detail: 'The last auto-generated invoice ($1,200) doesn\u2019t match this contract\u2019s rate card — flagged by the Money Loop before it went out, and now 12 days past due while it sits under review. Check Money Loop and Invoice Reporting for the same flag.',
+                        detail: 'An invoice for this contract ($1,200) is 12 days past due. It shows in Money Loop and Invoice Reporting as an item to chase.',
                       },
                       {
                         name: 'Seasonal Cleanup',
@@ -929,7 +929,7 @@ export function InteractiveDemoPage() {
                         next: 'Oct 1',
                         status: 'Active',
                         variant: 'rapport',
-                        detail: 'Two visits a year, planned from the plan\u2019s cadence and turned into work orders four weeks out. Each completed visit gets a draft invoice for the office to review and send.',
+                        detail: 'Two visits a year on a seasonal plan. The office schedules each visit from the plan and invoices it from the job.',
                       },
                       {
                         name: 'Quarterly Fertilization',
@@ -939,7 +939,7 @@ export function InteractiveDemoPage() {
                         next: 'Sep 1',
                         status: 'Scheduled',
                         variant: 'website',
-                        detail: 'Next application falls in the September service window. Materials for this round are already reserved against the job\u2019s bill of materials.',
+                        detail: 'Next application falls in the September service window.',
                       },
                     ].map((c) => (
                       <div class="demo-row demo-row-expand" data-demo-expand data-demo-searchable={`${c.name.toLowerCase()} ${c.client.toLowerCase()} ${c.crew.toLowerCase()}`}>
@@ -1033,7 +1033,7 @@ export function InteractiveDemoPage() {
                     </div>
                     <div class="demo-ring-caption">
                       <strong>4 of 6 checklist items complete</strong>
-                      This work order auto-closes and rolls straight into the AAR review queue the moment the last box is checked.
+                      When the last box is checked, the foreman files the end-of-day report, which you can require before clock-out.
                     </div>
                   </div>
                   <PMCard heading="Scope & Checklist" chip="Click a remaining item to check it off">
