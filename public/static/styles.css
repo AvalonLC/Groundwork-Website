@@ -2312,7 +2312,7 @@ body.mobile-menu-open { overflow: hidden; }
 @media (max-width: 720px) {
   .demo-role-switcher-label { width: 100%; margin-bottom: 2px; }
   .demo-role-pill { padding: 7px 12px; font-size: 12px; }
-  .demo-fullscreen-trigger span { display: none; }
+  .demo-fullscreen-trigger .demo-fullscreen-label { display: none; }
   .demo-fullscreen-trigger { padding: 8px; }
 }
 
@@ -4231,4 +4231,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .pm.mock-frame { min-height: var(--mock-min-h, 460px); }
 @media (max-width: 720px) {
   .pm.mock-frame { min-height: auto; }
+}
+
+/* Demo "Full screen" button: a 44px tap target at every width. On phones
+   the label hides and the icon button was 18px square. */
+.demo-fullscreen-trigger { min-height: 44px; justify-content: center; }
+@media (max-width: 720px) {
+  .demo-fullscreen-trigger { min-width: 44px; }
 }

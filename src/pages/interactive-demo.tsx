@@ -150,9 +150,9 @@ export function InteractiveDemoPage() {
                   </button>
                 ))}
               </div>
-              <button type="button" class="demo-fullscreen-trigger" data-demo-fullscreen-trigger title="Open full screen">
+              <button type="button" class="demo-fullscreen-trigger" data-demo-fullscreen-trigger title="Open full screen" aria-label="Open full screen">
                 <Icon name="expand" size={14} />
-                <span>Full screen</span>
+                <span class="demo-fullscreen-label">Full screen</span>
               </button>
             </div>
 
