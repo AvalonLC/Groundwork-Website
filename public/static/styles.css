@@ -4239,3 +4239,116 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 @media (max-width: 720px) {
   .demo-fullscreen-trigger { min-width: 44px; }
 }
+
+/* ===========================================================
+   Presentation preview (issue #3): real product screens from a
+   sample account. pv-* classes only; nothing above is changed.
+   =========================================================== */
+.shot-browser { background: #fff; border: 1px solid var(--gw-line); border-radius: 12px; overflow: hidden; box-shadow: 0 28px 60px -28px rgba(14,42,32,0.35), 0 2px 6px rgba(14,42,32,0.06); }
+.shot-browser-bar { display: flex; gap: 6px; align-items: center; height: 26px; padding: 0 12px; background: var(--gw-cream-300); border-bottom: 1px solid var(--gw-line); }
+.shot-browser-bar span { width: 9px; height: 9px; border-radius: 50%; background: var(--gw-cream-400); }
+.shot-browser img, .shot-phone img, .pv-flow-shot img { display: block; width: 100%; height: auto; }
+.shot-phone { background: var(--gw-forest-900); padding: 7px; border-radius: 30px; box-shadow: 0 24px 48px -20px rgba(14,42,32,0.45); }
+.shot-phone img { border-radius: 23px; }
+.shot-label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 14px 0 0; font-size: 13px; line-height: 1.5; color: var(--gw-ink-500); }
+.shot-label-pill { flex: none; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gw-forest-700); background: var(--gw-green-100); border: 1px solid var(--gw-line); padding: 3px 8px; border-radius: 999px; }
+
+/* Hero: 45 / 55 */
+.pv-hero { padding: 56px 0 24px; }
+.pv-hero-grid { max-width: 1280px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: 45fr 55fr; gap: 48px; align-items: center; }
+.pv-hero h1 { max-width: 13ch; font-size: clamp(40px, 4.4vw, 62px); margin-bottom: 22px; }
+.pv-hero .hero-tag { margin-bottom: 24px; }
+.pv-hero .lede { font-size: 19px; margin-bottom: 30px; max-width: 46ch; }
+.pv-hero .hero-ctas { margin-bottom: 26px; }
+.pv-hero-shots { margin: 0; min-width: 0; }
+.pv-hero-stage { position: relative; padding-bottom: 28px; padding-right: 9%; }
+.pv-hero-phone { position: absolute; right: 0; bottom: 0; width: 30%; max-width: 200px; }
+.pv-hero .hero-mobile-explore { display: none !important; }
+
+/* Workflow storyboard */
+.pv-flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
+.pv-flow-step { display: grid; grid-template-columns: 36fr 64fr; gap: 40px; align-items: center; padding: 28px; background: var(--gw-cream-100); border: 1px solid var(--gw-line); border-radius: var(--r-lg); }
+.pv-flow-text h3 { font-family: var(--font-serif); font-weight: 500; font-size: 26px; margin: 14px 0 10px; color: var(--gw-ink-900); }
+.pv-flow-text p { margin: 0; color: var(--gw-ink-500); font-size: 15.5px; line-height: 1.6; max-width: 42ch; }
+.pv-flow-shot { border: 1px solid var(--gw-line); border-radius: 10px; overflow: hidden; background: #fff; box-shadow: var(--shadow-sm); }
+
+/* Product family grouped by status */
+.pv-family { display: grid; grid-template-columns: 2fr 1fr; gap: 28px 22px; align-items: start; }
+.pv-family-group:first-child { grid-column: 1 / -1; }
+.pv-family-title { font-family: var(--font-sans); font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gw-ink-500); margin: 0 0 12px; }
+.pv-family-list { display: grid; gap: 14px; }
+.pv-family-group:nth-child(-n+2) .pv-family-list { grid-template-columns: 1fr 1fr; }
+.pv-family-group:first-child .v2-product { padding: 28px; }
+.pv-family-group:first-child .v2-product p { font-size: 15.5px; max-width: 52ch; }
+
+/* Roles + field screen */
+.pv-roles-wrap { display: grid; grid-template-columns: 1fr 300px; gap: 56px; align-items: center; }
+.pv-roles { display: grid; gap: 10px; margin-top: 8px; }
+.pv-role { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 16px; background: #fff; border: 1px solid var(--gw-line); border-radius: var(--r-md); color: inherit; text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+.pv-role:hover { border-color: var(--gw-line-strong); box-shadow: var(--shadow-sm); }
+.pv-role-text { flex: 1; display: flex; flex-direction: column; gap: 2px; font-size: 14px; color: var(--gw-ink-500); }
+.pv-role-text strong { color: var(--gw-ink-900); font-size: 15px; }
+.pv-roles-shot { margin: 0; }
+
+/* Trust + connections */
+.pv-trust { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.pv-trust-col { background: var(--gw-cream-100); border: 1px solid var(--gw-line); border-radius: var(--r-lg); padding: 22px 24px; }
+.pv-trust-col h3 { display: flex; align-items: center; gap: 8px; font-family: var(--font-sans); font-size: 15px; font-weight: 600; margin: 0 0 12px; color: var(--gw-ink-900); }
+.pv-trust-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14.5px; color: var(--gw-ink-700); }
+.pv-trust-col li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.pv-trust-links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.pv-faq-wrap { max-width: 860px; }
+.pv-faq-link { color: var(--gw-forest-700); text-decoration: underline; }
+
+@media (max-width: 1100px) {
+  .pv-family { grid-template-columns: 1fr; }
+}
+@media (max-width: 980px) {
+  .pv-hero-grid { grid-template-columns: 1fr; gap: 36px; padding: 0 24px; }
+  .pv-hero h1 { max-width: 16ch; }
+  .pv-hero h1 em { display: block; }
+  .pv-hero-stage { padding-right: 14%; }
+  .pv-hero-phone { width: 32%; }
+  .pv-flow-step { grid-template-columns: 1fr; gap: 20px; padding: 22px; }
+  .pv-roles-wrap { grid-template-columns: 1fr; gap: 32px; }
+  .pv-roles-shot { max-width: 280px; margin: 0 auto; }
+  .pv-trust { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .pv-hero { padding: 32px 0 44px; }
+  .pv-hero-grid { padding: 0 20px; }
+  .pv-hero .lede { font-size: 17px; margin-bottom: 24px; max-width: 340px; }
+  /* Same line breaks in the fallback and the web font, so the screens below don't move when fonts load (CLS). */
+  .pv-hero h1 em { display: block; }
+  .pv-hero .hero-ctas .btn { flex: 1 1 auto; justify-content: center; min-height: 48px; }
+  .pv-family { grid-template-columns: 1fr; }
+  .pv-flow-text h3 { font-size: 22px; }
+}
+@media (max-width: 480px) {
+  .pv-hero-grid { padding: 0 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pv-role, .v2-product { transition: none; }
+  .v2-product:hover { transform: none; }
+}
+
+/* Preview: /product screens band and /demo form targets */
+.pv-product-shots { padding: 8px 0 24px; }
+.pv-product-shots .pv-hero-shots { max-width: 1060px; margin: 0 auto; }
+.pv-product-shots .pv-hero-phone { max-width: 220px; }
+#demo-request-card input:not([type=hidden]):not([type=checkbox]):not([name=website]),
+#demo-request-card select { min-height: 44px; }
+@media (max-width: 900px) {
+  .pv-demo-grid { grid-template-columns: 1fr !important; gap: 36px !important; }
+}
+@media (max-width: 720px) {
+  .pv-demo-grid { display: flex !important; flex-direction: column; gap: 0 !important; }
+  .pv-demo-copy > .lede { margin-top: 0; }
+  .pv-demo-grid > #demo-request-card { margin: 28px 0 32px; }
+  .pv-demo-copy { display: contents; }
+  .pv-demo-copy > .eyebrow, .pv-demo-copy > h1, .pv-demo-copy > .lede { order: 0; }
+  .pv-demo-grid > #demo-request-card { order: 1; padding: 24px !important; }
+  .pv-demo-copy > div:last-child { order: 2; }
+}
+.pv-faq-wrap .faq-item summary { min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.pv-hero .hero-tag { min-height: 44px; box-sizing: border-box; }

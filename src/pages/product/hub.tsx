@@ -1,6 +1,7 @@
 import { Layout } from '../../components/Layout'
 import { SubpageHero, CTABand, BentoCard } from '../../components/Blocks'
 import { Icon } from '../../components/Icon'
+import { BrowserFrame, PhoneFrame, SampleLabel, SHOTS } from '../../components/ProductShots'
 
 export function ProductHubPage() {
   return (
@@ -14,6 +15,22 @@ export function ProductHubPage() {
         title={<>One connected system for the office, the sales floor, and the&nbsp;<em style="font-style: italic; color: var(--gw-forest-700);">field.</em></>}
         lede="Groundwork brings pipeline, follow-ups, estimates, scheduling, dispatch, invoices and role-based dashboards into one workspace. Your team works from the same records, each person filtered to what they need to do today."
       />
+
+      <section class="pv-product-shots" aria-label="Product screens from a sample account">
+        <div class="wrap">
+          <figure class="pv-hero-shots">
+            <div class="pv-hero-stage">
+              <BrowserFrame shot={SHOTS.workspace} eager sizes="(max-width: 980px) 100vw, 1000px" />
+              <div class="pv-hero-phone">
+                <PhoneFrame shot={SHOTS.field} sizes="(max-width: 980px) 34vw, 220px" />
+              </div>
+            </div>
+            <figcaption>
+              <SampleLabel>Real Groundwork screens: the office Estimates screen and a foreman’s Field Mode. Every company, person and number is fictional.</SampleLabel>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
 
       <section class="section" style="padding-top: 40px;">
         <div class="wrap">
