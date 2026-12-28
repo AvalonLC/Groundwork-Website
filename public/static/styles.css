@@ -4321,7 +4321,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   /* Same line breaks in the fallback and the web font, so the screens below don't move when fonts load (CLS). */
   .pv-hero h1 em { display: block; }
   .pv-hero .hero-ctas .btn { flex: 1 1 auto; justify-content: center; min-height: 48px; }
-  .pv-family { grid-template-columns: 1fr; }
+  .pv-family { grid-template-columns: minmax(0, 1fr); }
+  /* One card per row: two don't fit, and the page clips what sticks out instead of scrolling. */
+  .pv-family-group:nth-child(-n+2) .pv-family-list { grid-template-columns: minmax(0, 1fr); }
   .pv-flow-text h3 { font-size: 22px; }
 }
 @media (max-width: 480px) {

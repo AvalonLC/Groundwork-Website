@@ -33,7 +33,20 @@ const out = process.argv[3]
         const r = await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } })
         return r.violations.map((v) => ({ id: v.id, impact: v.impact, n: v.nodes.length, sample: v.nodes.slice(0, 3).map((x) => x.target.join(' ')) }))
       })
-      const overflowX = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+      // styles.css clips the page sideways (html, body { overflow-x: hidden }), so scrollWidth stays
+      // at the screen's width even when content runs off it. Measure the content itself, leaving out
+      // anything inside its own scroller, clipped by its own box, or hidden from everyone.
+      const overflowX = await page.evaluate(() => {
+        let most = document.documentElement.scrollWidth - window.innerWidth
+        for (const e of document.querySelectorAll('main h1, main h2, main h3, main p, main a, main button, main input, main img')) {
+          const r = e.getBoundingClientRect()
+          if (!r.width || !r.height || r.right <= window.innerWidth + 1 || e.closest('[aria-hidden="true"], [hidden], [inert]')) continue
+          let own = false
+          for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) if (getComputedStyle(p).overflowX !== 'visible') { own = true; break }
+          if (!own) most = Math.max(most, Math.round(r.right - window.innerWidth))
+        }
+        return most
+      })
       results.push({ profile: prof.name, path: p, status: resp.status(), axe, overflowX, consoleErrors: consoleErrors.filter((e) => !/fonts\.g|ERR_NAME|net::/.test(e) && !(resp.status() === 404 && /status of 404/.test(e))) })
     }
     await ctx.close()
