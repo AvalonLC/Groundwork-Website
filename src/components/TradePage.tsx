@@ -2,18 +2,40 @@ import { Layout } from './Layout'
 import { SubpageHero, CTABand, SplitList, RelatedCards } from './Blocks'
 import { MockFrame } from './SplitFeature'
 import type { TradeData } from '../data/trades'
+import { TradeStarterSection, TradeFaqSection, tradeFaqs, tradeWord } from './TradeExtras'
 
 // <TradePage /> — the shared template for every /trades/:slug page ("Option
 // B": one component, fed by a per-trade data object from src/data/trades.ts,
 // instead of N bespoke page files). Visually matches the original bespoke
 // solution pages (landscaping / home-service / field-service) by reusing the
 // same building blocks: SubpageHero, SplitList, MockFrame, RelatedCards, CTABand.
+export function tradeDescription(trade: TradeData): string {
+  return `Groundwork CRM for ${tradeWord(trade)} companies: ${trade.navDesc.toLowerCase()}, client and property records, scheduling, estimates and invoices.`
+}
+
 export function TradePage({ trade }: { trade: TradeData }) {
+  const faqs = tradeFaqs(trade)
+  const url = `https://groundwork-crm.info/trades/${trade.slug}`
+  const structuredData = [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Trades', item: 'https://groundwork-crm.info/trades' },
+        { '@type': 'ListItem', position: 2, name: trade.name, item: url },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ]
   return (
     <Layout
-      title={`${trade.name} — Groundwork CRM`}
-      description={`Groundwork CRM for ${trade.name.toLowerCase()} companies — ${trade.category.toLowerCase()}.`}
+      title={`${trade.name} software for field service | Groundwork`}
+      description={tradeDescription(trade)}
       path={`/trades/${trade.slug}`}
+      structuredData={structuredData}
     >
       <SubpageHero
         eyebrow={`Trades · ${trade.name}`}
@@ -56,6 +78,10 @@ export function TradePage({ trade }: { trade: TradeData }) {
           </MockFrame>
         </div>
       </section>
+
+      <TradeStarterSection trade={trade} />
+
+      <TradeFaqSection faqs={faqs} />
 
       <RelatedCards items={trade.related} />
 
