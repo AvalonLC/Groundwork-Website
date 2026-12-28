@@ -338,3 +338,11 @@ test('interactive demo: no overclaims the CRM does not back (audit 2026-12-27)',
     assert.ok(!re.test(text), `demo must not claim ${re}`)
   assert.match(pages.get('/explore').html, /data-demo-ai-status[^>]*>In development and switched off for customer workspaces/)
 })
+
+test('trade pages: recurring work is tracked, not run automatically; photos sit on the client record', async () => {
+  for (const p of PATHS.filter((x) => x.startsWith('/trades/'))) {
+    const text = strip(pages.get(p).html)
+    assert.ok(!/runs [a-z -]+ as recurring service plans/i.test(text), `${p}: recurring plans are tracked, not run`)
+    assert.ok(!/photos (attached to|on) the property/i.test(text), `${p}: photos are on the client record`)
+  }
+})
