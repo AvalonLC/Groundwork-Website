@@ -286,6 +286,23 @@ test('malformed JSON bodies are rejected with 400', async () => {
   assert.equal(r.status, 400)
 })
 
+test('compare page: every Groundwork cell is a public claim with its status; no competitor names or savings', async () => {
+  const { COMPARE_ROWS, STAYS } = await import('../../src/data/compare.ts')
+  assert.ok(COMPARE_ROWS.length >= 8)
+  const h = pages.get('/compare/spreadsheets').html
+  const text = strip(h)
+  const { claim, STATE_LABEL } = await import('../../src/data/claims.ts')
+  for (const k of [...COMPARE_ROWS.flatMap((r) => r.keys), ...STAYS]) {
+    const c = claim(k)
+    assert.ok(!c.hold, `${k} is held`)
+    assert.ok(c.state !== 'planned' || STAYS.includes(k), `${k} planned shown as a feature`)
+    assert.ok(text.includes(c.copy.slice(0, 50)), `${k} copy shown`)
+  }
+  assert.match(text, /When a spreadsheet is enough/)
+  assert.ok(!/\b\d+%|save \$|hours a week|ServiceTitan|Jobber|Housecall|Aspire|LMN|SingleOps/i.test(text), 'no savings figures or competitor names')
+  assert.equal((await get('/compare')).status, 302)
+})
+
 test('trade pages: verified starter setup, honest FAQs, FAQ and breadcrumb structured data', async () => {
   const { TRADE_STARTERS } = await import('../../src/data/trade-starters.ts')
   const tradePaths = PATHS.filter((p) => p.startsWith('/trades/'))
