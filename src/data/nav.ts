@@ -64,6 +64,7 @@ export const NAV: NavItem[] = [
       { label: 'Pest Control', href: '/trades/pest-control', icon: 'bug' },
       { label: 'Irrigation', href: '/trades/irrigation', icon: 'sprinkler' },
       { label: 'Painting', href: '/trades/painting', icon: 'paint-roller' },
+      { label: 'Cleaning', href: '/trades/cleaning', icon: 'sparkle' },
       { label: 'Landscaping', href: '/trades/landscaping', icon: 'plant' },
     ],
   },

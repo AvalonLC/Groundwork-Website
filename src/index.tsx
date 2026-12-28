@@ -13,6 +13,7 @@ import { MobilePage } from './pages/product/mobile'
 import { PlatformPage } from './pages/product/platform'
 import { FeaturesPage } from './pages/features'
 import { TradesHubPage } from './pages/trades/hub'
+import { CompareSpreadsheetsPage } from './pages/compare/spreadsheets'
 import { TradePage } from './components/TradePage'
 import { getTradeBySlug, TRADES } from './data/trades'
 import { MultiCrewOpsPage } from './pages/multi-crew-ops'
@@ -425,6 +426,7 @@ app.get('/sitemap.xml', (c) => {
     '/academy/estimating-101',
     '/academy/financial-literacy',
     '/academy/crm-guide',
+    '/compare/spreadsheets',
     '/faq',
     '/security',
     '/privacy',
@@ -519,6 +521,8 @@ app.get('/academy/sales', (c) => c.html(<AcademySalesPage />))
 app.get('/academy/estimating-101', (c) => c.html(<AcademyEstimating101Page />))
 app.get('/academy/financial-literacy', (c) => c.html(<AcademyFinancialLiteracyPage />))
 app.get('/academy/crm-guide', (c) => c.html(<AcademyCrmGuidePage />))
+app.get('/compare/spreadsheets', (c) => c.html(<CompareSpreadsheetsPage />))
+app.get('/compare', (c) => c.redirect('/compare/spreadsheets', 302))
 app.get('/faq', (c) => c.html(<FAQPage />))
 app.get('/security', (c) => c.html(<SecurityPage />))
 app.get('/privacy', (c) => c.html(<PrivacyPage />))

@@ -31,6 +31,11 @@ export function ResourcesPage() {
       desc: 'Click through a sample Groundwork workspace with fictional data. It shows the screens; it is not the live product.',
     },
     {
+      href: '/compare/spreadsheets',
+      title: 'Groundwork vs. spreadsheets',
+      desc: 'What it replaces, what it doesn’t, and when a spreadsheet is enough.',
+    },
+    {
       href: '/faq',
       title: 'FAQ',
       desc: 'Answers to the most common questions from operators evaluating Groundwork.',
