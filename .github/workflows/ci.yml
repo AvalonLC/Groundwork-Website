@@ -12,7 +12,10 @@ name: CI + preview
 # every key route is 200, no banned claim appears and the preview is noindex.
 on:
   pull_request:
-    branches: [main]
+    # main, plus stacked PRs whose base is another claude/* branch (e.g. the
+    # Founding Customer PR on top of the Website 2.0 PR). Production deploys
+    # only from main (deploy.yml); this workflow only ever deploys previews.
+    branches: [main, 'claude/**']
 
 concurrency:
   group: ci-${{ github.event.pull_request.number }}

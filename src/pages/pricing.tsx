@@ -117,6 +117,11 @@ export function PricingPage({ testMode = false }: { testMode?: boolean }) {
           <p style="margin-top: 16px; color: var(--gw-ink-500); font-size: 14px;">
             Prefer email? Write to <a href="mailto:contact@groundwork-crm.com">contact@groundwork-crm.com</a>.
           </p>
+          <p class="fc-pricing-note">
+            <strong>Founding access — apply for pricing.</strong> Service businesses joining as one of our first 20
+            customers get white-glove migration, direct founder support and preferred early pricing.{' '}
+            <a href="/founding-customers">About the Founding Customer programme</a>
+          </p>
         </div>
       </section>
 

@@ -267,6 +267,37 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* Founding Customer programme (owner direction 2026-12-15). An
+          application, not a waitlist: the product is live today. */}
+      <section class="section" data-screen-label="Founding customers">
+        <div class="wrap">
+          <div class="fc-home">
+            <div>
+              <span class="eyebrow">Founding customers</span>
+              <h2>Become one of Groundwork’s first 20 service-business customers.</h2>
+              <p class="lede">
+                Groundwork is available today. We’re taking on a small number of founding customers and working with
+                each one directly: we move your records over with you, you talk to the founder rather than a
+                ticket queue, and you get preferred early pricing.
+              </p>
+            </div>
+            <ul class="fc-home-list">
+              <li><strong>White-glove migration.</strong> We plan the move with you and help import your customers, jobs and estimates.</li>
+              <li><strong>Direct founder support.</strong> Questions and setup go straight to Groundwork’s founder.</li>
+              <li><strong>Preferred early pricing.</strong> Agreed with you on a walkthrough call, in writing.</li>
+            </ul>
+            <div class="fc-home-actions">
+              <Button href="/founding-customers" arrow>
+                See the programme and apply
+              </Button>
+              <Button href="/explore" variant="secondary">
+                Try the interactive demo
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Industry paths */}
       <section class="section" data-screen-label="Industries">
         <div class="wrap">

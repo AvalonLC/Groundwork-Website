@@ -59,8 +59,26 @@ export function PrivacyPage() {
         whether Groundwork is a fit for your company.
       </p>
       <p>
-        The website does not store form submissions in its own database. Each submission is sent by email to the
+        The website does not store these form submissions in its own database. Each one is sent by email to the
         Groundwork team through our email provider, and we keep it in our email and sales records.
+      </p>
+      <h3 id="founding">When you apply to the Founding Customer programme</h3>
+      <p>
+        The <a href="/founding-customers">Founding Customer application</a> asks for your name, work email, phone,
+        company, website, trade, service area, team size, current software, the problem you want to solve, the data you
+        would move over, your timeframe and whether you’d like a demo. It also records which consent boxes you ticked,
+        the version of their wording, when you applied, and how you found us (see “Campaign attribution” below).
+      </p>
+      <p>
+        We use your application to review whether Groundwork is a fit, to contact you about it and about a demo, and to
+        keep a record of our conversations with you. It is sent to the Groundwork team by email and stored as a
+        prospect record in Groundwork’s own CRM workspace, where only the Groundwork team can see it. If the CRM can’t be
+        reached when you apply, the website keeps your application in its database until it has been delivered, then
+        erases the copy it kept.
+      </p>
+      <p>
+        Until we switch automated email on, the confirmation of your application is checked by a person first. We
+        don’t add applicants to a mailing list.
       </p>
       <h3>When you use the site assistant</h3>
       <p>
@@ -79,13 +97,26 @@ export function PrivacyPage() {
         information such as your IP address and browser type in order to deliver pages.
       </p>
 
-      <h2>Cookies, analytics and browser storage</h2>
+      <h2 id="analytics">Cookies, analytics and browser storage</h2>
       <ul>
-        <li>This website does not set cookies.</li>
+        <li>This website does not set cookies of its own.</li>
         <li>
           We use Cloudflare Web Analytics to count page visits and measure page speed. Cloudflare describes this
-          service as working without cookies or local storage. We don’t use advertising trackers. If that changes,
-          we’ll update this notice first.
+          service as working without cookies or local storage.
+        </li>
+        <li>
+          Google Analytics and the Meta Pixel are not switched on today. If we switch them on, this site will ask for
+          your choice first, and they will load only if you choose “Allow analytics”. Those services set their own
+          cookies and receive the pages you visit and a small set of events, such as starting or submitting the
+          application. They never receive what you type into a form. You can change your choice at any time with the
+          “Analytics choices” link at the bottom of every page.
+        </li>
+        <li>
+          <strong>Campaign attribution.</strong> When you arrive from a campaign link, the site records the campaign
+          tags in the link (such as utm_source and utm_campaign), the platform they point to, the page you landed on and
+          the time. This stays in your browser’s session storage for the current visit, or in its local storage if you
+          allow analytics, and is sent with your application if you apply. It never includes your name, email or
+          phone number.
         </li>
         <li>
           The site assistant stores a conversation ID and your recent chat history in your browser’s session storage, so
@@ -101,10 +132,11 @@ export function PrivacyPage() {
       <h2>Service providers</h2>
       <p>We use these providers to run this website:</p>
       <ul>
-        <li>Cloudflare: hosting, page-visit analytics, and the database that holds site assistant conversations and rate-limit records.</li>
+        <li>Cloudflare: hosting, page-visit analytics, and the database that holds site assistant conversations, rate-limit records and any Founding Customer applications waiting to be delivered to our CRM.</li>
         <li>Twilio SendGrid: delivering form submissions and assistant follow-up details to the Groundwork team by email.</li>
         <li>OpenAI: generating site assistant replies, when the assistant is switched on.</li>
-        <li>Google: web fonts and the demo booking calendar.</li>
+        <li>Google: web fonts and the demo booking calendar (and Google Analytics, only if it is switched on and you allow it).</li>
+        <li>Meta: the Meta Pixel, only if it is switched on and you allow it.</li>
       </ul>
       <p>We do not sell your information.</p>
 

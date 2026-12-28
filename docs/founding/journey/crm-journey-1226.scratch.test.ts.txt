@@ -1,0 +1,118 @@
+/// <reference types="@cloudflare/vitest-pool-workers" />
+// SCRATCH ONLY (never committed to Groundwork-crm): the Founding Customer
+// representative journey through the CRM's real intake and automation engine,
+// on local Miniflare D1. Payloads were produced by the website's own
+// buildCrmPayload() (src/lib/founding/crm.ts in Groundwork-Website).
+import { describe, it, expect } from 'vitest';
+import { env } from 'cloudflare:test';
+import { commerceContactRouter } from './contact-routes';
+import { setEntitlement } from './entitlement';
+import { upsertStore, setStoreStatus } from './store';
+import { createIntegration } from './integrations';
+import { runTick } from '../automation/engine';
+import { seedCompany, enableTemplate, autoTasks } from '../automation/test-helpers';
+import payloads from './founding-payload.scratch.json';
+
+const db = () => env.DB as D1Database;
+const STAGES = ['New Application', 'Qualified', 'Demo Booked', 'Demo Completed', 'Pilot Proposed', 'Pilot Active', 'Customer Won', 'Nurture', 'Not Fit'];
+const log = (k: string, v: unknown) => console.log(`JOURNEY ${k}: ${JSON.stringify(v)}`);
+
+async function tenant(id: string) {
+  const people = await seedCompany(id);
+  await db().prepare(`INSERT INTO reps (id, name, role, pin, company_id, active) VALUES (?, 'Tyler', 'admin', '0000', ?, 1)`).bind(`${id}-tyler`, id).run();
+  await db().prepare(`INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)`).bind(`${id}:pipeline_stages`, JSON.stringify(STAGES)).run();
+  await setEntitlement(db(), id, 'commerce', { status: 'active', enabled_by: 'super_admin' });
+  const store = await upsertStore(db(), id, { slug: `${id}-site` });
+  await setStoreStatus(db(), id, 'published');
+  const { rawToken } = await createIntegration(db(), id, store.id, { name: 'groundwork-crm.info founding form', scopes: ['commerce:lead'] });
+  return { people, token: rawToken, tyler: `${id}-tyler` };
+}
+const post = (token: string, body: unknown) =>
+  commerceContactRouter.request('/api/commerce/contact', {
+    method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+  }, { DB: db() } as never);
+
+describe('Founding Customer representative journey (scratch)', () => {
+  it('application -> prospect in New Application -> Tyler follow-up task -> idempotent replay -> matched repeat -> stage moves -> isolation', async () => {
+    const gw = await tenant('gw-journey');
+    const other = await tenant('other-co');
+
+    // Tyler's follow-up rule: the CRM's built-in website-inquiry template, configured (no code).
+    const ruleId = await enableTemplate('gw-journey', gw.people.admin, 'website_inquiry_follow_up', {
+      conditions: [{ field: 'service_line', op: 'contains', value: 'Founding application' }],
+      actions: [{ type: 'assign_follow_up', params: {
+        title: 'Review founding application: {{client}}', description: 'New Founding Customer application. Review, qualify and offer a walkthrough.',
+        due_in_working_days: 1, priority: 'high', assign_to: 'user', user_id: gw.tyler } }],
+    });
+    log('rule', ruleId);
+
+    const r1 = await post(gw.token, payloads.first);
+    const b1 = await r1.json() as any;
+    expect(r1.status).toBe(200);
+    log('intake response', b1);
+    const opp = await db().prepare('SELECT id, company_id, client, email, phone, status, pipeline_stage, source, service_line, rep_id, assigned_to_rep_id FROM opportunities WHERE id = ?').bind(b1.opportunity_id).first<any>();
+    log('opportunity', opp);
+    expect(opp.company_id).toBe('gw-journey');
+    expect(opp.status).toBe('New Application');
+    expect(opp.service_line).toBe('Founding application: Landscaping');
+    expect(opp.email).toBe('quinn.okafor@harborlawn.example');
+    const client = await db().prepare('SELECT id, company_id, name, email, phone, type FROM clients WHERE id = ?').bind(b1.client_id).first<any>();
+    log('client', client);
+    // #1226 evidence
+    expect(opp.source).toBe('Founding application');
+    expect(client.type).toBe('Commercial');
+    const ext = await db().prepare('SELECT extra FROM clients WHERE id = ?').bind(b1.client_id).first<any>();
+    log('client extra', ext);
+    const ev = await db().prepare('SELECT source, company_name, website, client_type, campaign_id, source_platform, consent_version, consent, visitor_submitted_at, length(first_touch) ft, length(latest_touch) lt, length(raw_payload) rp FROM commerce_contact_submissions WHERE submission_id = ?').bind(payloads.first.submission_id).first<any>();
+    log('submission evidence', ev);
+    expect(ev.source).toBe('Founding application');
+    expect(ev.client_type.toLowerCase()).toBe('commercial');
+    expect(ev.consent_version).toBe(payloads.first.consent.version);
+    expect(ev.rp).toBeGreaterThan(100);
+    const raw = JSON.parse((await db().prepare('SELECT raw_payload FROM commerce_contact_submissions WHERE submission_id = ?').bind(payloads.first.submission_id).first<any>()).raw_payload);
+    expect(raw.application.trade).toBe(payloads.first.application.trade);
+    expect(raw.client_type).toBe('commercial');
+
+    // Replay (website retry of the same application) -> same records.
+    const r2 = await post(gw.token, payloads.first);
+    const b2 = await r2.json() as any;
+    expect(b2).toEqual(b1);
+    log('replay', { same: JSON.stringify(b2) === JSON.stringify(b1) });
+    const ev2 = await db().prepare('SELECT count(*) n, max(raw_payload) rp FROM commerce_contact_submissions WHERE submission_id = ?').bind(payloads.first.submission_id).first<any>();
+    expect(ev2.n).toBe(1);
+
+    // A second application by the same person (new application id) -> matched client, fresh opportunity.
+    const b3 = await (await post(gw.token, payloads.second)).json() as any;
+    expect(b3.client_id).toBe(b1.client_id);
+    expect(b3.matched).toBe(true);
+    expect(b3.opportunity_id).not.toBe(b1.opportunity_id);
+    const c3 = await db().prepare('SELECT type, extra FROM clients WHERE id = ?').bind(b3.client_id).first<any>();
+    expect(c3.type).toBe('Commercial');
+    log('repeat application', { matched: b3.matched, match_reason: b3.match_reason, fresh_opportunity: b3.opportunity_id !== b1.opportunity_id });
+
+    // Automation tick -> one follow-up task per application, assigned to Tyler, linked to the lead.
+    await runTick(db(), { source: 'schedule', companyId: 'gw-journey' });
+    const tasks = await autoTasks('gw-journey');
+    log('tasks', tasks.map((t: any) => ({ title: t.title, assigned_user_id: t.assigned_user_id, linked_record_type: t.linked_record_type, linked_record_id: t.linked_record_id, due_date: t.due_date, priority: t.priority })));
+    expect(tasks.map((t: any) => t.assigned_user_id)).toEqual([gw.tyler, gw.tyler]);
+    expect(tasks.map((t: any) => t.linked_record_id).sort()).toEqual([b1.opportunity_id, b3.opportunity_id].sort());
+    await runTick(db(), { source: 'schedule', companyId: 'gw-journey' });
+    expect(await autoTasks('gw-journey')).toHaveLength(2);
+
+    // Audit trail.
+    const audit = await db().prepare(`SELECT COUNT(*) AS n FROM audit_log WHERE company_id = ?`).bind('gw-journey').first<any>();
+    log('audit rows', audit.n);
+    expect(audit.n).toBeGreaterThan(0);
+
+    // Stage moves Tyler makes in the CRM (demo booked etc.) are ordinary stage updates.
+    for (const s of ['Qualified', 'Demo Booked']) await db().prepare('UPDATE opportunities SET status = ?, pipeline_stage = ? WHERE id = ?').bind(s, s, b1.opportunity_id).run();
+    log('stage now', (await db().prepare('SELECT status FROM opportunities WHERE id = ?').bind(b1.opportunity_id).first<any>()).status);
+
+    // Isolation: the other workspace sees none of it, and its token cannot reach this tenant.
+    const leaked = await db().prepare(`SELECT COUNT(*) AS n FROM opportunities WHERE company_id = 'other-co'`).first<any>();
+    expect(leaked.n).toBe(0);
+    const b4 = await (await post(other.token, payloads.first)).json() as any;
+    expect(b4.client_id).not.toBe(b1.client_id);
+    log('isolation', { other_tenant_rows_before: leaked.n, same_submission_in_other_tenant_creates_separate_client: b4.client_id !== b1.client_id });
+  });
+});
