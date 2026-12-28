@@ -1566,7 +1566,7 @@ h4 { font-size: 18px; font-family: var(--font-sans); font-weight: 600; letter-sp
 .footer {
   background: var(--gw-forest-900);
   color: #B7CFC1;
-  padding: 80px 0 32px;
+  padding: 80px 0 96px; /* room under the bottom bar for the floating AI button */
   margin-top: 40px;
 }
 .footer-grid {
@@ -1961,7 +1961,7 @@ img, svg, video, canvas { max-width: 100%; height: auto; }
   /* Footer — link columns collapse into real <details> accordions on
      mobile (desktop keeps them always-open via .footer-col summary above).
      Target: whole footer under one mobile screen instead of ~2.3. */
-  .footer { padding: 48px 0 20px; }
+  .footer { padding: 48px 0 92px; } /* room under the last links for the floating AI button */
   .footer-grid { grid-template-columns: 1fr; gap: 0; padding-bottom: 24px; border-bottom: none; }
   .footer-brand-col { padding-bottom: 28px; margin-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.08); }
   .footer-bottom { flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 20px; }
@@ -4288,3 +4288,10 @@ textarea.fc-input { resize: vertical; min-height: 96px; }
 /* display:flex above would otherwise override the hidden attribute */
 .fc-form[hidden], .fc-done[hidden] { display: none; }
 .demo-ai-status { font-size: 11px; line-height: 1.45; color: #E9D9A8; background: rgba(233, 217, 168, 0.1); border: 1px solid rgba(233, 217, 168, 0.25); border-radius: 6px; padding: 7px 9px; margin-bottom: 10px; }
+
+/* MockFrame: the desktop min-height comes from --mock-min-h; on phones the
+   card hugs its content instead of leaving an empty band (Core 390 check). */
+.pm.mock-frame { min-height: var(--mock-min-h, 460px); }
+@media (max-width: 720px) {
+  .pm.mock-frame { min-height: auto; }
+}

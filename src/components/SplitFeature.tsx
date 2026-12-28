@@ -53,7 +53,7 @@ export function SplitContent({
 
 export function MockFrame({ children, minHeight = 460 }: PropsWithChildren<{ minHeight?: number }>) {
   return (
-    <div class="pm" style={`grid-template-columns: 1fr; box-shadow: var(--shadow-lg); min-height: ${minHeight}px;`}>
+    <div class="pm mock-frame" style={`grid-template-columns: 1fr; box-shadow: var(--shadow-lg); --mock-min-h: ${minHeight}px;`}>
       {children}
     </div>
   )

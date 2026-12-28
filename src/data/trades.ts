@@ -58,7 +58,7 @@ export const TRADES: TradeData[] = [
     splitEyebrow: 'Built for seasonal volume',
     splitTitle: 'Every property has a record. Every visit adds to it.',
     splitLede:
-      'HVAC runs on service history and maintenance agreements. Groundwork keeps notes, photos and visits on the client and property record, and runs tune-up agreements as recurring service plans, so the schedule does not depend on someone’s memory.',
+      'HVAC runs on service history and maintenance agreements. Groundwork keeps notes and visits on the client and property record, with photos on the client record, and tracks tune-up agreements as recurring service plans with their cadence and next visit date, so the next tune-up is on record, not in someone’s memory.',
     splitItems: [
       { num: '→', title: 'Maintenance agreements as service plans', body: 'Recurring tune-up plans and visits, with photos and a draft invoice for each visit.' },
       { num: '→', title: 'Unit notes on the property record', body: 'Record model, install date and findings in notes that stay with the property.' },
@@ -165,7 +165,7 @@ export const TRADES: TradeData[] = [
     heroTitleMain: 'Seasonal rushes. Annual inspections. One system that',
     heroTitleEm: "doesn't lose track.",
     heroLede:
-      'Chimney companies live on the fall rush and the annual-inspection cycle. Groundwork runs annual sweeps as recurring service plans, puts the seasonal surge on one schedule board and keeps each visit’s findings on the property record.',
+      'Chimney companies live on the fall rush and the annual-inspection cycle. Groundwork tracks annual sweeps as recurring service plans, puts the seasonal surge on one schedule board and keeps each visit’s findings on the property record.',
     splitEyebrow: 'The seasonal rush, organized',
     splitTitle: 'Annual inspections on a plan, not on memory.',
     splitLede:
@@ -276,7 +276,7 @@ export const TRADES: TradeData[] = [
     heroTitleMain: 'Tank history that outlasts the homeowner. Pump-outs on a',
     heroTitleEm: 'plan.',
     heroLede:
-      'Septic is a property business more than a person business: tank size, last pump date and inspection findings belong to the land. Groundwork keeps them on the property record and runs routine pump-outs as recurring service plans.',
+      'Septic is a property business more than a person business: tank size, last pump date and inspection findings belong to the land. Groundwork keeps them on the property record and tracks routine pump-outs as recurring service plans.',
     splitEyebrow: 'A property record that outlasts the sale',
     splitTitle: 'Tank size, pump history and inspection findings — on the property.',
     splitLede:
@@ -313,7 +313,7 @@ export const TRADES: TradeData[] = [
     heroTitleMain: 'Recurring treatments on a plan. One-time jobs that',
     heroTitleEm: "don't get lost.",
     heroLede:
-      'Pest control is mostly a subscription business with a one-time-job problem mixed in. Groundwork runs quarterly and bi-monthly treatments as recurring service plans, while urgent one-time calls (termite, wildlife, bed bugs) move through their own pipeline.',
+      'Pest control is mostly a subscription business with a one-time-job problem mixed in. Groundwork tracks quarterly and bi-monthly treatments as recurring service plans, while urgent one-time calls (termite, wildlife, bed bugs) move through their own pipeline.',
     splitEyebrow: 'Recurring revenue, organized',
     splitTitle: 'Treatment plans with a history behind every visit.',
     splitLede:
@@ -354,10 +354,10 @@ export const TRADES: TradeData[] = [
     splitEyebrow: 'Two rushes a year, scheduled',
     splitTitle: 'Zone notes and backflow dates that live on the property.',
     splitLede:
-      'Every irrigation system has a layout: zones, heads, controller, backflow device. Groundwork keeps those notes and photos attached to the property so techs aren’t re-discovering the system every visit.',
+      'Every irrigation system has a layout: zones, heads, controller, backflow device. Groundwork keeps those notes on the property record, with photos on the client record, so techs aren’t re-discovering the system every visit.',
     splitItems: [
       { num: '→', title: 'Seasonal visits as service plans', body: 'Spring startups and fall winterizations as recurring plans and visits.' },
-      { num: '→', title: 'Zone & controller notes', body: 'System layout in notes and photos on the property record.' },
+      { num: '→', title: 'Zone & controller notes', body: 'System layout in notes on the property record, with photos on the client record.' },
       { num: '→', title: 'Backflow testing visits', body: 'Annual backflow tests as part of the property’s service plan.' },
       { num: '→', title: 'Mid-season repairs', body: 'Broken heads and leaks dropped onto the board alongside planned visits.' },
       { num: '→', title: 'Install project pipeline', body: 'New system installs quoted, approved online and scheduled as work orders.' },
@@ -468,7 +468,7 @@ export const TRADES: TradeData[] = [
       'Landscape work is property-based. Groundwork keeps the client, property and conversation on one record, with visit notes and photos about soil, drainage, dogs and access. Sales knows what to pitch. Crews know what to expect.',
     splitItems: [
       { num: '→', title: 'Multi-stage sales pipeline', body: 'Your own stages, built around discovery and budget qualification.' },
-      { num: '→', title: 'Property records', body: 'Notes, photos and history for every property you service.' },
+      { num: '→', title: 'Property records', body: 'Notes and history for every property you service, with photos on the client record and each visit.' },
       { num: '→', title: 'Recurring maintenance plans', body: 'Maintenance contracts as recurring service plans and visits.' },
       { num: '→', title: 'Crew scheduling', body: 'A lane per crew on the schedule board, with drag-and-drop and capacity.' },
       { num: '→', title: 'Estimates from your price list', body: 'For hardscape, softscape and design-build, approved online by the client.' },
