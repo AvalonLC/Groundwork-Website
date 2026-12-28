@@ -20,7 +20,7 @@ Record the branch, exact head, tests, reviews and deploy evidence on issue #3.
 | A PR that changes… | needs |
 | --- | --- |
 | product statements (copy, `src/data/claims.ts`, demo notes) | Core review: every statement matches the claim registry and its evidence |
-| layout or visual design | Design review at 390 px and 1440 px, with branding kept |
+| layout or visual design | Design review at 390 px and 1440 px (Core runs the check when Design can't reach this repository), with branding kept |
 | the representative homepage, product page or mobile samples before a broad redesign, or anything about pricing | Owner approval |
 | tooling, CI or docs only | an independent code review |
 
