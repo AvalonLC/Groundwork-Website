@@ -26,7 +26,7 @@ export function ProductHubPage() {
               </div>
             </div>
             <figcaption>
-              <SampleLabel>Real Groundwork screens: the office Estimates screen and a foreman’s Field Mode. Every company, person and number is fictional.</SampleLabel>
+              <SampleLabel>Real Groundwork screens: the office Estimates screen and a foreman’s Field Mode. Every company, person, address and number is fictional.</SampleLabel>
             </figcaption>
           </figure>
         </div>

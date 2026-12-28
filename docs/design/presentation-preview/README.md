@@ -16,9 +16,11 @@ None of them is a drawn mock.
    Nothing remote is touched, and no token is used.
 2. The local database was made fictional: the company is "Sample Landscape Co."
    (demo.example.com); the people are Sam Rivera, Jordan Lee, Casey Morgan and the
-   foreman Alex Reyes; and the clients are Harlow Residence, Brookside Commons HOA,
-   Elena Mendez, Northgate Dental, Peter Oakes, Larkin Family, Westfield Offices
-   and Minh Tran. All of them use example.com addresses and 555-01xx numbers.
+   foreman Alex Reyes; and the clients are Harlow Residence, Sample Commons HOA,
+   Elena Mendez, Sample Dental Studio, Peter Oakes, Larkin Family, Example Office
+   Park and Minh Tran. All of them use example.com email, 555-01xx numbers, and
+   street addresses in the made-up town of "Sampleville" (e.g. "12 Sample Lane").
+   No real town, street or business name is used (Core review on #20).
    Held products were switched off locally, so no Winter or snow features appear.
 3. The records were created through the app's own API: leads, four estimates,
    one accepted estimate converted to a job, and one draft invoice. Nothing was
@@ -35,8 +37,17 @@ None of them is a drawn mock.
 | step-schedule-{640,1200} | Schedule board, week view | work_orders, schedule |
 | step-invoice-{640,1200} | Invoices | invoicing |
 
-To regenerate the images when the product changes, repeat the same steps.
-Every image on the page carries a "Sample account" label.
+Every image on the page carries a "Sample account" label that also says when
+the screens were captured (`CAPTURED` in `src/components/ProductShots.tsx`).
+
+## Dates in the screens
+
+The screens show real dates from the capture: follow-ups on Dec 30, 2026, an
+invoice due Jan 27, 2027, and the schedule week of Dec 27, 2026. The harness has
+no relative clock, so we **regenerate the screens on a schedule**: whenever the
+product UI they show changes, and at least once a quarter. Each time, repeat the
+steps above with the same fictional data, recapture, rebuild the WebP crops with
+the same crop boxes (sizes are fixed in `SHOTS`), and update `CAPTURED`.
 
 ## QA measured locally (wrangler pages dev, Chromium)
 

@@ -9,6 +9,9 @@ export type Shot = { src: string; w: number; h: number; widths: number[]; alt: s
 
 const P = '/static/product'
 
+/** When the screens were captured. Dates inside the screens are from this month; update it whenever the images are regenerated. */
+export const CAPTURED = 'December 2026'
+
 export const SHOTS = {
   workspace: { src: `${P}/workspace-estimates`, w: 1440, h: 900, widths: [960, 1440], alt: 'Groundwork’s Estimates screen in a sample account: four estimates for fictional clients with their totals and status, and the sidebar for Sales, Financials and Operations.' },
   field: { src: `${P}/field-today`, w: 780, h: 1300, widths: [390, 780], alt: 'Field Mode on a phone in a sample account: a foreman’s day, with a Clock In button, today’s job and address, and today’s crew.' },
@@ -62,7 +65,9 @@ export function SampleLabel({ children }: { children?: unknown }) {
   return (
     <p class="shot-label">
       <span class="shot-label-pill">Sample account</span>
-      {children ?? 'Real Groundwork screens. Every company, person and number shown is fictional.'}
+      <span>
+        {children ?? 'Real Groundwork screens. Every company, person, address and number shown is fictional.'} Captured {CAPTURED}.
+      </span>
     </p>
   )
 }
