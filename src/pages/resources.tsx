@@ -96,7 +96,7 @@ export function ResourcesPage() {
             </p>
             <a
               href="/academy"
-              style="display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--gw-forest-700); text-decoration: none; letter-spacing: 0.02em;"
+              style="display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; min-height: 44px; font-size: 13px; font-weight: 600; color: var(--gw-forest-700); text-decoration: none; letter-spacing: 0.02em;"
             >
               See all 4 tracks, with real lesson notes →
             </a>
@@ -140,7 +140,7 @@ export function ResourcesPage() {
             <SectionHead eyebrow="Latest from the blog" title="Field notes for operators." />
             <a
               href="/blog"
-              style="flex: none; font-size: 13px; font-weight: 600; color: var(--gw-forest-700); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-top: -8px;"
+              style="flex: none; font-size: 13px; font-weight: 600; color: var(--gw-forest-700); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: -20px;"
             >
               View all posts →
             </a>
