@@ -60,7 +60,7 @@ export function PrivacyPage() {
       </p>
       <p>
         The website does not store form submissions in its own database. Each submission is sent by email to the
-        Groundwork team through our email provider, and we keep it in our email and sales records. When you follow a campaign-tagged link, the campaign labels and referring hostname (not your browsing history or form contents) can be included with an access or demo request to help us understand how you found us.
+        Groundwork team through our email provider, and we keep it in our email and sales records. When you follow a campaign-tagged link, the campaign labels and referring hostname (not the full referring URL or your browsing history) can be included alongside an access or demo request to help us understand how you found us.
       </p>
       <h3>When you use the site assistant</h3>
       <p>
