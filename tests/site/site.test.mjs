@@ -180,7 +180,17 @@ test('privacy and terms are linked from every page and make no unverified promis
     assert.ok(!/SOC ?2|ISO ?27001|HIPAA|GDPR[- ]compliant|99\.\d+ ?%|uptime|AES-?256|deleted (within|after) \d+/i.test(t), `${p}: unverified claim`)
   }
   const privacy = strip(pages.get('/privacy').html)
-  assert.match(privacy, /does not set cookies/)
+  // The old absolute no-cookies assertion predates optional, consent-gated analytics.
+  // Keep the privacy gate explicit: truthful vendor disclosure, affirmative choice, no form data, and change control.
+  assert.match(privacy, /Neither optional tag loads unless you affirmatively choose it/)
+  assert.match(privacy, /We do not send the contents of your forms to these tags/)
+  assert.match(privacy, /optional Google Analytics/i)
+  assert.match(privacy, /optional Meta Pixel/i)
+  assert.match(privacy, /Change website measurement preferences/)
+  for (const [, r] of pages) {
+    assert.match(r.html, /src="\/static\/attribution\.js\?v=/)
+    assert.doesNotMatch(r.html, /<script[^>]+src="https:\/\/(?:www\.googletagmanager\.com|connect\.facebook\.net)/)
+  }
   assert.match(privacy, /Cloudflare Web Analytics/)
   assert.match(privacy, /OpenAI/)
   assert.match(privacy, /SendGrid/)
