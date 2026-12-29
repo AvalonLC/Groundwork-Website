@@ -34,8 +34,8 @@ export function DemoPage() {
     >
       <section class="section" style="padding: 80px 0 40px;">
         <div class="wrap" style="max-width: 1100px;">
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start;">
-            <div>
+          <div class="pv-demo-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start;">
+            <div class="pv-demo-copy">
               <span class="eyebrow">Book a demo</span>
               <h1 style="font-size: clamp(38px, 4.5vw, 60px); margin: 20px 0;">
                 See <em style="font-style: italic; color: var(--gw-forest-700);">your business</em> running on
