@@ -110,6 +110,9 @@
           payload[k] = v
         })
 
+        // Append only allowlisted campaign labels, never send form data to analytics vendors.
+        if (window.GroundworkAttribution) Object.assign(payload, window.GroundworkAttribution.campaign())
+
         fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -127,6 +130,9 @@
           })
           .then(function (result) {
             if (result.res.ok && result.data.ok) {
+              // Only a server-confirmed real delivery is a conversion. Preview,
+              // honeypot and failures never trigger a vendor lead event.
+              if (result.data.conversion && window.GroundworkAttribution) window.GroundworkAttribution.recordConversion(result.data.conversion)
               if (btn) btn.textContent = form.dataset.successText || '✓ Sent'
               form.querySelectorAll('input, select, textarea').forEach(function (el) {
                 el.disabled = true

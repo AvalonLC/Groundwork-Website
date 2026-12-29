@@ -131,6 +131,7 @@ export function Layout({ title, description, path, structuredData, noindex, pric
             test-mode calculator on preview hosts loads it; /draft/pricing.js
             is a 404 on production while pricing is unpublished. */}
         {pricingDraft && <script src={`/draft/pricing.js?v=${ASSET_VERSION}`}></script>}
+        <script src={`/static/attribution.js?v=${ASSET_VERSION}`}></script>
         <script src={`/static/site.js?v=${ASSET_VERSION}`}></script>
         <script src={`/static/chat-widget.js?v=${ASSET_VERSION}`}></script>
       </body>
