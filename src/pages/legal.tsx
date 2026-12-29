@@ -11,7 +11,7 @@ import { Layout } from '../components/Layout'
 // section of each page. Do not add legal language to fill those gaps without
 // that review.
 
-const UPDATED = '15 December 2026'
+const UPDATED = '29 December 2026'
 
 function LegalShell({ title, h1, description, path, children }: { title: string; h1: string; description: string; path: string; children: any }) {
   return (
@@ -60,7 +60,7 @@ export function PrivacyPage() {
       </p>
       <p>
         The website does not store form submissions in its own database. Each submission is sent by email to the
-        Groundwork team through our email provider, and we keep it in our email and sales records.
+        Groundwork team through our email provider, and we keep it in our email and sales records. When you follow a campaign-tagged link, the campaign labels and referring hostname (not your browsing history or form contents) can be included with an access or demo request to help us understand how you found us.
       </p>
       <h3>When you use the site assistant</h3>
       <p>
@@ -81,11 +81,10 @@ export function PrivacyPage() {
 
       <h2>Cookies, analytics and browser storage</h2>
       <ul>
-        <li>This website does not set cookies.</li>
+        <li>We save your optional measurement preference in browser storage. Campaign labels may follow links within this site; if you allow optional analytics, we can also retain the labels during the current tab session.</li>
         <li>
           We use Cloudflare Web Analytics to count page visits and measure page speed. Cloudflare describes this
-          service as working without cookies or local storage. We don’t use advertising trackers. If that changes,
-          we’ll update this notice first.
+          service as working without cookies or local storage. Optional Google Analytics measures website visits and successful demo/access requests; optional Meta Pixel measures website events for advertising. Neither optional tag loads unless you affirmatively choose it. We do not send the contents of your forms to these tags. Google and Meta may use cookies or similar technology when their tags are enabled.
         </li>
         <li>
           The site assistant stores a conversation ID and your recent chat history in your browser’s session storage, so
@@ -98,13 +97,15 @@ export function PrivacyPage() {
         </li>
       </ul>
 
+      <p><button type="button" data-measurement-preferences>Change website measurement preferences</button></p>
       <h2>Service providers</h2>
       <p>We use these providers to run this website:</p>
       <ul>
         <li>Cloudflare: hosting, page-visit analytics, and the database that holds site assistant conversations and rate-limit records.</li>
         <li>Twilio SendGrid: delivering form submissions and assistant follow-up details to the Groundwork team by email.</li>
         <li>OpenAI: generating site assistant replies, when the assistant is switched on.</li>
-        <li>Google: web fonts and the demo booking calendar.</li>
+        <li>Google: web fonts, the demo booking calendar, and optional Google Analytics.</li>
+        <li>Meta: optional website advertising measurement, when enabled by your preference.</li>
       </ul>
       <p>We do not sell your information.</p>
 
