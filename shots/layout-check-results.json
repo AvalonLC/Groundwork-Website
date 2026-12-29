@@ -1,0 +1,102 @@
+[
+ {
+  "w": 390,
+  "path": "/",
+  "hscroll": 0,
+  "navOk": true,
+  "ctasInFirstScreen": [
+   "Explore the demo→",
+   "Book a walkthrough"
+  ],
+  "minFont": 10,
+  "minEl": "pill \"Demo\"",
+  "clipped": [],
+  "wide": [],
+  "overlaps": [],
+  "launcherOverCTA": []
+ },
+ {
+  "w": 390,
+  "path": "/product",
+  "hscroll": 0,
+  "navOk": true,
+  "ctasInFirstScreen": [
+   "Book a demo→",
+   "See all features"
+  ],
+  "minFont": 11,
+  "minEl": "shot-label-pill \"Sample account\"",
+  "clipped": [],
+  "wide": [],
+  "overlaps": [],
+  "launcherOverCTA": []
+ },
+ {
+  "w": 390,
+  "path": "/demo",
+  "hscroll": 0,
+  "navOk": true,
+  "ctasInFirstScreen": [],
+  "minFont": 12,
+  "minEl": "eyebrow \"Book a demo\"",
+  "clipped": [],
+  "wide": [
+   "form-hp",
+   "LABEL",
+   "INPUT"
+  ],
+  "overlaps": [],
+  "launcherOverCTA": []
+ },
+ {
+  "w": 1440,
+  "path": "/",
+  "hscroll": 0,
+  "navOk": true,
+  "ctasInFirstScreen": [
+   "Explore the demo→",
+   "Book a walkthrough"
+  ],
+  "minFont": 10.5,
+  "minEl": "claim-badge claim-available \"Available\"",
+  "clipped": [],
+  "wide": [],
+  "overlaps": [],
+  "launcherOverCTA": []
+ },
+ {
+  "w": 1440,
+  "path": "/product",
+  "hscroll": 0,
+  "navOk": true,
+  "ctasInFirstScreen": [
+   "Book a demo→",
+   "See all features"
+  ],
+  "minFont": 11,
+  "minEl": "shot-label-pill \"Sample account\"",
+  "clipped": [],
+  "wide": [],
+  "overlaps": [],
+  "launcherOverCTA": []
+ },
+ {
+  "w": 1440,
+  "path": "/demo",
+  "hscroll": 0,
+  "navOk": true,
+  "ctasInFirstScreen": [
+   "Request demo →"
+  ],
+  "minFont": 12,
+  "minEl": "eyebrow \"Book a demo\"",
+  "clipped": [],
+  "wide": [
+   "form-hp",
+   "LABEL",
+   "INPUT"
+  ],
+  "overlaps": [],
+  "launcherOverCTA": []
+ }
+]
