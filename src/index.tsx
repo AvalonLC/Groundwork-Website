@@ -1,4 +1,5 @@
 import { Hono } from 'hono'
+import { attributionLines } from './lib/marketing-attribution'
 import { secureHeaders } from 'hono/secure-headers'
 import type { Context } from 'hono'
 import { checkAndIncrementRateLimit } from './lib/chat/db'
@@ -91,8 +92,8 @@ app.use('*', async (c, next) => {
 // via a full grep of every http(s):// reference in src/ and public/ before
 // writing this): Google Fonts for the two webfonts in Layout.tsx, and a
 // Google Calendar <iframe> embed on /demo (the only cross-origin frame
-// anywhere on the site). No analytics/ads/trackers are loaded from OUR source
-// today — but Cloudflare itself auto-injects a Web Analytics "beacon" script
+// anywhere on the site). Optional Google Analytics and Meta Pixel are loaded
+// only after affirmative measurement consent by attribution.js. Cloudflare auto-injects a Web Analytics "beacon" script
 // (static.cloudflareinsights.com/beacon.min.js) into every response on zones
 // where it's enabled, which this CSP's initial 'self'-only script-src/
 // connect-src blocked in production (confirmed via a live Playwright console
@@ -114,11 +115,11 @@ app.use(
   secureHeaders({
     contentSecurityPolicy: {
       defaultSrc: ["'self'"],
-      scriptSrc: ["'self'", 'https://static.cloudflareinsights.com'],
+      scriptSrc: ["'self'", 'https://static.cloudflareinsights.com', 'https://www.googletagmanager.com', 'https://connect.facebook.net'],
       styleSrc: ["'self'", 'https://fonts.googleapis.com', "'unsafe-inline'"],
       fontSrc: ["'self'", 'https://fonts.gstatic.com'],
-      imgSrc: ["'self'", 'data:'],
-      connectSrc: ["'self'", 'https://cloudflareinsights.com', 'https://static.cloudflareinsights.com'],
+      imgSrc: ["'self'", 'data:', 'https://www.google-analytics.com', 'https://www.facebook.com'],
+      connectSrc: ["'self'", 'https://cloudflareinsights.com', 'https://static.cloudflareinsights.com', 'https://www.google-analytics.com', 'https://region1.google-analytics.com', 'https://analytics.google.com', 'https://www.googletagmanager.com', 'https://www.facebook.com', 'https://connect.facebook.net'],
       frameSrc: ['https://calendar.google.com'],
       objectSrc: ["'none'"],
       baseUri: ["'self'"],
@@ -208,6 +209,7 @@ app.post('/api/demo-request', async (c) => {
     `Company: ${company}`,
     `Trade: ${trade}`,
     `Team size: ${teamSize}`,
+    ...attributionLines(data),
   ].join('\n')
 
   const guarded = await guardForm(c, data, 'demo')
@@ -228,7 +230,7 @@ app.post('/api/demo-request', async (c) => {
     return c.json({ ok: false, error: 'Failed to send. Please try again or email contact@groundwork-crm.com directly.' }, 502)
   }
 
-  return c.json({ ok: true })
+  return c.json({ ok: true, conversion: 'demo_request' })
 })
 
 app.post('/api/contact', async (c) => {
@@ -313,6 +315,7 @@ app.post('/api/signup-request', async (c) => {
     `Company: ${company}`,
     `Role: ${role}`,
     ...(notes ? ['', 'Notes:', notes] : []),
+    ...attributionLines(data),
   ].join('\n')
 
   const guarded = await guardForm(c, data, 'signup')
@@ -333,7 +336,7 @@ app.post('/api/signup-request', async (c) => {
     return c.json({ ok: false, error: 'Failed to send. Please try again or email contact@groundwork-crm.com directly.' }, 502)
   }
 
-  return c.json({ ok: true })
+  return c.json({ ok: true, conversion: 'access_request' })
 })
 
 // --- robots.txt & sitemap.xml -----------------------------------------------
